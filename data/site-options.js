@@ -167,7 +167,7 @@ const SITE_OPTIONS = {
     fallback: 'Non ho trovato una risposta precisa a questa domanda. Puoi contattarci direttamente:',
     email: 'info@aletheiasrl.it',
   },
-  seo: { ogImage: '', verificaGoogle: '', descrizione: '' },
+  seo: { ogImage: '', verificaGoogle: 'V2FW-mSl_9hEW-MbG7n-DCd9GJN7h8JzmL0FCIjjErI', descrizione: '' },
   legale: {
     // [etichetta](URL) = link
     banner: "Utilizziamo cookie tecnici e, previo consenso, cookie non tecnici per migliorare l'esperienza sul sito. Consulta la nostra [Privacy e Cookie Policy](/privacy-cookie) per maggiori informazioni.",
