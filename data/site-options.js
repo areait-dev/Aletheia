@@ -1,6 +1,10 @@
 // Contenuti globali (identità, Header, Footer) oggi hardcodati nei componenti. Sorgente locale: con WP_URL attivo
 // prevalgono i campi della pagina WP "opzioni-globali" (vedi lib/wp-site.ts); un campo vuoto ripiega su questi valori.
-export const SITE_OPTIONS = {
+// Indirizzo della piattaforma e-learning, senza slash finale: UN SOLO punto. Lo usano header, footer e il redirect 301 da
+// /elearning2/ in next.config.js. Il file è CommonJS (come data/courseFamilies.js) perché next.config.js lo legge con require.
+const ELEARNING_URL = 'https://corsi.aletheiasrl.it/elearning2';
+
+const SITE_OPTIONS = {
   identita: {
     telefono: '+39 0932 862613',
     email: 'info@aletheiasrl.it',
@@ -54,7 +58,7 @@ export const SITE_OPTIONS = {
       },
     ],
     ctaLavoro: { label: 'Sei un docente? Candidati', href: 'https://aletheia4job.it/diventa-docente' },
-    elearning: { label: 'Piattaforma E-learning', href: 'https://www.aletheiasrl.it/elearning2/' },
+    elearning: { label: 'Piattaforma E-learning', href: `${ELEARNING_URL}/` },
     megaCalendario: {
       titolo: 'Calendario Corsi',
       testo: 'Scopri le date dei prossimi corsi in partenza e pianifica la tua formazione.',
@@ -79,7 +83,7 @@ export const SITE_OPTIONS = {
             sottotitolo: 'Formazione',
             links: [
               { label: 'Calendario corsi', href: '/calendario-corsi' },
-              { label: 'Piattaforma e-learning', href: 'https://www.aletheiasrl.it/elearning2/' },
+              { label: 'Piattaforma e-learning', href: `${ELEARNING_URL}/` },
             ],
           },
           {
@@ -171,3 +175,5 @@ export const SITE_OPTIONS = {
     btnRifiuta: 'Rifiuta',
   },
 };
+
+module.exports = { SITE_OPTIONS, ELEARNING_URL };

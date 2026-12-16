@@ -118,6 +118,6 @@ const SEO_PAGINE = {
 };
 
 /** Pagine di servizio: raggiungibili dal sito ma fuori dalla sitemap (sono moduli o strumenti, non contenuti da posizionare). */
-const PAGINE_SERVIZIO = ['/richiedi-preventivo', '/iscrizione', '/pre-iscrizione', '/diagnostica', '/diagnostica-b', '/diagnostica-c'];
+const PAGINE_SERVIZIO = ['/richiedi-preventivo', '/iscrizione', '/pre-iscrizione'];
 
 module.exports = { SEO_PAGINE, PAGINE_SERVIZIO };

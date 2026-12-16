@@ -1,12 +1,12 @@
 # Immagini del sito che non vengono da Unsplash (da verificare per le licenze)
 
-Generato il 9 novembre 2026 dal codice. Nel repository non c'è nessun registro delle fonti: per le foto locali l'origine non è tracciata.
+Generato il 9 novembre 2026 dal codice; sezione 1 aggiornata il 12 novembre 2026. Nel repository non c'è nessun registro delle fonti: per le foto locali l'origine non è tracciata.
 
 ## 1. Foto "Formazione dei lavoratori"
 
-- File: `public/images/corsi/formazione-lavoratori.jpg` (131 KB). È la foto del 1932 "Lunch atop a Skyscraper" (operai sulla trave del Rockefeller Center).
+- **Aggiornamento del 12 novembre 2026: la foto del 1932 "Lunch atop a Skyscraper" (Rockefeller Center) non è più sul sito.** Il commit `f294bd5` (10/11) l'ha sostituita con una foto di caschi da cantiere in una gabbia gialla, **mantenendo lo stesso nome file**. Verificato: il vecchio file (131.103 byte) esiste solo nella cronologia di Git, nessuna copia nel repository, nessun'altra pagina o dato lo usa.
+- File attuale: `public/images/corsi/formazione-lavoratori.jpg` (225.624 byte, 220 KB). **Origine e licenza della nuova foto: non tracciate nel repository, da verificare.** Resta l'azione aperta di questa sezione.
 - Collegata in `data/courseImages.js` (riga 18) alla famiglia `formazione-dei-lavoratori`. Da lì compare: card nel catalogo /corsi, scheda corso /corsi/formazione-dei-lavoratori (immagine principale), righe del calendario e "Corsi in partenza" in home, elenco in Formazione obbligatoria, corsi correlati, immagine di condivisione.
-- Nessuna sostituzione fatta, come richiesto.
 
 ## 2. Immagini remote che non sono Unsplash
 
@@ -28,7 +28,7 @@ Generato il 9 novembre 2026 dal codice. Nel repository non c'è nessun registro 
 - dirigente-sicurezza.jpg (111 KB)
 - dpi-3-categoria.jpg (158 KB)
 - formatori.jpg (98 KB)
-- formazione-lavoratori.jpg (128 KB)
+- formazione-lavoratori.jpg (220 KB; foto sostituita il 10/11, vedi sezione 1)
 - gru-per-autocarro.jpg (91 KB)
 - icdl-base.webp (69 KB)
 - icdl-digcomp-2-2.webp (65 KB)

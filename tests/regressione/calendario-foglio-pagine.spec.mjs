@@ -21,7 +21,7 @@ async function avvia(nome, fileFoglio, porta) {
   delete env.CALENDARIO_FONTE;
   const b = spawnSync(process.execPath, [next, 'build', '--webpack'], { cwd: radice, env, encoding: 'utf8', timeout: 420_000 });
   if (b.status !== 0) throw new Error(`build fallita (${nome}): ${(b.stdout || '').slice(-600)}${(b.stderr || '').slice(-400)}`);
-  const server = spawn(process.execPath, [next, 'start', '-p', String(porta), '-H', '127.0.0.1'], { cwd: radice, env, stdio: 'ignore' });
+  const server = spawn(process.execPath, [next, 'start', '-p', String(porta), '-H', '127.0.0.1', '--keepAliveTimeout', '120000'], { cwd: radice, env, stdio: 'ignore' });
   const base = `http://127.0.0.1:${porta}`;
   for (let i = 0; i < 60; i += 1) {
     try { if ((await fetch(base + '/')).ok) return { server, base, avvisiBuild: `${b.stdout}\n${b.stderr}` }; } catch {}

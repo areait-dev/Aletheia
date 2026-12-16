@@ -1,6 +1,7 @@
 const { coursesData } = require('./data/coursesRaw');
 const { buildCourseFamilies } = require('./data/courseFamilies');
 const { costruisciRedirect } = require('./lib/redirect-vecchio-sito');
+const { ELEARNING_URL } = require('./data/site-options');
 
 /**
  * Override manuali dei redirect automatici per singolo slug grezzo. Necessari quando
@@ -84,6 +85,17 @@ function buildArchivioSpostatiRedirects() {
   return [{ source: '/archivio/avviso-1-2026-poc', destination: '/formazione/avviso-1-2026-poc', permanent: true }];
 }
 
+/**
+ * La piattaforma e-learning stava su www.aletheiasrl.it/elearning2/ ed è ora su ELEARNING_URL (data/site-options.js):
+ * i vecchi indirizzi (segnalibri, email) vanno con un 301 allo stesso percorso sul nuovo.
+ */
+function buildElearningRedirects() {
+  return [
+    { source: '/elearning2', destination: `${ELEARNING_URL}/`, statusCode: 301 },
+    { source: '/elearning2/:path+', destination: `${ELEARNING_URL}/:path+`, statusCode: 301 },
+  ];
+}
+
 /** Host di WordPress (da WP_URL) per le immagini in evidenza servite da next/image. Vuoto se WP non è configurato. */
 function wpImageHosts() {
   try {
@@ -131,6 +143,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Piattaforma e-learning: per prima, così anche con lo slash finale fa un solo salto (prima del 308).
+      ...buildElearningRedirects(),
       // Vecchio sito Joomla: regole ricavate da docs/mappa-redirect-301.md (lib/redirect-vecchio-sito.js), tutte 301.
       ...costruisciRedirect().redirects,
       ...buildCourseRedirects(),

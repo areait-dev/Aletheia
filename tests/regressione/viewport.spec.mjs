@@ -1,12 +1,11 @@
 // Meta viewport: UN SOLO tag per pagina, "width=device-width" SENZA initial-scale, dichiarato in pages/_app.js (valido per tutte le pagine,
 // 404 comprese). Con initial-scale=1 l'iPad in modalità "sito desktop" disegna a ~1024 pt su uno schermo da 744 pt e la pagina scorre di lato
-// (misurato sull'iPad mini il 13 nov 2026, vedi MIGRAZIONE.md sezione iPad). Le pagine /diagnostica* lo ridefiniscono apposta e sono escluse.
+// (misurato sull'iPad mini il 13 nov 2026, vedi MIGRAZIONE.md sezione iPad).
 import { test, expect } from '@playwright/test';
 import { urls } from './util.mjs';
 
-const SERVIZIO = ['/diagnostica', '/diagnostica-b', '/diagnostica-c'];
 const PAGINE = [
-  ...urls.map((u) => u.url).filter((u) => !SERVIZIO.includes(u)),
+  ...urls.map((u) => u.url),
   '/corsi/corso-che-non-esiste', '/news/articolo-che-non-esiste', '/formazione/non-esiste',
 ];
 
@@ -20,7 +19,7 @@ test('ogni pagina (404 comprese) ha un solo meta viewport "width=device-width", 
   expect(errori, errori.join('\n')).toEqual([]);
 });
 
-test('nessun file di pagina o componente dichiara un meta viewport proprio (solo _app.js e le pagine di diagnostica) @rapido', async () => {
+test('nessun file di pagina o componente dichiara un meta viewport proprio (solo _app.js) @rapido', async () => {
   const { readdirSync, readFileSync, statSync } = await import('node:fs');
   const { join } = await import('node:path');
   const trovati = [];
@@ -32,5 +31,5 @@ test('nessun file di pagina o componente dichiara un meta viewport proprio (solo
     }
   };
   for (const d of ['pages', 'components']) visita(d);
-  expect(trovati.sort()).toEqual(['components/DiagnosticaPagina.js', 'pages/_app.js']);
+  expect(trovati.sort()).toEqual(['pages/_app.js']);
 });

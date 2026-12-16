@@ -10,7 +10,6 @@ import { buildCourseFamilies } from '../data/courseFamilies';
 import CourseFamilyCard from '../components/CourseFamilyCard';
 import CourseSkeleton from '../components/CourseSkeleton';
 import Reveal from '../components/Reveal';
-import SeoHead from '../components/SeoHead';
 import HeroTitle from '../components/HeroTitle';
 
 import { useSiteOptions } from '../context/SiteOptionsContext';
@@ -190,12 +189,6 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
       <Head>
         <title>{categoria ? categoria.title : pagina.seo.titolo || "Corsi di formazione - Alètheia Srl"}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead
-          title={categoria ? categoria.title : "Corsi di formazione - Alètheia Srl"}
-          description={categoria ? categoria.description : "Scopri il catalogo completo dei corsi di formazione Alètheia Srl: sicurezza sul lavoro, fitosanitario, sicurezza alimentare, formazione finanziata e certificazioni digitali."}
-          url={categoria ? `/corsi/${categoria.slug}` : "/corsi"}
-          ogImage={pagina?.seo?.ogImage || seo.ogImage || undefined}
-        />
       </Head>
 
       <Header active="/corsi" />

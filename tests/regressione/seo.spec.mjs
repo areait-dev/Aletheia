@@ -7,7 +7,6 @@ import { ALL_NEWS } from '../../lib/newsData.js';
 
 const BASE = 'https://www.aletheiasrl.it';
 const PAGINE = urls.map((u) => u.url).filter((u) => !u.includes('?') && u !== '/url-inesistente-404');
-const SERVIZIO = ['/diagnostica', '/diagnostica-b', '/diagnostica-c'];
 const TITOLI_SEO = Object.fromEntries(ALL_NEWS.filter((n) => n.titoloSeo).map((n) => [`/news/${n.slug}`, n.titoloSeo]));
 
 async function leggi(request, url) {
@@ -20,7 +19,6 @@ test('ogni pagina ha canonical assoluto verso sé stessa, og:url uguale e metada
   const errori = [];
   const descrizioni = new Map();
   for (const url of PAGINE) {
-    if (SERVIZIO.includes(url)) continue;
     const $ = await leggi(request, url);
     const atteso = url === '/' ? `${BASE}/` : `${BASE}${url}`;
     const canonical = $('link[rel="canonical"]');

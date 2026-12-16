@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import * as cheerio from 'cheerio';
 
-for (const url of ['/url-inesistente-404', '/corsi/corso-che-non-esiste', '/news/articolo-che-non-esiste', '/formazione/non-esiste']) {
+for (const url of ['/url-inesistente-404', '/corsi/corso-che-non-esiste', '/news/articolo-che-non-esiste', '/formazione/non-esiste', '/diagnostica', '/diagnostica-b', '/diagnostica-c']) {
   test(`${url}: 404 reale, noindex, link utili e un solo H1 @rapido`, async ({ request }) => {
     const r = await request.get(url);
     expect(r.status()).toBe(404);

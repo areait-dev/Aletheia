@@ -1,5 +1,26 @@
 # Aggiornamento di Next (Pages Router) – ex "Migrazione ad App Router"
 
+## Stato finale (17 novembre 2026) – pulizia finale, branch `pulizia-finale`
+
+**Cosa è online.** Il sito è in produzione su Vercel (`aletheiasrl.vercel.app`, build di `master`). Il dominio `aletheiasrl.it` non punta ancora a Vercel. Next 16 (Pages Router, build con webpack), dati locali con WordPress headless opzionale (`WP_URL`), moduli via Resend, chatbot Gemini, redirect 301 dal vecchio sito (`docs/mappa-redirect-301.md`). **Esito dei test su questo branch (17 novembre 2026):** `npm run build:test` riuscita; suite completa `npm run test:regressione`: 391 passati su 393 al primo giro; i 2 falliti erano i test del calendario (`calendario-foglio-pagine.spec.mjs`), che costruiscono due build proprie e a volte si fermano per un controllo di sicurezza di Next che interroga il registro npm (fallimento intermittente della build, non del codice). Rilanciato il solo file: 7 su 7 passati (1 con ripetizione). Nessun test rosso. Se capita di nuovo, rilanciare il comando; non è un difetto del sito.
+
+**Fatto nella pulizia finale.** Tolte le pagine `/diagnostica`, `/diagnostica-b`, `/diagnostica-c`, `components/DiagnosticaPagina.js` e i test collegati (`diagnostica.spec.mjs`, `rotazione-larghezza.spec.mjs`); i tre indirizzi ora rispondono 404 (verificato in `pagina-404.spec.mjs`). Tolto il componente obsoleto `SeoHead` (la SEO la emette `SeoCentrale`). Tolti anche sei componenti mai importati (`AppleStyleNavbar`, `FormazioneValoreSection`, `JobOfferCard`, `PricingHeader`, `PricingSidebar`, `ServiceCard`). Cartella principale ripulita: documenti di design in `docs/design-system/`, script di verifica in `scripts/`, build di prova, log e file di lavoro eliminati. `CLAUDE.md` e `README.md` riallineati allo stato reale (regola dei verdi compresa); `.gitignore` aggiornato.
+
+**Da fare SOLO al passaggio dei DNS** (le istruzioni di dettaglio sono già in questo file, non sono state ripetute qui):
+- Resend: account, dominio `aletheiasrl.it` verificato, chiave API, variabili su Vercel e prove dei moduli: «Checklist lancio moduli» (sezione «Invio dei moduli via email»).
+- Rilanciare `node tests/regressione/audit-segnaposto.mjs <indirizzo>` e `node tests/regressione/audit-dati-schede.mjs <indirizzo>` (sezione «Blocchi per il lancio»).
+- Prova su un iPad vero, Safari compreso (sezione «iPad: viewport e scorrimento laterale»).
+- Dopo il cambio dei DNS: record della posta, redirect da apex a `www`, `URL_BASE=https://… npx playwright test tests/regressione/font.spec.mjs` contro la produzione.
+- Dal riepilogo del 12 novembre (`docs/riepilogo-sessione-2026-11-12.md`), da riverificare se ancora aperti: immagini che arrivano dal vecchio sito (news e avvisi) da scaricare in `public/images`; revisione della bozza privacy; «Prossimamente» in `/formazione/regionale`; loghi clienti in home (disattivati, serve il consenso).
+
+**Diagnostica e rotazione iPad (decisione del 17 novembre 2026).** La decisione del 13 novembre (tenere `/diagnostica*` fino a 14 giorni dopo il lancio) è **superata**: le pagine sono state tolte nella pulizia finale. Il rimedio «d» per la rotazione dell'iPad è **abbandonato**: eliminati anche `lib/rotazione-larghezza.js` e il suo test, e il branch `rotazione-script-d` è **abbandonato** (non va unito: si appoggia a pagine che non esistono più). Il problema della rotazione su iPad resta quindi non risolto e non in programma; il «primo punto da riprendere dopo il lancio» più sotto è annullato.
+
+**Punti lasciati aperti volutamente.**
+- ESLint non è installato (`next lint` non esiste più in Next 16).
+- 6 vulnerabilità non critiche nelle dipendenze (`npm audit`), da valutare dopo il lancio.
+- Stili inline (`style={{}}`, `<style jsx>`, `onMouseEnter`) e colori esadecimali nel codice esistente: si convertono solo quando si tocca il file (regola in `CLAUDE.md`).
+- File `.js` non convertiti a TypeScript.
+
 Branch di lavoro: `migrazione-app-router` (creato da `master`). Il ramo principale del repository si chiama **`master`**, non `main`: non si fa merge né push su `master`. Si pusha solo il branch.
 
 **Decisione del 2 novembre 2026: la migrazione all'App Router è SOSPESA.** Si fa solo la **Fase 1b**: aggiornare Next da 13.4.0 a 16 restando in Pages Router. Le Fasi 2–5 sono "rimandate" (vedi la sezione dedicata in fondo, con le note per riprenderle).
@@ -542,7 +563,7 @@ La migrazione all'App Router è sospesa. Note utili per riprenderla (decisioni g
 - **Altre decisioni minori:** approvate le proposte del report, salvo quelle che cambiano URL, status HTTP o aspetto (da chiedere).
 - **Regole:** un commit per passo, `MIGRAZIONE.md` aggiornato, mai su `master`, nessun redesign né refactoring extra.
 
-## DA TOGLIERE PRIMA DEL PASSAGGIO DEI DNS: pagina `/diagnostica` (6 novembre 2026)
+## FATTO (17 novembre 2026, pulizia finale): pagine `/diagnostica` tolte (storico del 6 novembre 2026)
 Pagine temporanee `/diagnostica`, `/diagnostica-b` (meta viewport senza `initial-scale`) e `/diagnostica-c` (`width=1024`): `pages/diagnostica*.js` + `components/DiagnosticaPagina.js`, test `tests/regressione/diagnostica.spec.mjs` (da eliminare tutti, prima dei DNS). La prima è la pagina originale per misurare sull'iPad vero che larghezza vede il sito (innerWidth, visualViewport, clientWidth/scrollWidth, devicePixelRatio, user agent, maxTouchPoints, pointer/hover, orientamento), perché lo scorrimento orizzontale segnalato su iPad in verticale non si riproduce in Chromium né in WebKit emulato. Ha `noindex`, non è linkata da nessuna parte e il sito non ha una sitemap. **Prima del passaggio dei DNS: eliminare i due file e riavviare la suite.** Se i dati dell'iPad spiegano il problema, annotare qui la causa e la correzione.
 
 ## iPad: viewport e scorrimento laterale (13 novembre 2026) – branch `viewport-ipad`, in attesa della prova sull'anteprima
@@ -592,5 +613,51 @@ Pagine temporanee `/diagnostica`, `/diagnostica-b` (meta viewport senza `initial
 - **Scoperta da ricordare per qualsiasi script futuro:** un `setAttribute('content', …)` sul meta viewport viene **rimesso a posto da `next/head` al render successivo** (circa 400 ms dopo, quando la pagina si ridisegna): il valore va tenuto nello stato di React e passato a `<meta content={…}>` (nella diagnostica: `metaAttivo`). Vale anche per il meta di `pages/_app.js`: se si tornerà a uno script sul sito, il meta di `_app.js` dovrà leggere il valore da uno stato/contesto e non essere modificato direttamente nel DOM.
 - **Se il rimedio d non funziona in modo pulito in entrambi i versi sull'iPad vero:** ci si ferma. Resta la variante B del meta viewport e la fascia grigia in orizzontale è un bug noto di Chrome su iPad (WebKit 170595), da rivalutare dopo il lancio. Se funziona: lo script del sito su un branch nuovo, anteprima e prova sull'iPad PRIMA del merge.
 - **Riscontro sul sito attuale (13 novembre 2026, ore 17:23, screenshot del committente).** `/chi-siamo` su `aletheiasrl.vercel.app` (solo variante B del meta, nessuno script di rotazione), iPad mini, Chrome in modalità desktop: dopo la rotazione **verticale → orizzontale** la pagina resta larga circa 744 px, con una **fascia grigia** a destra e il layout stretto (hamburger); nessuno scorrimento laterale. È il difetto "orizzontale rimasto stretto" descritto sopra; il file dello screenshot non è nel repository.
-- **Primo punto da riprendere dopo il lancio:** il rimedio **d** (`width=<outerWidth>` solo se serve, `lib/rotazione-larghezza.js`), da portare in uno script del sito su un **branch nuovo con anteprima**, da provare sull'iPad (Chrome e Safari, entrambi i versi, almeno 10 rotazioni) prima di ogni merge. La prova nella diagnostica è pubblicata (`/diagnostica-b`, `ab8ed2e`) ma **l'esito non è ancora registrato qui**. Ricordare: il valore del meta deve passare dallo stato di React, perché `next/head` riscrive un `setAttribute` sul DOM al render successivo. Fino ad allora la fascia grigia in orizzontale resta come bug noto di Chrome su iPad (WebKit 170595).
+- **(ANNULLATO il 17 novembre 2026: rimedio «d» abbandonato, vedi «Stato finale» in cima)** **Primo punto da riprendere dopo il lancio:** il rimedio **d** (`width=<outerWidth>` solo se serve, `lib/rotazione-larghezza.js`), da portare in uno script del sito su un **branch nuovo con anteprima**, da provare sull'iPad (Chrome e Safari, entrambi i versi, almeno 10 rotazioni) prima di ogni merge. La prova nella diagnostica è pubblicata (`/diagnostica-b`, `ab8ed2e`) ma **l'esito non è ancora registrato qui**. Ricordare: il valore del meta deve passare dallo stato di React, perché `next/head` riscrive un `setAttribute` sul DOM al render successivo. Fino ad allora la fascia grigia in orizzontale resta come bug noto di Chrome su iPad (WebKit 170595).
 - **CORREZIONE (13 novembre 2026, dopo la conferma del committente): la variante B NON risolve il difetto della rotazione.** Nelle note precedenti la B è presentata come soluzione del problema "grave" (scorrimento laterale in verticale). I dati dicono altro: nella copia di `/diagnostica-b` con "Nessun rimedio", dopo la rotazione in verticale `inner` era 744 ma `clientWidth`/`scrollWidth` 1133 e le media query ancora quelle dell'orizzontale; il committente conferma che in verticale **non compare l'hamburger** (layout desktop largo, con scorrimento laterale). Lo screenshot delle 17:23 mostra l'altro verso (orizzontale che resta a ~744 px con fascia grigia). Lettura che spiega tutto: **dopo una rotazione, in Chrome su iPad in modalità desktop, il layout resta quello dell'orientamento precedente, in entrambi i versi.** La B aiuta quando la pagina si apre già nell'orientamento giusto, non quando si ruota. Il difetto NON è solo estetico: in verticale c'è lo scorrimento laterale. Opzioni da valutare: rimedio d (`width=<outerWidth>`, esito della prova non ancora registrato) e, come ripiego, ricaricamento automatico della pagina quando dopo una rotazione `clientWidth` differisce da `outerWidth` di più di 20 px (solo touch, con `outerWidth` coincidente con `innerWidth`; non ricaricare se c'è un campo con testo digitato, per non perdere un modulo a metà).
+
+## PRIMA DEL PASSAGGIO DEI DNS: e-learning, record da conservare, TTL e controlli (aggiornato il 16 dicembre 2026)
+
+### 1. E-learning
+- La piattaforma è su `https://corsi.aletheiasrl.it/elearning2/` (verificato il 16/12: pagina e login rispondono 200). L'indirizzo è in un solo punto, `ELEARNING_URL` in `data/site-options.js`; i vecchi `/elearning2/...` fanno 301 allo stesso percorso (`next.config.js`). Test: `elearning.spec.mjs`. Il ramo `elearning-sottodominio` è superato.
+- Con `WP_URL` attivo il campo `header_elearning` di WordPress prevale sul valore locale.
+- **Aperto:** `/elearning3/` (corso ICDL, linkato dal vecchio sito) non è stata trovata su `corsi.aletheiasrl.it` (403 sulla cartella, 404 sul login): chiedere al tecnico. Il sito nuovo non la linka e non la reindirizza.
+
+### 2. Record DNS attuali da conservare TUTTI nella nuova configurazione
+Rilevati il 13/11 con una query al DNS pubblico (resolver 8.8.8.8). **Non è l'elenco completo:** da fuori non si vedono i nomi sconosciuti, i selettori DKIM non provati, i record di verifica (Google, Microsoft, ecc.) e le voci SRV. **L'elenco autoritativo è l'esportazione della zona dal pannello DNS** (name server `dns.technorail.com`, `dns2.technorail.com`, `dns3.arubadns.net`, `dns4.arubadns.cz`): chiederla al tecnico PRIMA di cambiare qualunque cosa e confrontarla con questa tabella.
+
+| Nome | Tipo | Valore rilevato | Funzione |
+|---|---|---|---|
+| `aletheiasrl.it` | A | `89.46.108.59` | sito attuale (sarà sostituito dal nuovo) |
+| `aletheiasrl.it` | AAAA | `2a00:6d40:4:1::c279:59` | **da togliere o sostituire con il cambio**: se resta, chi ha IPv6 continua ad andare al vecchio server |
+| `www` | A | `89.46.108.59` (non è un CNAME) | sito attuale (sarà sostituito) |
+| `aletheiasrl.it` | MX | `10 mx.aletheiasrl.it` | **posta in entrata** |
+| `mx` | A | 7 indirizzi `62.149.128.x` (Aruba) | destinazione dell'MX |
+| `aletheiasrl.it` | TXT | `v=spf1 include:spf.protection.outlook.com include:_spf.aruba.it ~all` | **SPF** (Microsoft + Aruba) |
+| `_dmarc` | TXT | `v=DMARC1; p=none; adkim=r; aspf=r;` | **DMARC** |
+| `resend._domainkey` | TXT | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCkNf46KTodifkDlxZ6sm7QfrIj5jpmf0xlFvS7c7goIEDrOKmD28vxeKhqUjBJigHqjtnhr5wp6ZNWuHDG1m5butxyq7ceesAnxPO4Ldpfi707H5ma0Qgu07iun229jU/2zt8kkEAAzdTRQ6KsjlV67ErfcKaHI6DZuI5p0CdabwIDAQAB` | **DKIM di Resend** (verifica Resend) |
+| `send` | CNAME | `send.forge.rmta.net` (che a sua volta ha TXT SPF `v=spf1 ip4:52.3.252.119 ip4:44.222.39.36 ip4:199.249.231.0/24 ~all` e MX `10 feedback.forge.rmta.net`) | **sottodominio di invio di Resend** |
+| `mail` | A | 7 indirizzi `62.149.128.x` | posta Aruba |
+| `webmail` | A | `62.149.158.91`, `62.149.158.92` | webmail Aruba |
+| `smtp` | A | `62.149.128.200`–`203` | posta in uscita Aruba |
+| `pop3` | A | 8 indirizzi `62.149.128.x` | posta Aruba |
+| `imap` | CNAME | `imaps.aruba.it` | posta Aruba |
+| `autodiscover` | CNAME | `autodiscover.outlook.com` | configurazione automatica Microsoft 365 |
+| `autoconfig` | CNAME | `autodiscover.aruba.it` | configurazione automatica Aruba |
+| `ftp` | A | `89.46.104.211` | FTP del vecchio hosting |
+| `corsi` | A | `31.11.36.26` | sottodominio già in uso |
+| `corsi` | MX | `10 mx.corsi.aletheiasrl.it` | posta del sottodominio `corsi` |
+| `corsi` | TXT | `v=spf1 include:_spf.aruba.it ~all` | SPF di `corsi` |
+| `mx.corsi` | A | 8 indirizzi `62.149.128.x` | destinazione dell'MX di `corsi` |
+| `aletheiasrl.it` | NS | `dns.technorail.com`, `dns2.technorail.com`, `dns3.arubadns.net`, `dns4.arubadns.cz` | **non cambiarli**: si modificano solo i record dentro la zona |
+
+Regole per il cambio: si cambiano **solo** `aletheiasrl.it` (A e AAAA) e `www`; tutti gli altri record restano com'è, a partire da MX, SPF, DMARC, DKIM, `send`, `mail/smtp/imap/pop3/webmail/autodiscover/autoconfig` e `corsi`. Il record SPF resta **uno solo** (non aggiungerne un secondo). Il sito nuovo non usa `ftp`: finché il vecchio hosting è attivo, lasciarlo.
+
+**Differenza con la checklist moduli (sopra):** quella descriveva per `send` un MX verso `amazonses.com` e un TXT SPF; il DNS reale ha invece un **CNAME** `send` → `send.forge.rmta.net`. I record di Resend risultano quindi già pubblicati: nella schermata di Resend (Domains) controllare che lo stato sia «Verified» e che i valori mostrati coincidano con la tabella.
+
+### 3. TTL e controlli
+- Il giorno prima del cambio portare a 300 s il TTL di `aletheiasrl.it` (A, AAAA) e `www`; riportarlo su a cambio verificato.
+- Dopo il cambio: posta in entrata e in uscita (SPF, DKIM, DMARC «pass»), invio da un modulo, apex → `www` in 301, HTTPS, un vecchio indirizzo Joomla in 301, `/robots.txt` e `/sitemap.xml`, nessun `X-Robots-Tag: noindex` su `www`, login e-learning, `URL_BASE=https://www.aletheiasrl.it npx playwright test font.spec.mjs`.
+- La tabella dei record è del 13/11: confrontarla con l'esportazione della zona prima di toccare il DNS.
+
+**Verifica del 16 dicembre 2026:** suite completa 401 passati su 404; i 3 rossi (`scorrimento.spec.mjs:16`, 5 fotogrammi contro 4, sotto carico) rilanciati da soli con un worker: 15/15 (tre giri). Il test resta da rendere più robusto.

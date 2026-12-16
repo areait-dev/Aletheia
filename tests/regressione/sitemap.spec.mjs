@@ -4,7 +4,7 @@ import * as cheerio from 'cheerio';
 import { urls } from './util.mjs';
 
 const BASE = 'https://www.aletheiasrl.it';
-const SERVIZIO = ['/richiedi-preventivo', '/iscrizione', '/pre-iscrizione', '/diagnostica', '/diagnostica-b', '/diagnostica-c', '/url-inesistente-404'];
+const SERVIZIO = ['/richiedi-preventivo', '/iscrizione', '/pre-iscrizione', '/url-inesistente-404'];
 
 async function leggiSitemap(request) {
   const r = await request.get('/sitemap.xml');

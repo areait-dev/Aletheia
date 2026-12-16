@@ -2,7 +2,6 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import NumberCounter from '../components/NumberCounter';
-import SeoHead from '../components/SeoHead';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
@@ -405,12 +404,6 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
       <Head>
         <title>{pagina.seo.titolo || "Alètheia Srl - Formazione Professionale"}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead
-          title="Alètheia Srl - Formazione Professionale"
-          description={pagina.seo.descrizione || "Alètheia Srl: ente di formazione professionale e Agenzia per il Lavoro a Vittoria (RG). Corsi finanziati, formazione obbligatoria, certificazioni e inserimento lavorativo."}
-          url="/"
-          ogImage={pagina.seo.ogImage || seo.ogImage || undefined}
-        />
       </Head>
 
       <Header active="/" />
