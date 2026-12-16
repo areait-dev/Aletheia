@@ -9,6 +9,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { initLenis, destroyLenis, scrollToTopNow } from '../lib/lenis';
 import SeoCentrale from '../components/SeoCentrale';
 import CookieConsent from '../components/CookieConsent';
+import GoogleAnalytics from '../components/GoogleAnalytics';
 import { SITE_OPTIONS } from '../data/site-options';
 import { SiteOptionsProvider } from '../context/SiteOptionsContext';
 
@@ -102,6 +103,7 @@ function MyApp({ Component, pageProps }) {
               />
               <Chatbot />
               <CookieConsent />
+              <GoogleAnalytics />
             </SiteOptionsProvider>
           </div>
       </ThemeProvider>
