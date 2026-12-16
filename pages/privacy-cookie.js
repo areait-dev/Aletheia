@@ -2,7 +2,8 @@ import { Children, cloneElement } from 'react';
 import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { finalitaTrattamento, categorieCookie, censimentoCookie, cronologiaRevisioni } from '../data/privacy';
+import { finalitaTrattamento, categorieCookie, censimentoCookie, cronologiaRevisioni, trattamentoModuliResend, altriFornitori } from '../data/privacy';
+import GestisciCookie from '../components/GestisciCookie';
 import { getPagina } from '../lib/wp-pagine';
 import { isrOptions } from '../lib/wp';
 import { withSiteOptions } from '../lib/wp-site';
@@ -144,12 +145,17 @@ export default function PrivacyCookie({ pagina }) {
                 esterni nominati responsabili del trattamento ai sensi dell&apos;art. 28 GDPR. I dati possono essere
                 comunicati a soggetti pubblici o autorità quando previsto dalla legge.
               </p>
+              <p>{trattamentoModuliResend.destinatari}</p>
+              <p>{trattamentoModuliResend.regione}</p>
+              <p>{trattamentoModuliResend.conservazione}</p>
+              {altriFornitori.map((t) => <p key={t}>{t}</p>)}
 
               <SubTitle>1.4 Trasferimenti extra UE</SubTitle>
               <p>
                 Eventuali trasferimenti verso Paesi extra UE avverranno solo in presenza di adeguate garanzie ai sensi
                 del GDPR (decisioni di adeguatezza, clausole contrattuali standard, ecc.).
               </p>
+              <p>{trattamentoModuliResend.extraUe}</p>
 
               <SubTitle>1.5 Diritti dell&apos;interessato</SubTitle>
               <p className="mb-3">
@@ -214,6 +220,7 @@ export default function PrivacyCookie({ pagina }) {
                 revocare il consenso in qualsiasi momento tramite il link o pulsante &quot;Gestisci preferenze
                 cookie&quot;.
               </p>
+              <GestisciCookie />
             </div>
 
             {/* ══════════════ 3. TESTO BANNER COOKIE ══════════════ */}
@@ -228,9 +235,8 @@ export default function PrivacyCookie({ pagina }) {
               <blockquote className="border-l-4 border-primary dark:border-primary-on-dark bg-gray-50 dark:bg-gray-800 rounded-r-xl px-5 py-4 italic text-gray-700 dark:text-gray-200">
                 Questo sito utilizza cookie tecnici necessari al funzionamento e, previo consenso, cookie o strumenti
                 di terze parti per statistiche, contenuti incorporati o altre finalità indicate nella Cookie Policy.
-                Puoi accettare tutti i cookie, rifiutare quelli non necessari o personalizzare le tue preferenze. Puoi
-                modificare o revocare il consenso in qualsiasi momento tramite il link &quot;Gestisci preferenze
-                cookie&quot;.
+                Puoi accettare o rifiutare i cookie non necessari e modificare la scelta in qualsiasi momento con il
+                pulsante &quot;Gestisci preferenze cookie&quot; di questa pagina.
               </blockquote>
             </div>
 

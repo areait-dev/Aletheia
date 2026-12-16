@@ -8,6 +8,13 @@ export const finalitaTrattamento = [
     base: 'Esecuzione di misure precontrattuali o contrattuali; legittimo interesse al riscontro',
     conservazione: 'Per il tempo necessario al riscontro e, se rilevante, secondo i termini contrattuali/amministrativi applicabili.',
   },
+  // BOZZA da rivedere (titolare / consulente privacy): invio dei moduli del sito tramite Resend. Le voci tra parentesi quadre sono da confermare.
+  {
+    finalita: 'Invio dei moduli del sito (preventivo, contatti, candidatura con CV, azienda, formazione obbligatoria, corsi PA, reclami e proposte, iscrizione e pre-iscrizione)',
+    dati: 'Nome, cognome, e-mail, telefono, contenuto della richiesta, eventuale CV o allegato inserito dall’utente, indirizzo IP per la prevenzione degli abusi',
+    base: 'Misure precontrattuali su richiesta dell’interessato; consenso per i dati contenuti nel CV o negli allegati; legittimo interesse alla sicurezza del modulo',
+    conservazione: '[DA DEFINIRE dal Titolare: periodo di conservazione delle e-mail ricevute in info@aletheiasrl.it]. Il sito non conserva i dati dei moduli su proprio database.',
+  },
   {
     finalita: 'Gestione iscrizioni, richieste informative, servizi formativi e rapporti con utenti/clienti',
     dati: 'Dati anagrafici, contatti, dati professionali, dati necessari all’erogazione del servizio',
@@ -40,6 +47,28 @@ export const finalitaTrattamento = [
   },
 ];
 
+// BOZZA da rivedere prima della pubblicazione (NON unire a master senza revisione del Titolare o del consulente privacy).
+// Testi su Resend, usati da pages/privacy-cookie.js (sezioni 1.3 e 1.4). Vanno verificati sul contratto e sul DPA di Resend:
+// regione, sub-responsabili e tempi di conservazione dei log sono dichiarati dal fornitore, non dal sito.
+export const trattamentoModuliResend = {
+  destinatari:
+    'Le richieste inviate dai moduli del sito sono trasmesse tramite il servizio di invio e-mail Resend (Resend, Inc., Stati Uniti), che agisce come responsabile del trattamento ai sensi dell’art. 28 GDPR in base a un accordo sul trattamento dei dati (DPA) sottoscritto da Alètheia S.r.l. [DA VERIFICARE: DPA accettato nella dashboard di Resend]. Resend trasmette il messaggio alla casella info@aletheiasrl.it; il sito non conserva il contenuto dei moduli su un proprio database.',
+  regione:
+    'Il servizio è configurato sulla regione dell’Unione Europea [DA VERIFICARE: regione EU selezionata nell’account Resend al momento dell’aggiunta del dominio].',
+  conservazione:
+    'Resend conserva i registri tecnici di invio per il tempo indicato nella propria informativa [DA VERIFICARE: periodo]. Le e-mail ricevute da Alètheia S.r.l. sono conservate per il tempo indicato nella tabella delle finalità.',
+  extraUe:
+    'Poiché il fornitore è una società con sede negli Stati Uniti, un accesso o un trasferimento di dati verso Paesi extra UE può avvenire solo con le garanzie previste dal GDPR: decisione di adeguatezza (EU-US Data Privacy Framework, se il fornitore vi aderisce) oppure clausole contrattuali standard incluse nel DPA [DA VERIFICARE: quale garanzia si applica].',
+};
+
+// BOZZA da rivedere (titolare / consulente privacy): altri fornitori usati dal sito nuovo (sezioni 1.3 e 1.4 della pagina).
+export const altriFornitori = [
+  'Il sito è ospitato sulla piattaforma Vercel (Vercel Inc., Stati Uniti), che tratta indirizzi IP e log tecnici necessari a erogare il servizio [DA VERIFICARE: DPA, regione di esecuzione e periodo di conservazione dei log].',
+  'Previo consenso, il sito usa Google Analytics 4 (Google Ireland Limited) per statistiche di navigazione. Senza consenso lo strumento non viene caricato [DA VERIFICARE: DPA accettato nell’account Analytics, periodo di conservazione impostato, condivisione dei dati con Google].',
+  'L’assistente del sito (chatbot) risponde con domande frequenti predefinite e, quando non bastano, invia il testo della domanda al servizio Gemini di Google per generare la risposta. Si invita a non inserire dati personali nella chat [DA VERIFICARE: piano e condizioni di trattamento del servizio Gemini utilizzato].',
+  'Google Ireland e Vercel possono trattare dati anche al di fuori dell’Unione Europea, con le garanzie previste dal GDPR (decisione di adeguatezza EU-US Data Privacy Framework o clausole contrattuali standard) [DA VERIFICARE per ciascun fornitore].',
+];
+
 export const categorieCookie = [
   { nome: 'Cookie tecnici o strettamente necessari', nota: 'Non richiedono consenso' },
   { nome: 'Cookie di preferenza', nota: 'Richiedono consenso' },
@@ -51,21 +80,12 @@ export const categorieCookie = [
 export const censimentoCookie = [
   {
     categoria: 'Tecnico',
-    nome: 'Cookie di sessione del CMS / sito - nome tecnico variabile',
-    fornitore: 'Alètheia S.r.l. / piattaforma sito',
-    finalita: 'Gestione della sessione, sicurezza e corretta navigazione del sito',
-    durata: 'Sessione',
+    nome: 'cookie-consent (memoria locale del browser)',
+    fornitore: 'Alètheia S.r.l.',
+    finalita: 'Memorizza la scelta espressa sul banner (accetta o rifiuta)',
+    durata: 'Fino alla cancellazione da parte dell’utente',
     base: 'Non richiede consenso',
-    note: 'Da confermare con scansione tecnica (Joomla/index.php).',
-  },
-  {
-    categoria: 'Tecnico',
-    nome: 'Cookie di preferenza consenso cookie - nome tecnico variabile',
-    fornitore: 'Alètheia S.r.l. / eventuale CMP o plugin',
-    finalita: 'Memorizzazione delle preferenze cookie dell’utente e prova tecnica della scelta',
-    durata: '6/12 mesi',
-    base: 'Non richiede consenso',
-    note: 'Necessario se sono presenti cookie non tecnici.',
+    note: '',
   },
   {
     categoria: 'Tecnico / autenticazione',
@@ -78,12 +98,12 @@ export const censimentoCookie = [
   },
   {
     categoria: 'Statistico',
-    nome: 'Analytics, se presente (es. Google Analytics, Matomo)',
-    fornitore: 'Fornitore analytics da verificare',
-    finalita: 'Statistiche di navigazione, performance sito',
-    durata: 'Secondo configurazione',
-    base: 'Consenso (salvo anonimizzazione completa)',
-    note: '',
+    nome: '_ga, _ga_<ID> (Google Analytics 4)',
+    fornitore: 'Google Ireland Limited',
+    finalita: 'Statistiche di navigazione e prestazioni del sito',
+    durata: 'Fino a 2 anni',
+    base: 'Consenso preventivo',
+    note: 'Caricati solo dopo «Accetta».',
   },
   {
     categoria: 'Terze parti / contenuti incorporati',
@@ -117,4 +137,5 @@ export const censimentoCookie = [
 export const cronologiaRevisioni = [
   { rev: 'Rev. 00', data: '10/01/2022', descrizione: 'Versione pubblicata sul sito.' },
   { rev: 'Rev. 01', data: '30/04/2026', descrizione: 'Aggiornamento GDPR, Cookie Policy, consenso, tabella cookie e indicazioni operative.' },
+  { rev: 'Rev. 02 (BOZZA)', data: '16/12/2026', descrizione: 'Bozza: invio dei moduli tramite Resend, Google Analytics con consenso, assistente del sito, hosting, gestione delle preferenze cookie. Da rivedere prima della pubblicazione.' },
 ];
