@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const src = path.resolve(__dirname, '..', 'design-system-extracted.md');
-const out = path.resolve(__dirname, '..', 'design-system-extracted.html');
+const src = path.resolve(__dirname, '..', 'docs', 'design-system', 'design-system-extracted.md');
+const out = path.resolve(__dirname, '..', 'docs', 'design-system', 'design-system-extracted.html');
 
 const md = fs.readFileSync(src, 'utf8');
 const lines = md.split(/\r?\n/);

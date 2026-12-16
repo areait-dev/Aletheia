@@ -92,7 +92,7 @@ Obiettivo del committente: nessun URL cambia mai per un ritocco al titolo.
 | Foto «Lunch atop a Skyscraper» | **Già sostituita** il 10/11 (`f294bd5`); resta da verificare la licenza della nuova foto (rapporto aggiornato, modifica **non ancora committata**) |
 | Sitemap | **Esiste** (`pages/sitemap.xml.js`); la nota «nessuna sitemap» in MIGRAZIONE.md è vecchia |
 | Reveal, regole di sicurezza | **Ancora da fare**: `components/Reveal.tsx` non ha fail-open, né rete di sicurezza senza `IntersectionObserver`, né timer, né `<noscript>` |
-| `/diagnostica`, `-b`, `-c` + `diagnostica.spec.mjs` | **Ancora da togliere** prima dei DNS (i file ci sono) |
+| `/diagnostica`, `-b`, `-c` + `diagnostica.spec.mjs` | **Tolte il 17/11** (pulizia finale, branch `pulizia-finale`) |
 | «Prossimamente» in `/formazione/regionale` | **Ancora aperto** (`pages/formazione/regionale.js:79`), da decidere se è stato reale |
 | Loghi clienti in home | **Ancora disattivati** (`{false && …}`, `pages/index.js:801`), serve il consenso dei clienti |
 | «Da definire» (Macchine movimento terra, 6 varianti) | **Ancora aperto**, in attesa del reparto formazione |

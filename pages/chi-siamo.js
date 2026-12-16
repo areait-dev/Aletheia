@@ -4,7 +4,6 @@ import Footer from '../components/Footer';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Header from '../components/Header';
-import SeoHead from '../components/SeoHead';
 import { getLenis } from '../lib/lenis';
 import Reveal from '../components/Reveal';
 import { getPartners } from '../lib/wp-partner';
@@ -219,12 +218,6 @@ export default function ChiSiamo({ ecoLoghi, pagina, storia, tabsLista, puntiFor
       <Head>
         <title>{pagina.seo.titolo || "Chi Siamo - Alètheia Srl"}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead
-          title="Chi Siamo - Alètheia Srl"
-          description="Alètheia Srl: mission, vision e valori di un ente di formazione professionale e Agenzia per il Lavoro attivo dal 2005 a Vittoria (RG), parte del gruppo Promotergroup."
-          url="/chi-siamo"
-          ogImage={pagina.seo.ogImage || seo.ogImage || undefined}
-        />
       </Head>
 
       <Header active="/chi-siamo" />

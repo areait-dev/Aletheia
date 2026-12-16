@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Header from './Header';
 import Footer from './Footer';
-import SeoHead from './SeoHead';
 import { useSiteOptions } from '../context/SiteOptionsContext';
 import { validaModulo } from '../lib/moduli';
 import { useInvioModulo } from '../lib/use-invio-modulo';
@@ -142,7 +141,6 @@ export default function ModuloIscrizione({ tipo = 'iscrizione' }) {
       <Head>
         <title>{T.pageTitle}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead title={T.pageTitle} description={T.pageDescription} url={T.url} ogImage={seo.ogImage || undefined} />
       </Head>
 
       <Header active="/corsi" />

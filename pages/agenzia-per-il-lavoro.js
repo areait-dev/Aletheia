@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
-import SeoHead from '../components/SeoHead';
 import { formatDate } from '../lib/newsData';
 import { getNewsList } from '../lib/wp-news';
 import Reveal from '../components/Reveal';
@@ -142,12 +141,6 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
       <Head>
         <title>Agenzia per il Lavoro - Alètheia Srl</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead
-          title="Agenzia per il Lavoro - Alètheia Srl"
-          description="Alètheia Srl - Agenzia per il Lavoro autorizzata. Servizi di somministrazione, ricerca e selezione, outplacement e formazione professionale in Sicilia."
-          url="/agenzia-per-il-lavoro"
-          ogImage={seo.ogImage || undefined}
-        />
       </Head>
 
       <Header active="/agenzia-per-il-lavoro" />

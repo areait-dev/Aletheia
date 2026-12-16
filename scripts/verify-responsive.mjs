@@ -1,5 +1,5 @@
 // Verifica di responsività su più breakpoint (stesso approccio "manuale" di
-// verify-scroll.mjs / verify-chatbot.mjs / verify-contatti.mjs): apre il dev server
+// scripts/verify-scroll.mjs / verify-chatbot.mjs / verify-contatti.mjs): apre il dev server
 // locale già in esecuzione, naviga un set di pagine a diverse dimensioni di viewport,
 // salva uno screenshot per ogni combinazione e fa controlli programmatici sui problemi
 // di responsività più comuni. Non modifica alcun file: solo verifica + report.

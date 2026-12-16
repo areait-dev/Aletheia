@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import SeoHead from '../components/SeoHead';
 import { darkTokens } from '../lib/darkTokens';
 import { getCookieConsent } from '../components/CookieConsent';
 import { getSedi } from '../lib/wp-sedi';
@@ -45,8 +44,7 @@ function buildInfoItems(identita) {
 }
 
 // Unica fonte per title/description della pagina: usati sia nel <title> reale
-// (che SeoHead non gestisce) sia passati a SeoHead per description/OG/Twitter,
-// così il testo non è scritto due volte nel markup.
+// sia nei dati SEO della pagina (SeoCentrale), così il testo non è scritto due volte nel markup.
 const PAGE_TITLE = 'Contatti - Alètheia Srl';
 const PAGE_DESCRIPTION = "Contatta Alètheia Srl: sede a Vittoria (RG), telefono +39 0932 862613, email info@aletheiasrl.it. Formazione professionale e agenzia per il lavoro in Sicilia.";
 
@@ -121,7 +119,6 @@ export default function Contatti({ sedi: SEDI, pagina }) {
       <Head>
         <title>{PAGE_TITLE}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead title={PAGE_TITLE} description={PAGE_DESCRIPTION} url="/contatti" ogImage={pagina.seo.ogImage || seo.ogImage || undefined} />
       </Head>
 
       <Header active="/contatti" />

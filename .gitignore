@@ -36,3 +36,9 @@ npm-debug.log*
 
 # screenshot di riferimento dei test visivi: NON versionati (rigenerabili, vedi MIGRAZIONE.md)
 /tests/riferimenti/immagini/
+
+# pulizia finale: cartelle di build di prova, file di lavoro e uscite di strumenti che non vanno versionati
+/.next-*/
+/*.png
+/Claude outputs/
+scripts/tmp/

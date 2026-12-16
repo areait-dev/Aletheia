@@ -1,57 +1,29 @@
-# Alètheia Srl - Bozzetto Next.js per Tema iTeach
+# Alètheia Srl - sito ufficiale
 
-Questo è un bozzetto realizzata con Next.js che mostra come i contenuti di Alètheia Srl apparirebbero applicando lo stile del tema WordPress iTeach.
+Sito di Alètheia Srl (formazione professionale e Agenzia per il Lavoro): corsi, calendario, aiuti di Stato, news, agenzia per il lavoro, moduli di contatto e iscrizione, chatbot.
 
-## Scopo
-Questo progetto serve come mockup da mostrare al proprietario del tema iTeach per dimostrare:
-- Come i contenuti reali di Alètheia Srl si integrerebbero nello stile iTeach
-- La struttura a blocchi, le card definite, i badge di categoria, le ombreggiature morbide
-- La tipografia e la palette colori ispirate a iTeach
+Tecnologie: Next.js 16 (Pages Router, build con webpack), React 19, Tailwind CSS. Dati locali, con WordPress headless opzionale (`WP_URL`); moduli via Resend; chatbot con Gemini.
 
-## Tecnologie Utilizzate
-- Next.js 13.4.0
-- React 18.2.0
-- CSS3 puro (variabili CSS, Flexbox/Grid)
-- Font Awesome 6.5.0 (tramite CDN)
-- Google Fonts (Plus Jakarta Sans)
+## Avvio
 
-## Come Eseguire il Progetto Locale
-
-1. **Clona o copia i file** in una cartella locale
-2. **Installa le dipendenze**:
-   ```bash
-   npm install
-   ```
-3. **Avvia il server di sviluppo**:
-   ```bash
-   npm run dev
-   ```
-4. Apri [http://localhost:3000](http://localhost:3000) nel tuo browser
-
-## Struttura del Progetto
-```
-aletheia-srl-next/
-├── pages/
-│   ├── _app.js          // Impostazioni globali (CSS, font)
-│   └── index.js         // Pagina principale con tutte le sezioni
-├── styles/
-│   └── globals.css      // Tutto lo stile ispirato a iTeach
-├── package.json         // Dipendenze e script
-└── README.md            // Questo file
+```bash
+npm install
+cp .env.example .env.local   # poi compilare le variabili che servono (senza, il sito funziona con i dati locali)
+npm run dev                  # http://localhost:3000
 ```
 
-## Note Importanti
-- Questo è **SOLO un bozzetto dimostrativo** - non è un tema WordPress funzionante
-- Per utilizzare effettivamente lo stile iTeach, è necessario acquistare e installare il tema ufficiale su WordPress
-- Questo mockup mostra come apparirebbero i contenuti di Alètheia Srl una volta applicato il tema iTeach
-- Tutte le sezioni (header, hero, servizi, corsi in evidenza, e-learning, footer) sono presenti e responsive
-- Il design utilizza esattamente le stesse variabili colori, tipografia e componenti visivi dello stile iTeach descritto nelle richieste
+## Comandi
 
-## Prossimi Passi Dopo l'Acquisto del Tema iTeach
-1. Installare WordPress e il tema iTeach
-2. Utilizzare il Customizer o Elementor Pro per ricreare questa struttura
-3. Sostituire i contenuti placeholder con quelli reali di Alètheia Srl
-4. Ottimizzare per SEO e performance
+| Comando | Cosa fa |
+| --- | --- |
+| `npm run dev` | server di sviluppo |
+| `npm run build` / `npm start` | build di produzione e avvio in locale |
+| `npm run build:test` | build di prova in `.next-test`, necessaria ai test |
+| `npm run test:rapido` | `build:test` + test marcati `@rapido` |
+| `npm run test:regressione` | suite Playwright completa (circa 18 minuti) |
 
----
-*Realizzato come bozzetto per presentazione al proprietario del tema iTeach - Giugno 2026*
+## Documentazione
+
+- `CLAUDE.md`: regole di lavoro, struttura del progetto, stili, dark mode, componenti condivisi.
+- `MIGRAZIONE.md`: stato del lancio, cosa fare al passaggio dei DNS, storia delle decisioni.
+- `wordpress/README.md`: collegamento al WordPress headless.

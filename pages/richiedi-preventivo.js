@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import SeoHead from '../components/SeoHead';
 import { useSiteOptions } from '../context/SiteOptionsContext';
 import { isrOptions } from '../lib/wp';
 import { withSiteOptions } from '../lib/wp-site';
@@ -140,7 +139,6 @@ export default function RichiediPreventivo() {
       <Head>
         <title>{PAGE_TITLE}</title>
         <link rel="icon" type="image/png" href="/favicon.png" />
-        <SeoHead title={PAGE_TITLE} description={PAGE_DESCRIPTION} url="/richiedi-preventivo" ogImage={seo.ogImage || undefined} />
       </Head>
 
       <Header active="/corsi" />
