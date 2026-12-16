@@ -13,7 +13,7 @@ test('OSS: contenuto completo, 1000 ore, minimo 15, luogo con mappa @rapido', as
   const mappa = scheda.getByRole('link', { name: /Vittoria \(RG\)/ });
   await expect(mappa).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.*Vittoria/);
   await expect(mappa).toHaveAttribute('target', '_blank');
-  for (const v of ['Per accedere al percorso sono richiesti:', 'Aver compiuto 18 anni alla data di iscrizione', 'Durante il corso acquisirai competenze per:', 'Qual è la differenza tra OSS e OSA?']) await expect(main).toContainText(v);
+  for (const v of ["I requisiti generali previsti per l'accesso alla formazione OSS sono:", 'Aver compiuto 18 anni.', 'Possedere l\'idoneità richiesta', 'graduatorie ATA', 'riconosciuta a livello europeo', 'Lunedì, Mercoledì e Venerdì', 'Durante il corso acquisirai competenze per:', 'Qual è la differenza tra OSS e OSA?']) await expect(main).toContainText(v);
   await expect(main).toContainText('Il corso parte al raggiungimento di 15 iscritti'); // sidebar a iscrizione, invariata
   await page.getByRole('button', { name: 'Moduli' }).click();
   for (const v of ['Area socioculturale, legislativa e istituzionale', 'Area tecnico-operativa', 'Area relazionale', 'Esercitazioni e tirocinio', 'Esperienze di tirocinio presso strutture e servizi convenzionati']) await expect(main).toContainText(v);

@@ -661,3 +661,5 @@ Regole per il cambio: si cambiano **solo** `aletheiasrl.it` (A e AAAA) e `www`; 
 - La tabella dei record è del 13/11: confrontarla con l'esportazione della zona prima di toccare il DNS.
 
 **Verifica del 16 dicembre 2026:** suite completa 401 passati su 404; i 3 rossi (`scorrimento.spec.mjs:16`, 5 fotogrammi contro 4, sotto carico) rilanciati da soli con un worker: 15/15 (tre giri). Il test resta da rendere più robusto.
+
+**iPad, chiuso il 16 dicembre 2026 (riscontro del committente):** il difetto di rotazione era di Chrome non aggiornato; dopo l'aggiornamento il sito funziona in orizzontale e in verticale. Superate le note precedenti sul difetto e sulla prova su iPad da fare.

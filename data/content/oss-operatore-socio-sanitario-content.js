@@ -1,7 +1,7 @@
 // Contenuti editoriali per la famiglia "OSS - Operatore Socio Sanitario" (family.id 'oss-operatore-socio-sanitario'), variante unica
 // (tipo 'corso'). Chiave posizionale 'livello-1'.
 // FONTE: documento Word "Corso OSS.docx" (cartella NUOVO SITO ALETHEIA / CONTENUTI DEF / corsi qualificati, 5 novembre 2026).
-// Testi copiati SENZA modifiche. DURATA: 1000 ore dal documento (prima la pagina mostrava "Qualifica Riconosciuta").
+// Presentazione e requisiti aggiornati dal documento del 16 dicembre 2026. Testi copiati SENZA modifiche. DURATA: 1000 ore dal documento (prima la pagina mostrava "Qualifica Riconosciuta").
 // NON PUBBLICATE le ore dei moduli: il documento indica "4 ore" per l'area socioculturale e "7 ore" per quella tecnico-operativa e niente per
 // quella relazionale, valori non compatibili con 1000 ore (sembrano residui di un altro modello): da chiedere al reparto formazione la
 // ripartizione ufficiale. Nella tabella dei moduli compare "-".
@@ -20,22 +20,28 @@ module.exports = {
       luogoCorso: { testo: "Vittoria (RG)", indirizzo: "Via del Carrubo snc, 97019 Vittoria (RG)" },
       prezzo: null,
 
-      descrizione: `Il corso OSS - Operatore Socio Sanitario è un percorso di formazione professionale finalizzato al conseguimento della qualifica di Operatore Socio Sanitario, una figura che svolge attività di assistenza e supporto alle persone in condizioni di fragilità, parziale o totale perdita di autonomia.
+      descrizione: `Il corso per Operatore Socio-Sanitario (OSS) da 1.000 ore è un percorso di formazione professionale pensato per chi desidera lavorare nel settore socio-sanitario, collaborando con infermieri, medici e altri professionisti sanitari e sociali, assistendo le persone in difficoltà e contribuendo concretamente al loro benessere.
 
-Il corso forma professionisti in grado di rispondere ai bisogni primari della persona, promuoverne il benessere e favorirne l'autonomia, collaborando con le altre figure professionali presenti nei servizi sanitari, socio-sanitari e assistenziali.
+L'OSS non si limita ad aiutare nelle attività quotidiane ma rappresenta anche un importante punto di riferimento umano per le persone assistite in condizioni di fragilità, parziale o totale perdita di autonomia.
 
-Il percorso formativo combina lezioni teoriche, esercitazioni pratiche e tirocinio, consentendo ai partecipanti di acquisire conoscenze e competenze utili per operare in diversi contesti di assistenza.
+È un'opportunità per entrare in un settore in cui sono importanti la preparazione, la sensibilità umana e la capacità di lavorare in squadra.
 
-Il corso OSS è autofinanziato: la partecipazione prevede il pagamento di una quota di iscrizione e frequenza. Al termine del percorso, previo superamento dell'esame finale, è previsto il rilascio della qualifica professionale di Operatore Socio Sanitario, secondo la disciplina regionale vigente.`,
+Inoltre consente di ottenere 1 punto nelle graduatorie ATA per il profilo di Collaboratore scolastico.
+
+Il corso OSS è autofinanziato: la partecipazione prevede il pagamento di una quota di iscrizione e frequenza. Al termine del percorso, previo superamento dell'esame finale, è previsto il rilascio della qualifica professionale di Operatore Socio Sanitario, secondo la disciplina regionale vigente. La qualifica rilasciata è riconosciuta a livello europeo.
+
+Le lezioni saranno Lunedì, Mercoledì e Venerdì dalle 14 alle 18.00 presso la sede di Vittoria (RG) in via Del Carrubo`,
 
       aChiERivoltoIntro: `Il corso è rivolto a chi desidera intraprendere una professione nell'ambito dell'assistenza alla persona e acquisire una qualifica professionale per lavorare nei servizi sanitari, socio-sanitari e assistenziali.
 
-Per accedere al percorso sono richiesti:`,
+I requisiti generali previsti per l'accesso alla formazione OSS sono:`,
       aChiERivolto: [
-        "Aver compiuto 18 anni alla data di iscrizione",
-        "Essere in possesso del diploma di scuola secondaria di primo grado (licenza media)",
+        "Aver compiuto 18 anni.",
+        "Essere in possesso almeno del diploma di scuola secondaria di primo grado (licenza media).",
+        "Per i titoli di studio conseguiti all'estero, presentare la documentazione richiesta per il riconoscimento o la dichiarazione di valore, secondo i casi.",
+        "Per i cittadini stranieri, possedere una conoscenza adeguata della lingua italiana secondo i requisiti regionali.",
+        "Possedere l'idoneità richiesta per lo svolgimento delle attività formative e del tirocinio.",
       ],
-      aChiERivoltoNota: "Per i titoli di studio conseguiti all'estero sono previste specifiche condizioni di riconoscimento e, nei casi richiesti, la certificazione della conoscenza della lingua italiana.",
 
       cosaImparaIntro: "Durante il corso acquisirai competenze per:",
       cosaImparerai: [
