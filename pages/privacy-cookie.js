@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { finalitaTrattamento, categorieCookie, censimentoCookie, cronologiaRevisioni } from '../data/privacy';
+import GestisciCookie from '../components/GestisciCookie';
 import { getPagina } from '../lib/wp-pagine';
 import { isrOptions } from '../lib/wp';
 import { withSiteOptions } from '../lib/wp-site';
@@ -214,6 +215,7 @@ export default function PrivacyCookie({ pagina }) {
                 revocare il consenso in qualsiasi momento tramite il link o pulsante &quot;Gestisci preferenze
                 cookie&quot;.
               </p>
+              <GestisciCookie />
             </div>
 
             {/* ══════════════ 3. TESTO BANNER COOKIE ══════════════ */}
