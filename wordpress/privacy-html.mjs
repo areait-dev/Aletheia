@@ -11,7 +11,7 @@ const table = (head, rows) =>
     .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>`;
 
-export function privacyHtml({ finalitaTrattamento, categorieCookie, censimentoCookie, cronologiaRevisioni }) {
+export function privacyHtml({ finalitaTrattamento, premessaCookie, categorieCookie, notaMarketing, censimentoCookie, risorseEsterne, gestioneConsenso, cronologiaRevisioni }) {
   const titolare = [
     ['Titolare:', 'Alètheia S.r.l.'],
     ['P.IVA:', '01524530894'],
@@ -50,17 +50,16 @@ export function privacyHtml({ finalitaTrattamento, categorieCookie, censimentoCo
 
     '<h2 id="cookie-policy">Cookie Policy</h2>',
     '<h3>2.1 Premessa</h3>',
-    '<p>Il sito utilizza cookie per garantire il funzionamento e raccogliere statistiche. La semplice prosecuzione della navigazione, lo scroll o la chiusura del banner non costituiscono consenso valido.</p>',
+    `<p>${esc(premessaCookie)}</p>`,
     '<h3>2.2 Categorie di cookie</h3>',
     `<ul>${categorieCookie.map((c) => `<li><strong>${esc(c.nome)}</strong> (${esc(c.nota)})</li>`).join('')}</ul>`,
+    `<p>${esc(notaMarketing)}</p>`,
     '<h3>2.3 Tabella di censimento dei cookie</h3>',
     table(['Categoria', 'Nome', 'Fornitore', 'Finalità', 'Durata', 'Base giuridica', 'Note'], censimentoCookie.map((c) => [c.categoria, c.nome, c.fornitore, c.finalita, c.durata, c.base, c.note || '—'])),
     '<h3>2.4 Gestione del consenso</h3>',
-    '<p>Per impostazione predefinita sono attivi solo i cookie tecnici. L’utente può modificare o revocare il consenso in qualsiasi momento tramite il link o pulsante “Gestisci preferenze cookie”.</p>',
-
-    '<h2>Testo per il banner cookie</h2>',
-    '<p>Copia ufficiale di riferimento per il componente banner di consenso cookie del sito.</p>',
-    '<blockquote>Questo sito utilizza cookie tecnici necessari al funzionamento e, previo consenso, cookie o strumenti di terze parti per statistiche, contenuti incorporati o altre finalità indicate nella Cookie Policy. Puoi accettare tutti i cookie, rifiutare quelli non necessari o personalizzare le tue preferenze. Puoi modificare o revocare il consenso in qualsiasi momento tramite il link “Gestisci preferenze cookie”.</blockquote>',
+    `<p>${esc(gestioneConsenso)}</p>`,
+    '<h3>2.5 Risorse esterne senza cookie</h3>',
+    `<p>${esc(risorseEsterne)}</p>`,
 
     '<h2>Cronologia revisioni</h2>',
     table(['Revisione', 'Data', 'Descrizione'], cronologiaRevisioni.map((r) => [r.rev, r.data, r.descrizione])),

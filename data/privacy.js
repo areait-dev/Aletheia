@@ -40,81 +40,90 @@ export const finalitaTrattamento = [
   },
 ];
 
+// ── Cookie Policy ───────────────────────────────────────────────────────────────────────────
+// Dati ricavati dal codice e da una scansione a browser pulito (17/12/2026) sulla build del sito: senza consenso non viene
+// impostato nessun cookie, solo due voci di localStorage; con tutti i consensi compaiono solo _ga e _ga_NSW74E2HE9 (395 giorni).
+// Le categorie sono le stesse del pannello «Personalizza» (components/CookiePreferenze.tsx).
+
+export const premessaCookie =
+  'Il sito usa cookie e strumenti analoghi (come la memoria locale del browser) per funzionare, per misurare le visite con Google Analytics e per mostrare contenuti di terze parti come la mappa di Google Maps. I cookie tecnici non richiedono consenso; tutto il resto si attiva solo se lo scegli. Chiudere la finestra con la X o con Esc, rifiutare, scorrere la pagina o continuare a navigare NON costituisce consenso: equivale a rifiutare e il sito resta interamente utilizzabile.';
+
 export const categorieCookie = [
-  { nome: 'Cookie tecnici o strettamente necessari', nota: 'Non richiedono consenso' },
-  { nome: 'Cookie di preferenza', nota: 'Richiedono consenso' },
-  { nome: 'Cookie statistici/analytics', nota: 'Richiedono consenso' },
-  { nome: 'Cookie di marketing/profilazione o social', nota: 'Richiedono consenso' },
-  { nome: 'Contenuti incorporati (video, mappe, plugin)', nota: 'Richiedono consenso' },
+  { nome: 'Tecnici', nota: 'sempre attivi, non richiedono consenso' },
+  { nome: 'Statistici (Google Analytics 4)', nota: 'richiedono consenso, spenti per impostazione predefinita' },
+  { nome: 'Contenuti incorporati (Google Maps)', nota: 'richiedono consenso, oppure il clic su «Mostra la mappa»; spenti per impostazione predefinita' },
 ];
+
+export const notaMarketing =
+  'Il sito non utilizza cookie di marketing, di profilazione né di retargeting: per questo nel pannello delle preferenze non esiste una categoria dedicata.';
 
 export const censimentoCookie = [
   {
     categoria: 'Tecnico',
-    nome: 'Cookie di sessione del CMS / sito - nome tecnico variabile',
-    fornitore: 'Alètheia S.r.l. / piattaforma sito',
-    finalita: 'Gestione della sessione, sicurezza e corretta navigazione del sito',
-    durata: 'Sessione',
+    nome: 'cookie-consent (memoria locale del browser)',
+    fornitore: 'Alètheia S.r.l. (questo sito)',
+    finalita: 'Ricorda le tue scelte sui cookie (categorie, data e versione della policy)',
+    durata: '6 mesi, poi la finestra si ripropone',
     base: 'Non richiede consenso',
-    note: 'Da confermare con scansione tecnica (Joomla/index.php).',
+    note: '-',
   },
   {
     categoria: 'Tecnico',
-    nome: 'Cookie di preferenza consenso cookie - nome tecnico variabile',
-    fornitore: 'Alètheia S.r.l. / eventuale CMP o plugin',
-    finalita: 'Memorizzazione delle preferenze cookie dell’utente e prova tecnica della scelta',
-    durata: '6/12 mesi',
+    nome: 'theme (memoria locale del browser)',
+    fornitore: 'Alètheia S.r.l. (questo sito)',
+    finalita: 'Ricorda il tema chiaro o scuro, se lo cambi con il pulsante dedicato',
+    durata: 'Fino a quando cancelli i dati del sito dal browser',
     base: 'Non richiede consenso',
-    note: 'Necessario se sono presenti cookie non tecnici.',
+    note: 'Compare solo dopo la tua scelta del tema.',
   },
   {
-    categoria: 'Tecnico / autenticazione',
-    nome: 'Cookie di login area riservata, ove utilizzata',
-    fornitore: 'Alètheia S.r.l. / piattaforma sito',
-    finalita: 'Gestione accesso ad area riservata e mantenimento sessione',
-    durata: 'Sessione',
+    categoria: 'Tecnico',
+    nome: 'chatbot-opened (memoria di sessione del browser)',
+    fornitore: 'Alètheia S.r.l. (questo sito)',
+    finalita: 'Ricorda che l’assistente virtuale è già stato aperto in questa visita, per non ripetere l’animazione di invito',
+    durata: 'Fino alla chiusura della scheda',
     base: 'Non richiede consenso',
-    note: 'Verificare pagine "Accedi", piattaforma e-learning e servizi collegati.',
+    note: 'Compare solo dopo l’apertura dell’assistente.',
   },
   {
     categoria: 'Statistico',
-    nome: 'Analytics, se presente (es. Google Analytics, Matomo)',
-    fornitore: 'Fornitore analytics da verificare',
-    finalita: 'Statistiche di navigazione, performance sito',
-    durata: 'Secondo configurazione',
-    base: 'Consenso (salvo anonimizzazione completa)',
-    note: '',
+    nome: '_ga',
+    fornitore: 'Google Ireland Ltd. (Google Analytics 4)',
+    finalita: 'Distingue le visite e produce statistiche sull’uso del sito',
+    durata: '13 mesi',
+    base: 'Consenso (categoria «Statistici»)',
+    note: 'Impostato solo dopo il consenso; si cancella se lo revochi.',
   },
   {
-    categoria: 'Terze parti / contenuti incorporati',
-    nome: 'Video, mappe, social plugin, contenuti embedded',
-    fornitore: 'YouTube/Google, Meta, altri',
-    finalita: 'Visualizzazione contenuti esterni, interazione con piattaforme terze',
-    durata: 'Secondo policy del terzo fornitore',
-    base: 'Consenso preventivo',
-    note: '',
+    categoria: 'Statistico',
+    nome: '_ga_NSW74E2HE9',
+    fornitore: 'Google Ireland Ltd. (Google Analytics 4)',
+    finalita: 'Mantiene lo stato della sessione di navigazione per le statistiche',
+    durata: '13 mesi',
+    base: 'Consenso (categoria «Statistici»)',
+    note: 'Impostato solo dopo il consenso; si cancella se lo revochi.',
   },
   {
-    categoria: 'Marketing/profilazione',
-    nome: 'Cookie pubblicitari o retargeting',
-    fornitore: 'Fornitori advertising da verificare',
-    finalita: 'Pubblicità personalizzata, profilazione, retargeting',
-    durata: 'Secondo policy',
-    base: 'Richiede consenso preventivo',
-    note: 'Se assenti indicare "non utilizzati".',
-  },
-  {
-    categoria: 'Antispam / sicurezza moduli',
-    nome: 'Servizi antispam o protezione form',
-    fornitore: 'Fornitore da verificare',
-    finalita: 'Prevenzione spam, sicurezza form contatti o commenti',
-    durata: 'Secondo configurazione',
-    base: 'Tecnico se strettamente necessario, altrimenti consenso',
-    note: '',
+    categoria: 'Contenuti incorporati',
+    nome: 'Google Maps (mappa delle sedi nella pagina Contatti)',
+    fornitore: 'Google Ireland Ltd.',
+    finalita: 'Mostra la mappa interattiva della sede selezionata',
+    durata: 'Stabilita da Google, vedi la sua informativa',
+    base: 'Consenso (categoria «Contenuti incorporati») oppure clic su «Mostra la mappa»',
+    // TODO (consulente privacy): la scansione a browser pulito NON ha rilevato cookie di Google Maps (solo richieste a
+    // google.com, maps.googleapis.com e maps.gstatic.com). Verificare nomi e durate in un browser reale e completare.
+    note: 'Senza consenso al suo posto compare un segnaposto e nessuna richiesta a Google.',
   },
 ];
+
+export const risorseEsterne =
+  'Le icone del sito sono caricate da Font Awesome tramite cdnjs.cloudflare.com (Cloudflare, Inc.). È una risorsa necessaria alla visualizzazione e non imposta cookie, ma il tuo browser comunica a quel servizio il proprio indirizzo IP per scaricarle.';
+
+export const gestioneConsenso =
+  'Per impostazione predefinita sono attivi solo i cookie tecnici e tutti gli interruttori non tecnici partono spenti. Puoi cambiare o revocare le tue scelte in qualsiasi momento con il pulsante «Gestisci preferenze cookie» qui sotto o nel piè di pagina di ogni pagina. La scelta vale 6 mesi: dopo, o se cambia questa policy, la finestra ti viene riproposta.';
 
 export const cronologiaRevisioni = [
   { rev: 'Rev. 00', data: '10/01/2022', descrizione: 'Versione pubblicata sul sito.' },
   { rev: 'Rev. 01', data: '30/04/2026', descrizione: 'Aggiornamento GDPR, Cookie Policy, consenso, tabella cookie e indicazioni operative.' },
+  { rev: 'Rev. 02', data: '17/12/2026', descrizione: 'Consenso ai cookie per categoria (statistici, contenuti incorporati), tabella con i cookie realmente presenti, Google Analytics 4 e Google Maps.' },
 ];
