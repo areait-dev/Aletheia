@@ -84,7 +84,7 @@ export default function ArchivioShell({ titolo, badge, sottotitolo, briciole = [
         </div>
       </section>
 
-      <main className="bg-white dark:bg-gray-900">
+      <main id="contenuto" className="bg-white dark:bg-gray-900">
         {/* Stesso .container della hero (stesso margine sinistro del titolo); contenuto largo al massimo 1100px, allineato a sinistra */}
         <div className="container" style={{ paddingTop: '4rem', paddingBottom: '4rem' }}>
           <div style={{ maxWidth: '1100px' }}>

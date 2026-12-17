@@ -7,6 +7,7 @@ import EsitoModulo from './EsitoModulo';
 import CampoTrappola from './CampoTrappola';
 import { validaModulo } from '../lib/moduli';
 import { useInvioModulo } from '../lib/use-invio-modulo';
+import { useCampoAccessibile, useFocusPrimoErrore } from '../lib/campo-accessibile';
 
 // Settori, fasce di dipendenti, servizi, consenso privacy e messaggio di successo arrivano dalle opzioni globali (tab Moduli).
 
@@ -50,18 +51,19 @@ interface FieldProps {
 }
 
 function Field({ label, required, error, children, isDark }: FieldProps) {
+  const { campo, htmlFor, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-      <label style={{
+      <label htmlFor={htmlFor} style={{
         fontSize: '0.78rem', fontWeight: 700,
         color: error ? '#F87171' : isDark ? 'rgba(226,232,240,0.75)' : 'rgba(255,255,255,0.75)',
         letterSpacing: '0.02em',
       }}>
-        {label}{required && <span style={{ color: 'var(--primary-on-dark)', marginLeft: '2px' }}>*</span>}
+        {label}{required && <span aria-hidden="true" style={{ color: 'var(--primary-on-dark)', marginLeft: '2px' }}>*</span>}
       </label>
-      {children}
+      {campo}
       {error && (
-        <span style={{ fontSize: '0.72rem', color: '#F87171' }}>
+        <span id={erroreId} role="alert" style={{ fontSize: '0.72rem', color: '#F87171' }}>
           <i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{error}
         </span>
       )}
@@ -109,6 +111,7 @@ export default function FormAzienda({
   const isDark = theme === 'dark';
   const [fields, setFields] = useState<FormFields>(EMPTY);
   const [errors, setErrors] = useState<FormErrors>({});
+  useFocusPrimoErrore(errors);
   // Invio reale: il server (pages/api/moduli/azienda) risponde "ok" solo se Resend ha accettato l'email.
   const { inviando: loading, esito, invia, azzera } = useInvioModulo('azienda', identita.email);
   const submitted = esito?.stato === 'ok';
@@ -407,6 +410,8 @@ export default function FormAzienda({
                     <div style={{ position: 'relative', flexShrink: 0, marginTop: '1px' }}>
                       <input
                         type="checkbox" checked={fields.privacy} onChange={setCheck}
+                        className="check-personalizzato" required aria-required="true"
+                        aria-invalid={errors.privacy ? 'true' : undefined} aria-describedby={errors.privacy ? 'privacy-errore' : undefined}
                         style={{ opacity: 0, position: 'absolute', inset: 0, cursor: 'pointer', margin: 0 }}
                       />
                       <div style={{
@@ -421,11 +426,11 @@ export default function FormAzienda({
                     </div>
                     <span style={{ fontSize: '0.825rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.5 }}>
                       <LinkText text={moduli.privacyTesto} style={{ color: 'var(--primary-on-dark)', textDecoration: 'underline' }} />
-                      <span style={{ color: 'var(--primary-on-dark)', marginLeft: '2px' }}>*</span>
+                      <span aria-hidden="true" style={{ color: 'var(--primary-on-dark)', marginLeft: '2px' }}>*</span>
                     </span>
                   </label>
                   {errors.privacy && (
-                    <span style={{ fontSize: '0.72rem', color: '#F87171', marginLeft: '1.65rem' }}>
+                    <span id="privacy-errore" role="alert" style={{ fontSize: '0.72rem', color: '#F87171', marginLeft: '1.65rem' }}>
                       <i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>
                       {errors.privacy}
                     </span>
@@ -442,7 +447,7 @@ export default function FormAzienda({
                   style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem',
                     padding: '0 2rem', minHeight: 'var(--btn-height-lg)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', border: 'none',
-                    background: loading ? 'rgba(0,140,149,0.35)' : '#008C95',
+                    background: loading ? 'rgba(0,140,149,0.35)' : 'var(--primary-text-on-light)', /* WCAG AA: bianco su #04767D 5,38:1 */
                     color: '#fff', fontWeight: 700, fontSize: '0.95rem',
                     cursor: loading ? 'not-allowed' : 'pointer',
                     fontFamily: 'inherit',

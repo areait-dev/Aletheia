@@ -454,7 +454,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx global>{`
         @keyframes fadeUp {

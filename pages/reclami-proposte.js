@@ -1,3 +1,4 @@
+import { useCampoAccessibile, useFocusPrimoErrore } from '../lib/campo-accessibile';
 import Head from 'next/head';
 import { useState, useRef } from 'react';
 import Header from '../components/Header';
@@ -18,14 +19,15 @@ const EMPTY = {
 };
 
 function Field({ label, required, children, error }) {
+  const { campo, htmlFor, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-bold tracking-wide text-gray-700 dark:text-gray-300">
-        {label}{required && <span className="text-primary dark:text-primary-on-dark ml-0.5">*</span>}
+      <label htmlFor={htmlFor} className="text-xs font-bold tracking-wide text-gray-700 dark:text-gray-300">
+        {label}{required && <span className="text-primary-text dark:text-primary-on-dark ml-0.5" aria-hidden="true">*</span>}
       </label>
-      {children}
+      {campo}
       {error && (
-        <p role="alert" className="text-xs text-red-600 dark:text-red-400 m-0 flex items-center gap-1.5">
+        <p id={erroreId} role="alert" className="text-xs text-red-600 dark:text-red-400 m-0 flex items-center gap-1.5">
           <i className="fas fa-exclamation-circle" aria-hidden="true" /> {error}
         </p>
       )}
@@ -49,6 +51,7 @@ export default function ReclamiProposte({ pagina }) {
   const [fields, setFields] = useState(EMPTY);
   const [fileName, setFileName] = useState('');
   const [errors, setErrors] = useState({});
+  useFocusPrimoErrore(errors);
   // Invio reale: il server (pages/api/moduli/reclami) risponde "ok" solo se Resend ha accettato l'email.
   const { inviando: loading, esito, invia, azzera } = useInvioModulo('reclami', identita.email);
   const submitted = esito?.stato === 'ok';
@@ -93,12 +96,12 @@ export default function ReclamiProposte({ pagina }) {
         <title>{pagina.seo.titolo || "Reclami e Proposte | Alètheia S.r.l."}</title>
       </Head>
       <Header />
-      <main className="bg-white dark:bg-gray-900 min-h-screen">
+      <main id="contenuto" className="bg-white dark:bg-gray-900 min-h-screen">
         <section className="max-w-3xl mx-auto px-6 sm:px-12 pt-40 pb-24">
           <span className="text-primary-text dark:text-primary-on-dark font-bold text-xs tracking-widest uppercase mb-4 block">{T.hero_eyebrow}</span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-50 mb-4">{T.hero_titolo}</h1>
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-10">
-            <LinkText text={T.hero_sottotitolo} className="text-primary dark:text-primary-on-dark underline" />
+            <LinkText text={T.hero_sottotitolo} className="text-primary-text dark:text-primary-on-dark underline" />
           </p>
 
           {submitted ? (
@@ -165,7 +168,7 @@ export default function ReclamiProposte({ pagina }) {
                   onClick={() => fileRef.current?.click()}
                   className="flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer border border-dashed border-primary/40 dark:border-primary-on-dark/40 bg-primary/5 dark:bg-[#018891]/5 hover:border-primary dark:hover:border-primary-on-dark transition-colors"
                 >
-                  <span className={`text-sm ${fileName ? 'text-gray-900 dark:text-gray-50' : 'text-gray-500 dark:text-gray-500'}`}>
+                  <span className={`text-sm ${fileName ? 'text-gray-900 dark:text-gray-50' : 'text-gray-600 dark:text-gray-300'}`}>
                     {fileName || `Clicca per allegare un file (${descrizioneAllegato('reclami')})`}
                   </span>
                 </div>
@@ -176,17 +179,21 @@ export default function ReclamiProposte({ pagina }) {
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
+                    required
+                    aria-required="true"
+                    aria-invalid={errors.privacy ? 'true' : undefined}
+                    aria-describedby={errors.privacy ? 'privacy-errore' : undefined}
                     checked={fields.privacy}
                     onChange={(e) => { setFields((p) => ({ ...p, privacy: e.target.checked })); if (errors.privacy) setErrors((p) => ({ ...p, privacy: undefined })); }}
                     className="mt-1"
                   />
                   <span className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    <LinkText text={moduli.privacyTesto} className="text-primary dark:text-primary-on-dark underline" />
+                    <LinkText text={moduli.privacyTesto} className="text-primary-text dark:text-primary-on-dark underline" />
                     <span className="text-primary-text dark:text-primary-on-dark font-bold ml-0.5" aria-hidden="true">*</span>
                   </span>
                 </label>
                 {errors.privacy && (
-                  <p role="alert" className="text-xs text-red-600 dark:text-red-400 mt-2 mb-0 flex items-center gap-1.5">
+                  <p id="privacy-errore" role="alert" className="text-xs text-red-600 dark:text-red-400 mt-2 mb-0 flex items-center gap-1.5">
                     <i className="fas fa-exclamation-circle" aria-hidden="true" /> {errors.privacy}
                   </p>
                 )}
@@ -198,7 +205,7 @@ export default function ReclamiProposte({ pagina }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="self-start mt-2 inline-flex items-center justify-center px-8 min-h-[44px] whitespace-nowrap rounded-full font-semibold text-sm text-white bg-primary hover:bg-[#006B73] disabled:opacity-60 transition-colors shadow-md"
+                className="self-start mt-2 inline-flex items-center justify-center px-8 min-h-[44px] whitespace-nowrap rounded-full font-semibold text-sm text-white bg-[var(--primary-text-on-light)] hover:bg-[#006B73] disabled:opacity-60 transition-colors shadow-md"
               >
                 {loading ? 'Invio in corso…' : 'Invia segnalazione'}
               </button>

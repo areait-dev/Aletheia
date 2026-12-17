@@ -35,7 +35,7 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx global>{`
         @keyframes fadeUp {
@@ -183,7 +183,7 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
                 <a href="tel:+390932862613" className="text-slate-900 dark:text-white" style={{ display: 'block', fontSize: '1.25rem', fontWeight: 800, textDecoration: 'none', marginBottom: '0.5rem' }}>
                   +39 0932 862613
                 </a>
-                <a href="mailto:info@aletheiasrl.it" className="text-[#018891] dark:text-primary-on-dark" style={{ display: 'block', fontSize: '1rem', fontWeight: 700, textDecoration: 'none' }}>
+                <a href="mailto:info@aletheiasrl.it" className="text-primary-text dark:text-primary-on-dark" style={{ display: 'block', fontSize: '1rem', fontWeight: 700, textDecoration: 'none' }}>
                   info@aletheiasrl.it
                 </a>
 

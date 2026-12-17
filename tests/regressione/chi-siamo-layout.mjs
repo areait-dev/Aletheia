@@ -16,7 +16,7 @@ const browser = await webkit.launch();
 const violazioni = []; const tabella = [];
 for (const [w, h] of MISURE) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1100, reducedMotion: 'reduce' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'all'); } catch { /* niente */ } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch { /* niente */ } });
   const page = await ctx.newPage();
   await page.goto(base + '/agenzia-per-il-lavoro', { waitUntil: 'networkidle' }).catch(() => {});
   await page.waitForSelector('.split-testo-foto', { timeout: 10000 });

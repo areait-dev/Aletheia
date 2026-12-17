@@ -52,6 +52,9 @@ export default defineConfig({
     timezoneId: 'Europe/Rome',
     // Con riduzione del movimento il sito mostra subito i contenuti (Reveal, contatori, animazioni dei titoli).
     reducedMotion: 'reduce',
+    // Cookie: di partenza la scelta è già fatta («rifiutato»), così la finestra modale non copre la pagina e non blocca i clic dei test.
+    // I test che verificano la finestra (cookie-finestra, preferenze-cookie, analytics) ripartono da zero con test.use({ storageState }).
+    storageState: { cookies: [], origins: [{ origin: URL_BASE ? new URL(URL_BASE).origin : `http://127.0.0.1:${PORTA}`, localStorage: [{ name: 'cookie-consent', value: 'rejected' }] }] },
     launchOptions: { executablePath: trovaChromium() },
   },
   webServer: URL_BASE ? undefined : {

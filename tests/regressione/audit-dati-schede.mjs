@@ -23,7 +23,7 @@ function trovaChromium() {
 const pagine = urls.map((u) => u.url).filter((u) => /^\/corsi\/[^?/]+$/.test(u));
 const browser = await chromium.launch({ executablePath: trovaChromium() });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
-await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'all'); } catch { /* niente */ } });
+await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch { /* niente */ } });
 const page = await ctx.newPage();
 
 const leggi = () => page.evaluate(() => {

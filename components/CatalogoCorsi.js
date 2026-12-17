@@ -235,7 +235,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
 
           {/* Categories */}
           <div className="bg-white dark:bg-dark-card rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-[rgba(255,255,255,0.08)]">
-            <h2 className="text-xs font-bold text-slate-600 dark:text-gray-400 uppercase tracking-wider mb-4">
+            <h2 className="text-xs font-bold text-slate-600 dark:text-gray-300 uppercase tracking-wider mb-4">
               Categorie
             </h2>
             <ul className="space-y-1">
@@ -249,7 +249,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                   <div
                     onClick={resetFilters}
                     className={`flex justify-between items-center px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium transition-colors ${
-                      selectedCategory === '' && selectedGroup === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                      selectedCategory === '' && selectedGroup === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                     }`}
                   >
                     <span className="flex items-center gap-2">Tutti i corsi</span>
@@ -263,7 +263,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                 const href = hrefMacro[key];
                 const attiva = href ? categoria?.macroKey === key : selectedCategory === key;
                 const classi = `flex justify-between items-center px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium transition-colors ${
-                  attiva ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                  attiva ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                 }`;
                 const contenuto = (
                   <>
@@ -295,7 +295,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
             <p className="text-xs text-white/75 mb-4">Il nostro team è a tua disposizione</p>
             <a
               href="tel:+390932862613"
-              className="inline-flex items-center justify-center bg-white text-primary text-xs font-bold px-4 min-h-9 rounded-full hover:bg-slate-50 transition-colors no-underline whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-white text-primary-text text-xs font-bold px-4 min-h-9 rounded-full hover:bg-slate-50 transition-colors no-underline whitespace-nowrap"
             >
               <i className="fas fa-phone mr-1.5"></i> Chiamaci
             </a>
@@ -304,7 +304,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
 
         {/* COURSE GRID - min-height: garantisce spazio sufficiente per portare la
             griglia in cima anche con pochi corsi, evitando il "clamp" sul footer */}
-        <main ref={gridRef} style={{ scrollMarginTop: '100px' }}>
+        <main id="contenuto" ref={gridRef} style={{ scrollMarginTop: '100px' }}>
           {/* Result header */}
           <div className="flex items-center justify-between mb-6">
             <p className="text-sm text-slate-600 dark:text-gray-400">
@@ -346,7 +346,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
               .map((group) => (
                 <div key={group.key} className="mb-10 last:mb-0">
                   <h2 className="flex items-center gap-2.5 text-slate-900 dark:text-white" style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '1.1rem' }}>
-                    <i className={`${group.meta.icon} text-[#018891] dark:text-primary-on-dark`} style={{ fontSize: '0.95rem' }} aria-hidden="true"></i>
+                    <i className={`${group.meta.icon} text-primary-text dark:text-primary-on-dark`} style={{ fontSize: '0.95rem' }} aria-hidden="true"></i>
                     {group.meta.name}
                     <span className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.85rem', fontWeight: 600 }}>({group.items.length})</span>
                   </h2>

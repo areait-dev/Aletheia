@@ -212,12 +212,13 @@
     "PES/PAV lavori elettrici"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 4437,
-  "testoSha1": "27e74bdaf18a145fd6f401359685b2ab33dbe7ca",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 4494,
+  "testoSha1": "3ae38c8dd5b7b7759e85b5be7cae182a693cf5e7",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

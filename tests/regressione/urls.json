@@ -5,6 +5,10 @@
       "visivo": true
     },
     {
+      "url": "/accessibilita",
+      "visivo": false
+    },
+    {
       "url": "/agenzia-per-il-lavoro",
       "visivo": true
     },

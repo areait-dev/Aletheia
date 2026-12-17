@@ -25,6 +25,7 @@ export default function ThemeToggle({ color = '#FFFFFF' }: ThemeToggleProps) {
       onClick={toggleTheme}
       title={isDark ? 'Passa a Light Mode' : 'Passa a Dark Mode'}
       aria-label="Attiva/disattiva dark mode"
+      aria-pressed={isDark}
       style={{
         display: 'flex',
         alignItems: 'center',

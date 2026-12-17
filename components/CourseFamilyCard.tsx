@@ -89,16 +89,16 @@ export default function CourseFamilyCard({ family }: { family: Family }) {
             {family.titolo}
           </h3>
 
-          <div className="flex items-center flex-wrap gap-x-4 gap-y-1 min-h-[20px] text-[13px] text-slate-600 dark:text-gray-400">
+          <div className="flex items-center flex-wrap gap-x-4 gap-y-1 min-h-[20px] text-[13px] text-slate-600 dark:text-gray-300">
             {family.varianti[0]?.durataOre && (
-              <span className="inline-flex items-center gap-1.5">
-                <i className="fas fa-clock text-[12px] text-[#018891] dark:text-primary-on-dark" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 dark:text-gray-300">
+                <i className="fas fa-clock text-[12px] text-primary-text dark:text-primary-on-dark" aria-hidden="true" />
                 {family.varianti[0].durataOre}
               </span>
             )}
             {family.varianti[0]?.modalita && (
               <span className="inline-flex items-center gap-1.5">
-                <i className="fas fa-chalkboard-user text-[12px] text-[#018891] dark:text-primary-on-dark" aria-hidden="true" />
+                <i className="fas fa-chalkboard-user text-[12px] text-primary-text dark:text-primary-on-dark" aria-hidden="true" />
                 {family.varianti[0].modalita}
               </span>
             )}

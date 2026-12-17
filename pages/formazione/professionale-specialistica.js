@@ -102,7 +102,7 @@ export default function FormazioneProfessionaleSpecialistica({ heroBadges, verti
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx global>{`
         @keyframes fadeUp {

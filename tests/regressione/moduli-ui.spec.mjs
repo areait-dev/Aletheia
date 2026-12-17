@@ -122,7 +122,8 @@ const compilaCandidatura = async (p) => {
   await f.getByPlaceholder('mario@esempio.it').fill('mario@esempio.it'); await f.getByPlaceholder('Vittoria', { exact: true }).fill('Vittoria');
   await f.locator('select').selectOption('Candidatura Spontanea');
   await f.locator('input[type=file]').setInputFiles({ name: 'cv-mario.pdf', mimeType: 'application/pdf', buffer: PDF });
-  await f.locator('input[type=checkbox]').check({ force: true });
+  // la casella è disegnata a mano e sotto carico può ricevere il clic prima dell'idratazione di React: si riprova finché resta spuntata
+  await expect(async () => { await f.locator('input[type=checkbox]').check({ force: true }); }).toPass();
 };
 
 test('candidatura con CV: invio riuscito (il file viaggia), errore e senza chiave @rapido', async ({ page }) => {
@@ -147,7 +148,7 @@ test('candidatura: CV troppo grande o di formato sbagliato → messaggio sul cam
   await expect(f.getByText(/Formato non consentito/)).toBeVisible();
   await f.getByPlaceholder('Mario', { exact: true }).fill('Mario'); await f.getByPlaceholder('Rossi', { exact: true }).fill('Rossi');
   await f.getByPlaceholder('mario@esempio.it').fill('mario@esempio.it'); await f.getByPlaceholder('Vittoria', { exact: true }).fill('Vittoria');
-  await f.locator('select').selectOption('Candidatura Spontanea'); await f.locator('input[type=checkbox]').check({ force: true });
+  await f.locator('select').selectOption('Candidatura Spontanea'); await expect(async () => { await f.locator('input[type=checkbox]').check({ force: true }); }).toPass();
   await page.waitForTimeout(ATTESA_ANTISPAM_MS);
   await f.getByRole('button', { name: /Invia candidatura/i }).click();
   await expect(f.getByText(/Formato non consentito/)).toBeVisible();

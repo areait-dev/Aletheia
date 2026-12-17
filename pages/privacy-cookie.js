@@ -2,7 +2,7 @@ import { Children, cloneElement } from 'react';
 import Head from 'next/head';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { finalitaTrattamento, categorieCookie, censimentoCookie, cronologiaRevisioni } from '../data/privacy';
+import { finalitaTrattamento, premessaCookie, categorieCookie, notaMarketing, censimentoCookie, risorseEsterne, gestioneConsenso, cronologiaRevisioni } from '../data/privacy';
 import GestisciCookie from '../components/GestisciCookie';
 import { getPagina } from '../lib/wp-pagine';
 import { isrOptions } from '../lib/wp';
@@ -24,9 +24,10 @@ function SubTitle({ children }) {
   );
 }
 
-function DataTable({ head, rows }) {
+// Tabella larga: su schermi stretti scorre di lato, quindi il riquadro è una regione con nome e raggiungibile con Tab (WCAG 2.1.1)
+function DataTable({ head, rows, nome }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 my-4">
+    <div role="region" aria-label={nome} tabIndex={0} className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 my-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-text)]">
       <table className="table-stack w-full text-left text-sm border-collapse min-w-[720px]">
         <thead>
           <tr className="bg-gray-50 dark:bg-gray-800">
@@ -68,7 +69,7 @@ export default function PrivacyCookie({ pagina }) {
 
       <Header />
 
-      <main className="bg-white dark:bg-gray-900 min-h-screen">
+      <main id="contenuto" className="bg-white dark:bg-gray-900 min-h-screen">
         <section className="max-w-4xl mx-auto px-6 sm:px-12 pt-40 pb-24">
           <span className="text-primary-text dark:text-primary-on-dark font-bold text-xs tracking-widest uppercase mb-4 block">{T.hero_eyebrow}</span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-50 mb-3">{T.hero_titolo}</h1>
@@ -128,6 +129,7 @@ export default function PrivacyCookie({ pagina }) {
 
               <SubTitle>1.2 Finalità del trattamento e basi giuridiche</SubTitle>
               <DataTable
+                nome="Finalità del trattamento e basi giuridiche"
                 head={['Finalità', 'Dati trattati', 'Base giuridica', 'Conservazione']}
                 rows={finalitaTrattamento.map((r) => (
                   <tr key={r.finalita} className="border-b border-gray-100 dark:border-gray-800 last:border-0 align-top">
@@ -178,10 +180,7 @@ export default function PrivacyCookie({ pagina }) {
               <SectionTitle id="cookie-policy">Cookie Policy</SectionTitle>
 
               <SubTitle>2.1 Premessa</SubTitle>
-              <p>
-                Il sito utilizza cookie per garantire il funzionamento e raccogliere statistiche. La semplice
-                prosecuzione della navigazione, lo scroll o la chiusura del banner non costituiscono consenso valido.
-              </p>
+              <p>{premessaCookie}</p>
 
               <SubTitle>2.2 Categorie di cookie</SubTitle>
               <ul className="list-disc list-inside space-y-1.5">
@@ -192,9 +191,11 @@ export default function PrivacyCookie({ pagina }) {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3">{notaMarketing}</p>
 
               <SubTitle>2.3 Tabella di censimento dei cookie</SubTitle>
               <DataTable
+                nome="Censimento dei cookie"
                 head={['Categoria', 'Nome', 'Fornitore', 'Finalità', 'Durata', 'Base giuridica', 'Note']}
                 rows={censimentoCookie.map((c) => (
                   <tr key={c.nome} className="border-b border-gray-100 dark:border-gray-800 last:border-0 align-top">
@@ -210,36 +211,18 @@ export default function PrivacyCookie({ pagina }) {
               />
 
               <SubTitle>2.4 Gestione del consenso</SubTitle>
-              <p>
-                Per impostazione predefinita sono attivi solo i cookie tecnici. L&apos;utente può modificare o
-                revocare il consenso in qualsiasi momento tramite il link o pulsante &quot;Gestisci preferenze
-                cookie&quot;.
-              </p>
+              <p className="mb-4">{gestioneConsenso}</p>
               <GestisciCookie />
+
+              <SubTitle>2.5 Risorse esterne senza cookie</SubTitle>
+              <p>{risorseEsterne}</p>
             </div>
 
-            {/* ══════════════ 3. TESTO BANNER COOKIE ══════════════ */}
-            <div>
-              <span className="text-primary-text dark:text-primary-on-dark font-bold text-xs tracking-widest uppercase mb-2 block">
-                Sezione 3
-              </span>
-              <SectionTitle>Testo per il banner cookie</SectionTitle>
-              <p className="mb-3 text-sm text-gray-500 dark:text-gray-400">
-                Copia ufficiale di riferimento per il componente banner di consenso cookie del sito.
-              </p>
-              <blockquote className="border-l-4 border-primary dark:border-primary-on-dark bg-gray-50 dark:bg-gray-800 rounded-r-xl px-5 py-4 italic text-gray-700 dark:text-gray-200">
-                Questo sito utilizza cookie tecnici necessari al funzionamento e, previo consenso, cookie o strumenti
-                di terze parti per statistiche, contenuti incorporati o altre finalità indicate nella Cookie Policy.
-                Puoi accettare tutti i cookie, rifiutare quelli non necessari o personalizzare le tue preferenze. Puoi
-                modificare o revocare il consenso in qualsiasi momento tramite il link &quot;Gestisci preferenze
-                cookie&quot;.
-              </blockquote>
-            </div>
-
-            {/* ══════════════ 4. CRONOLOGIA REVISIONI ══════════════ */}
+            {/* ══════════════ 3. CRONOLOGIA REVISIONI ══════════════ */}
             <div>
               <SectionTitle>Cronologia revisioni</SectionTitle>
               <DataTable
+                nome="Cronologia delle revisioni"
                 head={['Revisione', 'Data', 'Descrizione']}
                 rows={cronologiaRevisioni.map((r) => (
                   <tr key={r.rev} className="border-b border-gray-100 dark:border-gray-800 last:border-0 align-top">

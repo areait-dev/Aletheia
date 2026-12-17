@@ -48,7 +48,7 @@ export default function CoursePricingSidebar({
         {customContent ?? (priceRows?.map((row, i) => (
           <div key={row.label} className="flex flex-col">
             <span className="text-[0.7rem] font-bold text-slate-600 dark:text-[#9aa8a6]">{row.label}</span>
-            <span className="text-[#018891] dark:text-primary-on-dark font-black text-3xl tracking-tight mt-0.5">{row.value}</span>
+            <span className="text-primary-text dark:text-primary-on-dark font-black text-3xl tracking-tight mt-0.5">{row.value}</span>
           </div>
         )))}
       </div>
@@ -59,7 +59,7 @@ export default function CoursePricingSidebar({
         <a
           href={primaryHref || '#'}
           onClick={onPrimaryClick}
-          className="w-full text-center !mt-0 text-white rounded-full min-h-[52px] px-6 font-bold no-underline bg-[#018891] dark:bg-[#018891] hover:bg-[#006B73] dark:hover:bg-[#006B73] transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-[#018891]/20 dark:shadow-none group whitespace-nowrap"
+          className="w-full text-center !mt-0 text-white rounded-full min-h-[52px] px-6 font-bold no-underline bg-[var(--primary-text-on-light)] dark:bg-[var(--primary-text-on-light)] hover:bg-[#006B73] dark:hover:bg-[#006B73] transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-[#018891]/20 dark:shadow-none group whitespace-nowrap"
         >
           {label}
           <i className={`${icon} text-xs transition-transform group-hover:translate-x-1`}></i>

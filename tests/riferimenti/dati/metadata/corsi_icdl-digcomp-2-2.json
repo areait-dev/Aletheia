@@ -212,12 +212,13 @@
     "ICDL DigComp 2.2"
   ],
   "intestazioni": 5,
-  "testoLunghezza": 3089,
-  "testoSha1": "bb1a2370c48a21d709ac75d1b1fd84bfe6500c97",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 3146,
+  "testoSha1": "99e6db2d58e5147b138857980fa479800faa430d",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

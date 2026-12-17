@@ -33,7 +33,7 @@ WordPress (editor)                         Next.js (frontend)
    ```
 3. **ACF → Field Groups → "Sync available" → Sync** su tutti i gruppi (arrivano da `aletheia-headless/acf-json/`; dopo il primo import li puoi modificare dall'interfaccia ACF e le modifiche si riscrivono in quella cartella: versionale).
 4. Crea le pagine WP con gli **slug esatti** delle rotte Next (`home`, `chi-siamo`, `contatti`, `agenzia-per-il-lavoro`, figlie di `formazione`, ecc.). Il contenuto "Extra Home" compare solo sulla pagina con slug `home`.
-5. `.env.local` (Next): `WP_URL=https://cms.aletheiasrl.it`, `WP_SHARED_SECRET=<stessa stringa>`.
+5. `.env.local` (Next): `WP_URL=https://wp.aletheiasrl.it`, `WP_SHARED_SECRET=<stessa stringa>`.
 
 Per rigenerare i gruppi da zero: `node wordpress/build-acf-json.mjs` (sovrascrive `acf-json/`).
 

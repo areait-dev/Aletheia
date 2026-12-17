@@ -179,12 +179,13 @@
     "Ultime Notizie"
   ],
   "intestazioni": 17,
-  "testoLunghezza": 6035,
-  "testoSha1": "2dbe2766d1ddaad10ebaa0d7d5f37fef9de45800",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 6092,
+  "testoSha1": "76dfcb6c03acd6230604f29aeec0b63de0095a76",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

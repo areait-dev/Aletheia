@@ -265,12 +265,13 @@
     "RSPP - Datore di lavoro"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 5273,
-  "testoSha1": "0e31014c46409b4533fbf921e17a9f6ed8ed53a2",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 5330,
+  "testoSha1": "94c76e5b25fa4874f6b39b333587043c90a2595f",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

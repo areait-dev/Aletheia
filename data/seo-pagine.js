@@ -99,6 +99,10 @@ const SEO_PAGINE = {
     nome: 'Reclami e proposte',
     descrizione: 'Invia un reclamo o una proposta ad Alètheia Srl: compila il modulo, anche in forma anonima, e ti rispondiamo per migliorare il servizio di formazione.',
   },
+  '/accessibilita': {
+    nome: 'Dichiarazione di accessibilità',
+    descrizione: 'Dichiarazione di accessibilità del sito di Alètheia Srl: conformità alle WCAG 2.1 AA, limiti noti, metodo di valutazione e come segnalare un problema.',
+  },
   '/privacy-cookie': {
     nome: 'Privacy e Cookie Policy',
     descrizione: 'Informativa privacy e cookie policy del sito di Alètheia Srl, Vittoria (RG): come trattiamo i dati personali e i cookie, aggiornata ai sensi del GDPR.',

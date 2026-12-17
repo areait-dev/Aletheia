@@ -209,12 +209,13 @@
     "Conduttore d’impresa agricola (200 ore)"
   ],
   "intestazioni": 4,
-  "testoLunghezza": 2651,
-  "testoSha1": "7dec0d05f7965f5304c2e31b2c96c3c41ffb3c2b",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 2708,
+  "testoSha1": "1ecac2b97fcc22cd4688974077f07e41e94b5f7b",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

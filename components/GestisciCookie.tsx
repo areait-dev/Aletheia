@@ -1,17 +1,17 @@
-import { COOKIE_CONSENT_KEY } from './CookieConsent';
+import { apriPreferenzeCookie } from '../lib/cookie-consenso';
 
-/** Revoca o cambio del consenso: cancella la scelta salvata e i cookie di Google Analytics, poi ricarica (il banner ricompare). */
-export default function GestisciCookie() {
-  const azzera = () => {
-    try { window.localStorage.removeItem(COOKIE_CONSENT_KEY); } catch { /* memoria non disponibile: non c'è nulla da cancellare */ }
-    const domini = ['', `; domain=.${window.location.hostname.replace(/^www\./, '')}`];
-    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga(_|$)/.test(n)).forEach((n) => {
-      domini.forEach((d) => { document.cookie = `${n}=; path=/; max-age=0${d}`; });
-    });
-    window.location.reload();
-  };
+/**
+ * «Gestisci preferenze cookie»: apre il pannello per categorie (statistici, contenuti incorporati) per cambiare o revocare
+ * il consenso. Niente ricarica della pagina: il banner (CookieConsent) salva la scelta e Google Analytics e la mappa reagiscono.
+ * variante 'bottone' = pulsante (pagina privacy); 'link' = testo sottolineato (piè di pagina).
+ */
+export default function GestisciCookie({ variante = 'bottone', className = '' }: { variante?: 'bottone' | 'link'; className?: string }) {
   return (
-    <button type="button" className="btn btn-outline btn-md" onClick={azzera}>
+    <button
+      type="button"
+      className={variante === 'bottone' ? `btn btn-outline btn-md ${className}` : `cookie-gestisci-link ${className}`}
+      onClick={apriPreferenzeCookie}
+    >
       Gestisci preferenze cookie
     </button>
   );

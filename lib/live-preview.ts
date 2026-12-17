@@ -26,7 +26,7 @@ export type LivePayload = {
   acf: Record<string, unknown>;
 };
 
-/** Origine di WordPress (es. https://cms.aletheiasrl.it). Vuota = anteprima live disattivata. */
+/** Origine di WordPress (es. https://wp.aletheiasrl.it). Vuota = anteprima live disattivata. */
 const WP_ORIGIN = process.env.NEXT_PUBLIC_WP_ORIGIN || '';
 
 /** Valida un messaggio ricevuto. Funzione pura (testabile): restituisce il payload o null. */

@@ -90,6 +90,8 @@ function MyApp({ Component, pageProps }) {
           {/* Nunito e Viga: next/font (lib/fonts.js); il CSS dei font entra nel bundle solo se importato qui (non basta _document). Le stesse classi stanno anche su <html> (_document.js) perché il body usa Nunito */}
           <div className={`${nunito.variable} ${viga.variable}`} style={{ display: 'contents' }}>
             <SiteOptionsProvider value={siteOptions}>
+              {/* Primo elemento focalizzabile della pagina (WCAG 2.4.1): visibile solo al focus, porta al <main id="contenuto"> */}
+              <a href="#contenuto" className="skip-link">Salta al contenuto</a>
               <Component {...restProps} />
               {/* SEO di ogni pagina (title, description, canonical, Open Graph, JSON-LD): DOPO la pagina, così i suoi valori prevalgono. Vedi components/SeoCentrale.tsx */}
               <SeoCentrale

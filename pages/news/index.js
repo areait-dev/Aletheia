@@ -61,7 +61,7 @@ function NewsCard({ news }) {
 
       {/* Contenuto */}
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', flex: 1 }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#008C95' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-text)' }}>
           {formatDate(news.date)}
         </span>
 
@@ -99,7 +99,7 @@ function NewsCard({ news }) {
             marginTop: '0.25rem',
             fontSize: '0.82rem',
             fontWeight: 700,
-            color: '#008C95',
+            color: 'var(--primary-text)',
           }}
         >
           Leggi l&#39;articolo
@@ -154,7 +154,7 @@ export default function NewsPage({ news: allNews, pagina }) {
 
       <Header active="/news" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {
@@ -337,7 +337,7 @@ export default function NewsPage({ news: allNews, pagina }) {
                     fontFamily: 'inherit',
                     cursor: 'pointer',
                     border: isActive ? 'none' : '1px solid',
-                    background: isActive ? '#008C95' : 'transparent',
+                    background: isActive ? 'var(--primary-text-on-light)' : 'transparent',
                     color: isActive ? '#fff' : undefined,
                     transition: 'all 0.2s ease',
                   }}
@@ -395,7 +395,7 @@ export default function NewsPage({ news: allNews, pagina }) {
 
           {/* Contatore risultati */}
           <p style={{ margin: '0.75rem 0 0', fontSize: '0.82rem', color: 'var(--muted-text)' }}>
-            <strong style={{ color: '#008C95' }}>{filtered.length}</strong>{' '}
+            <strong style={{ color: 'var(--primary-text)' }}>{filtered.length}</strong>{' '}
             {filtered.length === 1 ? 'notizia trovata' : 'notizie trovate'}
           </p>
         </div>

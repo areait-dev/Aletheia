@@ -212,12 +212,13 @@
     "OSS - Operatore socio sanitario"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 5164,
-  "testoSha1": "b7049ef8b9f432d78cf82f48c7fdf7cdd49c7362",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 5221,
+  "testoSha1": "aaeca6fbef396c8ce53a8c56ca9a553461078bb7",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

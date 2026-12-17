@@ -1689,7 +1689,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
 
       <Header active="/corsi" solid />
 
-      <main>
+      <main id="contenuto">
       {/* LAYOUT A DUE COLONNE: colonna sinistra (tabs) 70-75% + sidebar destra (prezzo) 25-30%, sticky su
           desktop. Su mobile/tablet il box prezzo passa a larghezza intera e si posiziona subito sopra le
           tab (grid-template-areas "price" "tabs"), stessa struttura .container di tutte le pagine corso
@@ -1813,7 +1813,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
             { id: 'overview', label: 'Panoramica' },
             { id: 'moduli', label: 'Moduli' },
           ].filter(({ id }) => id !== 'moduli' || !contenutoLivello || contenutoLivello.moduli?.length).map(({ id, label }) => (
-            <button key={id} onClick={() => setActiveTab(id)} style={{ background: 'none', border: 'none', padding: '0.75rem 1.5rem', minHeight: '44px', whiteSpace: 'nowrap', fontSize: '1rem', fontWeight: activeTab === id ? '700' : '500', color: activeTab === id ? '#008C95' : '#6B7280', cursor: 'pointer', borderBottom: activeTab === id ? '3px solid #008C95' : '3px solid transparent', marginBottom: '-2px', transition: 'all 0.2s ease' }}>
+            <button key={id} onClick={() => setActiveTab(id)} style={{ background: 'none', border: 'none', padding: '0.75rem 1.5rem', minHeight: '44px', whiteSpace: 'nowrap', fontSize: '1rem', fontWeight: activeTab === id ? '700' : '500', color: activeTab === id ? 'var(--primary-text)' : 'var(--muted-text)', cursor: 'pointer', borderBottom: activeTab === id ? '3px solid #008C95' : '3px solid transparent', marginBottom: '-2px', transition: 'all 0.2s ease' }}>
               {label}
             </button>
           ))}
@@ -2093,7 +2093,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                   </div>
                   <div className="flex-1 flex flex-col gap-2" style={{ padding: '1.1rem 1.25rem' }}>
                     <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.92rem', fontWeight: 800, lineHeight: 1.3 }}>{c.titolo}</span>
-                    <span className="text-primary dark:text-[#5FC2C8] flex items-center gap-1.5 mt-auto font-bold" style={{ fontSize: '0.82rem' }}>
+                    <span className="text-primary-text dark:text-[#5FC2C8] flex items-center gap-1.5 mt-auto font-bold" style={{ fontSize: '0.82rem' }}>
                       Scopri di più
                       <i className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                     </span>

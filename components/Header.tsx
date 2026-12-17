@@ -309,7 +309,7 @@ export default function Header({ active, solid = false }: HeaderProps) {
                       {group.title}
                     </a>
                     <button
-                      className="sub-dropdown-toggle-icon text-[#018891] dark:text-primary-on-dark"
+                      className="sub-dropdown-toggle-icon text-primary-text dark:text-primary-on-dark"
                       onClick={() => toggleSubDropdown(group.href)}
                       aria-label={`Espandi sottomenu ${group.title}`}
                       aria-expanded={openSub === group.href}
@@ -337,7 +337,7 @@ export default function Header({ active, solid = false }: HeaderProps) {
               <a
                 href={header.megaCorsiBtn.href}
                 onClick={() => setFormazioneOpen(false)}
-                className="text-[#018891] dark:text-primary-on-dark"
+                className="text-primary-text dark:text-primary-on-dark"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.85rem', fontSize: '0.85rem', fontWeight: 700, textDecoration: 'none' }}
               >
                 {header.megaCorsiBtn.label} <span aria-hidden="true">→</span>

@@ -107,7 +107,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

@@ -265,12 +265,13 @@
     "RLS"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 5047,
-  "testoSha1": "8b131f9b67b5f84be6bff7c78b91d48686f7ef5c",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 5104,
+  "testoSha1": "034f4f7d9b77de47b3cc90eb50b4f4fcfdce2f5d",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",
