@@ -11,7 +11,7 @@
  *   opzioni: --only=corsi,edizioni,news,aiuti,sedi,faq,partner,schede,pagine,archivio,opzioni   --limit=5   --with-images
  *
  * Variabili d'ambiente (solo con --apply):
- *   WP_URL            es. https://cms.aletheiasrl.it
+ *   WP_URL            es. https://wp.aletheiasrl.it
  *   WP_USER           utente WordPress con permessi di editor/amministratore
  *   WP_APP_PASSWORD   "Password applicazione" (Utenti → Profilo → Password applicazioni)
  *
