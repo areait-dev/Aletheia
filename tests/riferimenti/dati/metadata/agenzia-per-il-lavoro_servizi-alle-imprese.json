@@ -179,12 +179,13 @@
     "Servizi alle Imprese"
   ],
   "intestazioni": 13,
-  "testoLunghezza": 5472,
-  "testoSha1": "0ca4979bb3656f36f26b96498dcf1ec00b23bcc6",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 5529,
+  "testoSha1": "466c399108abc6f0a80a0c0dd36aa208873921d8",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

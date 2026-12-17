@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// Parte senza nessuna scelta sui cookie: la finestra deve comparire.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 // «Gestisci preferenze cookie» apre il pannello per categorie (senza ricaricare la pagina) e parte dalle scelte salvate.
 test('cookie: «Gestisci preferenze cookie» riapre il pannello con le scelte salvate @rapido', async ({ page }) => {
   await page.goto('/privacy-cookie');

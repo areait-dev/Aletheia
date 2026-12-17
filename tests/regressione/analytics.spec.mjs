@@ -2,6 +2,9 @@
 // la richiesta a Google è intercettata (nessuna visita registrata davvero).
 import { test, expect } from '@playwright/test';
 
+// Parte senza nessuna scelta sui cookie: la finestra deve comparire.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 async function prepara(page, baseURL) {
   const chiamate = [];
   await page.route('**/*', async (route) => {

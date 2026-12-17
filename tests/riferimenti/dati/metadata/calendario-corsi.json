@@ -179,12 +179,13 @@
     "Calendario Corsi"
   ],
   "intestazioni": 13,
-  "testoLunghezza": 1760,
-  "testoSha1": "1b233a2e856b9bd1e1789c7404a47c837d9ebf9b",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 1817,
+  "testoSha1": "39c413b221f1b5c0721e7a3613898ff949945f17",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

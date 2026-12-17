@@ -212,12 +212,13 @@
     "Addetti macchina raccogli frutta aggiornamento"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 3865,
-  "testoSha1": "d3d20543ea8e32177548e0c626ec20396a163575",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 3922,
+  "testoSha1": "0836c347d04ccd27eeec674cd5c4c05ca5e71d18",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

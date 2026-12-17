@@ -1,6 +1,9 @@
 // Finestra dei cookie: scelta obbligatoria ma senza cookie wall, consenso per categoria, scadenza, migrazione.
 import { test, expect } from '@playwright/test';
 
+// Parte senza nessuna scelta sui cookie: la finestra deve comparire.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 const FINESTRA = (page) => page.getByRole('dialog', { name: 'Cookie e privacy' });
 const salvato = (page) => page.evaluate(() => JSON.parse(window.localStorage.getItem('cookie-consent')));
 
@@ -68,7 +71,9 @@ test('cookie: «Personalizza» ha gli interruttori spenti, i tecnici fissi e nie
 
 test('cookie: «Mostra la mappa» la apre senza salvare nessun consenso @rapido', async ({ page }) => {
   await page.goto('/contatti');
+  await expect(FINESTRA(page)).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(FINESTRA(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'Mostra la mappa' }).click();
   await expect(page.locator('iframe[src*="google.com/maps"]')).toHaveCount(1);
   expect(await salvato(page)).toMatchObject({ embeds: false });

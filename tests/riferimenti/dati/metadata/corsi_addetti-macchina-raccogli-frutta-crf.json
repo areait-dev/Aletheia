@@ -212,12 +212,13 @@
     "Addetti macchina raccogli frutta CRF"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 4008,
-  "testoSha1": "5f031d4327fd46ea0f7cd3dcbbdd44ca202aa5b5",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 4065,
+  "testoSha1": "8eb902680d6f9c5875320b9debd1e40132121c36",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

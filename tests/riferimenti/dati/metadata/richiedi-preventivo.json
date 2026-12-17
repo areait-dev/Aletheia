@@ -179,12 +179,13 @@
     "Richiedi un preventivo"
   ],
   "intestazioni": 3,
-  "testoLunghezza": 2087,
-  "testoSha1": "d41dc97e1f80467a35b60f48b9ed0eb7f52d8b22",
-  "testoInizio": "HomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataFormazione RegionaleFon",
+  "testoLunghezza": 2144,
+  "testoSha1": "f2ff7c8c428a9359745cd77e01484b99b53cf903",
+  "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
     "/#formazione",
+    "/accessibilita",
     "/agenzia-per-il-lavoro",
     "/aiuti-di-stato/2023",
     "/aiuti-di-stato/2024",

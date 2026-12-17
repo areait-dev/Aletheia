@@ -101,7 +101,7 @@ const SEO_PAGINE = {
   },
   '/accessibilita': {
     nome: 'Dichiarazione di accessibilità',
-    descrizione: 'Dichiarazione di accessibilità del sito di Alètheia Srl: conformità alle WCAG 2.1 livello AA, contenuti non accessibili, metodo di valutazione e come segnalare un problema.',
+    descrizione: 'Dichiarazione di accessibilità del sito di Alètheia Srl: conformità alle WCAG 2.1 AA, limiti noti, metodo di valutazione e come segnalare un problema.',
   },
   '/privacy-cookie': {
     nome: 'Privacy e Cookie Policy',
