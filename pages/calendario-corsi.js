@@ -174,7 +174,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
           </aside>
 
           {/* LISTA CORSI */}
-          <main>
+          <main id="contenuto">
             <div className="flex items-center justify-between mb-6">
               <p className="text-sm text-slate-600 dark:text-gray-400">
                 <span className="font-bold text-slate-800 dark:text-gray-100">{corsiFiltrati.length}</span>{' '}

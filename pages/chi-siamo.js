@@ -71,7 +71,7 @@ function AccreditamentoCard({ logo, logoAlt, title, code, logoScale, icon }) {
 
       {/* Badge accreditamento */}
       {code && (
-        <span className="inline-block self-start mt-auto text-xs font-bold uppercase tracking-wide text-[#0B4A52] dark:text-primary-on-dark bg-[#0B4A52]/8 dark:bg-[#018891]/10 px-3 py-1.5 rounded-lg">
+        <span className="inline-block self-start mt-auto text-xs font-bold uppercase tracking-wide text-[#0B4A52] dark:text-[#99D1D5] bg-[#0B4A52]/8 dark:bg-[#018891]/10 px-3 py-1.5 rounded-lg">
           {code}
         </span>
       )}
@@ -222,7 +222,7 @@ export default function ChiSiamo({ ecoLoghi, pagina, storia, tabsLista, puntiFor
 
       <Header active="/chi-siamo" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeIn {
@@ -415,7 +415,7 @@ export default function ChiSiamo({ ecoLoghi, pagina, storia, tabsLista, puntiFor
               <Reveal key={s.n} delay={(i % 3) * 90}>
                 <div>
                   {/* Numero puramente decorativo (opacità bassa): nascosto agli screen reader */}
-                  <span aria-hidden="true" className="text-4xl font-black text-[#018891] dark:text-primary-on-dark mb-2 block tracking-tight" /* verde Alètheia pieno; decorativo (aria-hidden), dark: #5FC2C8 */>{s.n}</span>
+                  <span aria-hidden="true" className="text-4xl font-black text-primary-text dark:text-primary-on-dark mb-2 block tracking-tight" /* verde Alètheia pieno; decorativo (aria-hidden), dark: #5FC2C8 */>{s.n}</span>
                   <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-2 normal-case tracking-normal">{s.titolo}</h3>
                   <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{s.desc}</p>
                 </div>

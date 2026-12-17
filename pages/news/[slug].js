@@ -452,7 +452,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
           <div className="article-layout">
 
             {/* ── Colonna principale (70%) ────────────────────── */}
-            <main>
+            <main id="contenuto">
               {/* Immagine articolo - allineata esattamente alla colonna di testo */}
               {article.image && (
                 <div style={{ marginBottom: '2rem', position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)' }}>

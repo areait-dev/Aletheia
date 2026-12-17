@@ -30,7 +30,7 @@ export default function NotFound() {
 
       <Header />
 
-      <main>
+      <main id="contenuto">
         <section className="page-hero page-hero--dark page-hero--left">
           <div className="container">
             <div className="page-hero-badge">Errore 404</div>

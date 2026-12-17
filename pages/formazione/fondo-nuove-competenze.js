@@ -64,7 +64,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

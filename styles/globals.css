@@ -261,7 +261,7 @@ h3 { font-size: 18px; line-height: 21.6px; }   /* H3 */
 .btn-lg { min-height: var(--btn-height-lg); padding: 0 2.25rem; font-size: 1rem; }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--primary-text-on-light); /* WCAG AA: bianco su #04767D 5,38:1 (su #008C95 il testo piccolo faceva 4,05:1) */
   color: var(--white);
 }
 .btn-primary:hover { background: var(--primary-dark); }
@@ -274,7 +274,7 @@ h3 { font-size: 18px; line-height: 21.6px; }   /* H3 */
 
 .btn-outline {
   background: transparent;
-  color: var(--primary);
+  color: var(--primary-text-on-light); /* WCAG AA: #04767D 5,38:1 su bianco (con #008C95 il testo faceva 4,05:1) */
   border: 1.5px solid rgba(0, 140, 149, 0.45);
 }
 .btn-outline:hover {
@@ -1171,7 +1171,7 @@ html.dark .section-badge {
   background: rgba(0,140,149,0.1);
 }
 html.dark .badge-chip {
-  color: #5FC2C8;
+  color: #99D1D5; /* WCAG AA: 6,5:1 su #005358 (con #5FC2C8 faceva 4,22:1) */
   background: rgba(1,136,145,0.1);
 }
 
@@ -3543,3 +3543,48 @@ html.dark .switch-opt:not([aria-selected="true"]):hover { background: rgba(255, 
 .briciole-gol a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
 .briciole-gol a:hover { color: #6EE7B7; }
 .briciole-gol [aria-hidden="true"] { color: rgba(255,255,255,0.3); }
+
+/* ─── Finestra cookie (components/CookieConsent.tsx, CookiePreferenze.tsx) ─────────────────────
+   Interruttore: input nativo (role="switch") invisibile sopra una pista disegnata in CSS, così tastiera e lettori di schermo
+   usano il controllo vero. Colori da variabili: pista spenta var(--muted-text) (#6B7280 su bianco 4,83:1; #9CA3AF su #004d52 4,4:1,
+   sopra la soglia 3:1 dei componenti); pista accesa var(--primary-text) (#04767D su bianco 5,38:1; #5FC2C8 su #004d52 4,6:1). */
+.cookie-switch { position: relative; flex-shrink: 0; width: 3rem; height: 1.75rem; margin-top: 0.1rem; }
+.cookie-switch input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+}
+.cookie-switch input:disabled { cursor: not-allowed; }
+.cookie-switch-track {
+  position: absolute; inset: 0; border-radius: 9999px; background: var(--muted-text); transition: background 0.2s;
+}
+.cookie-switch-track::after {
+  content: ''; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: #fff; transition: transform 0.2s;
+}
+html.dark .cookie-switch-track::after { background: #161C1A; } /* pallino scuro su pista chiara: 5,5:1 su #9CA3AF e su #5FC2C8 */
+.cookie-switch input:checked + .cookie-switch-track { background: var(--primary-text); }
+.cookie-switch input:checked + .cookie-switch-track::after { transform: translateX(1.25rem); }
+.cookie-switch input:disabled + .cookie-switch-track { opacity: 0.7; }
+.cookie-switch input:focus-visible + .cookie-switch-track { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .cookie-switch-track, .cookie-switch-track::after { transition: none; }
+}
+
+/* «Gestisci preferenze cookie» nel piè di pagina: testo sottolineato come i link legali vicini */
+.cookie-gestisci-link { background: none; border: 0; padding: 0.25rem 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.cookie-gestisci-link:hover { text-decoration: underline; }
+.cookie-gestisci-link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 2px; }
+
+/* ─── Link «Salta al contenuto» (pages/_app.js) ───────────────────────────────────────────────
+   Fuori schermo finché non riceve il focus; poi pulsante ben visibile in alto a sinistra, sopra l'header.
+   Testo #0F172A su #fff ≈ 17:1; bordo e anello di focus con var(--primary-text) (#04767D, 5,38:1 su bianco). */
+.skip-link {
+  position: fixed; left: 0.75rem; top: 0.75rem; z-index: 10001;
+  padding: 0.75rem 1.25rem; border-radius: 0.75rem; border: 2px solid var(--primary-text);
+  background: #fff; color: #0F172A; font-weight: 700; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus, .skip-link:focus-visible { transform: translateY(0); outline: 3px solid var(--primary-text); outline-offset: 2px; }
+
+/* Casella a scelta disegnata a mano (moduli azienda e candidato): l'input vero è trasparente, quindi il focus da tastiera
+   va mostrato sul riquadro disegnato accanto. Anello var(--primary-on-dark) (#5FC2C8) su sfondo scuro del modulo: 8,2:1. */
+.check-personalizzato:focus-visible + div { outline: 3px solid var(--primary-on-dark); outline-offset: 3px; }

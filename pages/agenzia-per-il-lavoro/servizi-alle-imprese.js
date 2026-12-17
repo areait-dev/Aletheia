@@ -207,7 +207,7 @@ export default function ServiziAlleImprese({ servizi: SERVICES, perche: WHY_US, 
 
       <Header active="/agenzia-per-il-lavoro" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {
@@ -316,7 +316,7 @@ export default function ServiziAlleImprese({ servizi: SERVICES, perche: WHY_US, 
                 fontWeight: 900, marginBottom: '1rem', lineHeight: 1.25,
               }}>
                 Le persone giuste. Le competenze che servono.{' '}
-                <span style={{ color: '#008C95' }}>La crescita che cerchi.</span>
+                <span style={{ color: 'var(--primary-text)' }}>La crescita che cerchi.</span>
               </h2>
               <p className="text-slate-600 dark:text-gray-300" style={{
                 fontSize: '1rem', lineHeight: 1.8,
@@ -339,7 +339,7 @@ export default function ServiziAlleImprese({ servizi: SERVICES, perche: WHY_US, 
                 href="/chi-siamo"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                  fontSize: '0.95rem', fontWeight: 700, color: '#008C95', textDecoration: 'none',
+                  fontSize: '0.95rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none',
                 }}
               >
                 Scopri chi siamo <span aria-hidden="true">→</span>
@@ -365,7 +365,7 @@ export default function ServiziAlleImprese({ servizi: SERVICES, perche: WHY_US, 
               fontWeight: 900, marginBottom: '0.75rem',
             }}>
               I nostri{' '}
-              <span style={{ color: '#008C95' }}>servizi</span>
+              <span style={{ color: 'var(--primary-text)' }}>servizi</span>
             </h2>
             <p className="text-slate-600 dark:text-gray-300" style={{
               fontSize: '1rem',

@@ -116,7 +116,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
 
       <Header active="/" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

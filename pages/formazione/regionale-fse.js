@@ -89,7 +89,7 @@ export default function FormazioneFinanziataSicilia({ percorsi, pagina }) {
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

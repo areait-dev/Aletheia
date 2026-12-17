@@ -35,7 +35,7 @@ export default function FondiInterprofessionali({ faqs, vantaggi, pagina }) {
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

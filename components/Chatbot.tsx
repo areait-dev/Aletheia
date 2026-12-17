@@ -388,7 +388,8 @@ export default function Chatbot() {
       `}</style>
 
       {/* Finestra chat */}
-      <div className="chatbot-window" style={{
+      {/* Chiusa: `inert` toglie la finestra da Tab e dai lettori di schermo (prima i suoi pulsanti restavano raggiungibili pur essendo invisibili). Aperta: regione con nome. */}
+      <div className="chatbot-window" role="region" aria-label="Assistente virtuale Alètheia" inert={!open} style={{
         borderRadius: '1.25rem',
         boxShadow: theme === 'dark' ? '0 20px 60px rgba(0,0,0,0.4)' : '0 20px 60px rgba(0,0,0,0.18)',
         overflow: 'hidden',
@@ -681,6 +682,7 @@ export default function Chatbot() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={chatbot.placeholder}
+            aria-label="Scrivi la tua domanda all’assistente"
             style={{
               flex: 1,
               minWidth: 0,

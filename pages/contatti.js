@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { darkTokens } from '../lib/darkTokens';
-import { getCookieConsent } from '../components/CookieConsent';
+import { useConsenso } from '../lib/use-consenso';
 import { getSedi } from '../lib/wp-sedi';
 import { isrOptions } from '../lib/wp';
 import { useSiteOptions } from '../context/SiteOptionsContext';
@@ -13,6 +13,7 @@ import HeroTitle from '../components/HeroTitle';
 import { withSiteOptions } from '../lib/wp-site';
 import { validaModulo } from '../lib/moduli';
 import { useInvioModulo } from '../lib/use-invio-modulo';
+import { useFocusPrimoErrore } from '../lib/campo-accessibile';
 import EsitoModulo from '../components/EsitoModulo';
 import CampoTrappola from '../components/CampoTrappola';
 
@@ -58,16 +59,11 @@ export default function Contatti({ sedi: SEDI, pagina }) {
   const { identita, contatti, seo } = useSiteOptions();
   const INFO_ITEMS = buildInfoItems(identita);
   const [activeSede, setActiveSede] = useState(0);
-  // La mappa Google Maps carica script/iframe di terze parti: la mostriamo solo
-  // dopo che l'utente ha accettato i cookie dal banner di consenso (CookieConsent.tsx).
-  const [mapsConsent, setMapsConsent] = useState(false);
-
-  useEffect(() => {
-    setMapsConsent(getCookieConsent() === 'accepted');
-    const onChange = (e) => setMapsConsent(e.detail === 'accepted');
-    window.addEventListener('cookie-consent-change', onChange);
-    return () => window.removeEventListener('cookie-consent-change', onChange);
-  }, []);
+  // La mappa Google Maps carica contenuti di terze parti: si vede solo con il consenso alla categoria «Contenuti incorporati»
+  // (banner cookie) oppure dopo un clic esplicito su «Mostra la mappa», che vale solo per questa visita e non salva nessun consenso.
+  const consenso = useConsenso();
+  const [mappaRichiesta, setMappaRichiesta] = useState(false);
+  const mapsConsent = !!consenso?.embeds || mappaRichiesta;
   const [form, setForm] = useState({
     nome: '',
     cognome: '',
@@ -78,6 +74,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
     privacy: false,
   });
   const [errors, setErrors] = useState({});
+  useFocusPrimoErrore(errors);
   const router = useRouter();
 
   // ?corso=<titolo>: i corsi finanziati/gratuiti ("Richiedi informazioni") arrivano qui con il titolo nell'indirizzo, come
@@ -123,7 +120,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
 
       <Header active="/contatti" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {
@@ -231,7 +228,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
           height: var(--btn-height-lg);
           padding: 0 2.25rem;
           border-radius: var(--btn-radius);
-          background: #008C95;
+          background: var(--primary-text-on-light); /* WCAG AA: bianco su #04767D 5,38:1 (su #008C95 4,04:1) */
           color: #fff;
           font-weight: 700;
           font-size: 0.95rem;
@@ -292,6 +289,11 @@ export default function Contatti({ sedi: SEDI, pagina }) {
         .sede-card:hover {
           transform: translateY(-2px);
         }
+        .sede-select {
+          display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none;
+          font: inherit; color: inherit; text-align: left; cursor: pointer;
+        }
+        .sede-select:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 4px; border-radius: 0.5rem; }
         .sede-card.active {
           box-shadow: 0 4px 18px rgba(0,140,149,0.18);
         }
@@ -329,7 +331,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: '1.4rem', fontWeight: 900, margin: '0 0 0.5rem', lineHeight: 1.25 }}>
               Vieni a trovarci
             </h2>
-            <p className="text-slate-600 dark:text-[#9aa8a6]" style={{ fontSize: '0.88rem', lineHeight: 1.7, margin: 0 }}>
+            <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.88rem', lineHeight: 1.7, margin: 0 }}>
               Siamo presenti in quattro sedi in provincia di Ragusa. Puoi contattarci telefonicamente, via email o compilando il modulo.
             </p>
           </div>
@@ -346,17 +348,17 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                     width: '44px', height: '44px', borderRadius: '12px', flexShrink: 0,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
-                    <i className={`${item.icon} text-[#018891] dark:text-primary-on-dark`} style={{ fontSize: '1rem' }}></i>
+                    <i className={`${item.icon} text-primary-text dark:text-primary-on-dark`} style={{ fontSize: '1rem' }}></i>
                   </div>
                   <div>
-                    <p className="text-slate-600 dark:text-gray-500" style={{ margin: '0 0 0.2rem', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                    <p className="text-slate-600 dark:text-gray-300" style={{ margin: '0 0 0.2rem', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em' }}>
                       {item.label}
                     </p>
                     <p className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.4 }}>
                       {item.value}
                     </p>
                     {item.href && (
-                      <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-[#018891] dark:text-primary-on-dark hover:text-[#04767D] dark:hover:text-[#99D1D5]" style={{ fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', marginTop: '0.2rem', display: 'inline-block' }}>
+                      <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-primary-text dark:text-primary-on-dark hover:text-[#04767D] dark:hover:text-[#99D1D5]" style={{ fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', marginTop: '0.2rem', display: 'inline-block' }}>
                         {item.linkLabel} →
                       </a>
                     )}
@@ -366,44 +368,47 @@ export default function Contatti({ sedi: SEDI, pagina }) {
 
               {/* Sedi - griglia 2×2 */}
               <div>
-                <p className="text-slate-600 dark:text-gray-500" style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 0.65rem' }}>
+                <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.68rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 0.65rem' }}>
                   Le nostre sedi
                 </p>
                 <div className="sedi-grid">
                   {SEDI.map((sede, i) => (
-                    <button
+                    <div
                       key={sede.città}
                       onClick={() => setActiveSede(i)}
                       className={`sede-card ${activeSede === i ? 'active bg-[#018891]/8 dark:bg-[#018891]/10 border-[#018891] dark:border-primary-on-dark' : 'bg-white dark:bg-[#1c2423] border-slate-200 dark:border-[#2a3433] hover:border-[#018891]/50 dark:hover:border-primary-on-dark/50'}`}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                      {/* Il pulsante di selezione e il link a Maps sono fratelli: un controllo dentro un altro non è accessibile (WCAG 4.1.2) */}
+                      <button type="button" className="sede-select" aria-pressed={activeSede === i} onClick={() => setActiveSede(i)}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                         <i
                           className="fas fa-map-marker-alt"
                           style={{ fontSize: '0.8rem', color: activeSede === i ? '#008C95' : '#94a3b8', flexShrink: 0, transition: 'color 0.2s' }}
                         ></i>
                         <span
-                          className={activeSede === i ? 'text-[#018891] dark:text-primary-on-dark' : 'text-slate-900 dark:text-white'}
+                          className={activeSede === i ? 'text-primary-text dark:text-primary-on-dark' : 'text-slate-900 dark:text-white'}
                           style={{ fontWeight: 800, fontSize: '0.88rem', transition: 'color 0.2s' }}
                         >
                           {sede.città}
                         </span>
-                      </div>
-                      <p className="text-slate-600 dark:text-[#9aa8a6]" style={{ margin: 0, fontSize: '0.75rem', lineHeight: 1.45, paddingLeft: '1.3rem' }}>
+                      </span>
+                      <span className="text-slate-600 dark:text-gray-300" style={{ display: 'block', margin: 0, fontSize: '0.75rem', lineHeight: 1.45, paddingLeft: '1.3rem' }}>
                         {sede.indirizzo}
-                      </p>
+                      </span>
+                      </button>
                       {/* "Apri in Maps": su tutte le sedi (prima solo sulla selezionata, cioè Vittoria all'apertura della pagina) */}
                       <a
                         href={sede.mapsHref}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="sede-maps-link text-[#018891] dark:text-primary-on-dark"
+                        className="sede-maps-link text-primary-text dark:text-primary-on-dark"
                         aria-label={`Apri in Maps: sede di ${sede.città}`}
                         style={{ fontSize: '0.7rem', fontWeight: 700, textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem', paddingLeft: '1.3rem' }}
                       >
                         Apri in Maps →
                       </a>
-                    </button>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -424,27 +429,19 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                   />
                 ) : (
                   <div
-                    className="bg-slate-50 dark:bg-[#1c2423] text-slate-600 dark:text-[#9aa8a6]"
+                    className="bg-slate-50 dark:bg-[#1c2423] text-slate-600 dark:text-gray-300"
                     style={{ width: '100%', height: '100%', minHeight: '200px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', padding: '1.5rem', textAlign: 'center' }}
                   >
                     <i className="fas fa-map-location-dot" style={{ fontSize: '1.5rem', color: '#008C95' }}></i>
                     <p style={{ margin: 0, fontSize: '0.85rem', maxWidth: '280px' }}>
-                      La mappa richiede cookie di terze parti (Google Maps).
+                      La mappa è un contenuto di Google Maps e usa cookie di terze parti: la mostriamo solo se lo vuoi.
                     </p>
                     <button
-                      onClick={() => {
-                        try {
-                          window.localStorage.setItem('cookie-consent', 'accepted');
-                        } catch {}
-                        window.dispatchEvent(new CustomEvent('cookie-consent-change', { detail: 'accepted' }));
-                      }}
-                      style={{
-                        padding: '0.5rem 1.1rem', borderRadius: '9999px', fontWeight: 700, fontSize: '0.8rem',
-                        cursor: 'pointer', border: 'none', color: '#fff',
-                        background: '#008C95',
-                      }}
+                      type="button"
+                      onClick={() => setMappaRichiesta(true)}
+                      className="btn btn-outline btn-sm"
                     >
-                      Accetta i cookie per visualizzare la mappa
+                      Mostra la mappa
                     </button>
                   </div>
                 )}
@@ -474,12 +471,12 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                   <h3 className="text-slate-900 dark:text-white" style={{ fontSize: '1.3rem', fontWeight: 900, marginBottom: '0.75rem' }}>
                     Messaggio inviato!
                   </h3>
-                  <p className="text-slate-600 dark:text-[#9aa8a6]" style={{ fontSize: '0.9rem', lineHeight: 1.7, maxWidth: '380px', margin: '0 auto 2rem' }}>
+                  <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.9rem', lineHeight: 1.7, maxWidth: '380px', margin: '0 auto 2rem' }}>
                     Grazie per averci contattato. Ti risponderemo al più presto all&apos;indirizzo email indicato.
                   </p>
                   <button
                     onClick={() => { azzera(); setForm({ nome: '', cognome: '', email: '', telefono: '', motivo: '', messaggio: '', privacy: false }); }}
-                    className="text-[#018891] dark:text-primary-on-dark border border-[#018891] dark:border-primary-on-dark"
+                    className="text-primary-text dark:text-primary-on-dark border border-[#018891] dark:border-primary-on-dark"
                     style={{ background: 'none', borderRadius: '999px', padding: '0.6rem 1.5rem', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit', transition: 'all 0.2s' }}
                   >
                     Invia un altro messaggio
@@ -490,7 +487,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                   <h2 className="text-slate-900 dark:text-white" style={{ fontSize: '1.3rem', fontWeight: 900, marginBottom: '0.4rem' }}>
                     Inviaci un messaggio
                   </h2>
-                  <p className="text-slate-600 dark:text-[#9aa8a6]" style={{ fontSize: '0.85rem', marginBottom: '2rem', lineHeight: 1.6 }}>
+                  <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.85rem', marginBottom: '2rem', lineHeight: 1.6 }}>
                     Compila il modulo e ti ricontatteremo al più presto.
                   </p>
 
@@ -498,45 +495,45 @@ export default function Contatti({ sedi: SEDI, pagina }) {
 
                     <div className="form-row">
                       <div className="field">
-                        <label htmlFor="nome" className="text-slate-700 dark:text-[#9aa8a6]">Nome <span style={{ color: '#EF4444' }}>*</span></label>
-                        <input autoComplete="given-name" id="nome" name="nome" type="text" placeholder="Mario" value={form.nome} onChange={handleChange} aria-invalid={!!errors.nome} aria-describedby={errors.nome ? 'nome-error' : undefined} className={`${errors.nome ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
-                        {errors.nome && <p id="nome-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.nome}</p>}
+                        <label htmlFor="nome" className="text-slate-700 dark:text-gray-300">Nome <span style={{ color: '#EF4444' }} aria-hidden="true">*</span></label>
+                        <input autoComplete="given-name" id="nome" name="nome" required aria-required="true" type="text" placeholder="Mario" value={form.nome} onChange={handleChange} aria-invalid={!!errors.nome} aria-describedby={errors.nome ? 'nome-error' : undefined} className={`${errors.nome ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
+                        {errors.nome && <p id="nome-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.nome}</p>}
                       </div>
                       <div className="field">
-                        <label htmlFor="cognome" className="text-slate-700 dark:text-[#9aa8a6]">Cognome <span style={{ color: '#EF4444' }}>*</span></label>
-                        <input autoComplete="family-name" id="cognome" name="cognome" type="text" placeholder="Rossi" value={form.cognome} onChange={handleChange} aria-invalid={!!errors.cognome} aria-describedby={errors.cognome ? 'cognome-error' : undefined} className={`${errors.cognome ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
-                        {errors.cognome && <p id="cognome-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.cognome}</p>}
+                        <label htmlFor="cognome" className="text-slate-700 dark:text-gray-300">Cognome <span style={{ color: '#EF4444' }} aria-hidden="true">*</span></label>
+                        <input autoComplete="family-name" id="cognome" name="cognome" required aria-required="true" type="text" placeholder="Rossi" value={form.cognome} onChange={handleChange} aria-invalid={!!errors.cognome} aria-describedby={errors.cognome ? 'cognome-error' : undefined} className={`${errors.cognome ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
+                        {errors.cognome && <p id="cognome-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.cognome}</p>}
                       </div>
                     </div>
 
                     <div className="form-row">
                       <div className="field">
-                        <label htmlFor="email" className="text-slate-700 dark:text-[#9aa8a6]">Email <span style={{ color: '#EF4444' }}>*</span></label>
-                        <input autoComplete="email" id="email" name="email" type="email" placeholder="mario@esempio.it" value={form.email} onChange={handleChange} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} className={`${errors.email ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
-                        {errors.email && <p id="email-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.email}</p>}
+                        <label htmlFor="email" className="text-slate-700 dark:text-gray-300">Email <span style={{ color: '#EF4444' }} aria-hidden="true">*</span></label>
+                        <input autoComplete="email" id="email" name="email" required aria-required="true" type="email" placeholder="mario@esempio.it" value={form.email} onChange={handleChange} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} className={`${errors.email ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
+                        {errors.email && <p id="email-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.email}</p>}
                       </div>
                       <div className="field">
-                        <label htmlFor="telefono" className="text-slate-700 dark:text-[#9aa8a6]">Telefono</label>
+                        <label htmlFor="telefono" className="text-slate-700 dark:text-gray-300">Telefono</label>
                         <input autoComplete="tel" id="telefono" name="telefono" type="tel" placeholder="+39 000 0000000" value={form.telefono} onChange={handleChange} aria-invalid={!!errors.telefono} aria-describedby={errors.telefono ? 'telefono-error' : undefined} className={`${errors.telefono ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
-                        {errors.telefono && <p id="telefono-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.telefono}</p>}
+                        {errors.telefono && <p id="telefono-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.telefono}</p>}
                       </div>
                     </div>
 
                     <div className="field">
-                      <label htmlFor="motivo" className="text-slate-700 dark:text-[#9aa8a6]">Oggetto della richiesta <span style={{ color: '#EF4444' }}>*</span></label>
+                      <label htmlFor="motivo" className="text-slate-700 dark:text-gray-300">Oggetto della richiesta <span style={{ color: '#EF4444' }} aria-hidden="true">*</span></label>
                       <div className="field-select-wrap">
-                        <select id="motivo" name="motivo" value={form.motivo} onChange={handleChange} aria-invalid={!!errors.motivo} aria-describedby={errors.motivo ? 'motivo-error' : undefined} className={`${errors.motivo ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white`}>
+                        <select id="motivo" name="motivo" required aria-required="true" value={form.motivo} onChange={handleChange} aria-invalid={!!errors.motivo} aria-describedby={errors.motivo ? 'motivo-error' : undefined} className={`${errors.motivo ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white`}>
                           <option value="">Seleziona l&apos;oggetto della richiesta…</option>
                           {contatti.motivi.map((m) => <option key={m} value={m}>{m}</option>)}
                         </select>
                       </div>
-                      {errors.motivo && <p id="motivo-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.motivo}</p>}
+                      {errors.motivo && <p id="motivo-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.motivo}</p>}
                     </div>
 
                     <div className="field">
-                      <label htmlFor="messaggio" className="text-slate-700 dark:text-[#9aa8a6]">Messaggio <span style={{ color: '#EF4444' }}>*</span></label>
-                      <textarea id="messaggio" name="messaggio" placeholder="Scrivi il tuo messaggio…" value={form.messaggio} onChange={handleChange} aria-invalid={!!errors.messaggio} aria-describedby={errors.messaggio ? 'messaggio-error' : undefined} className={`${errors.messaggio ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
-                      {errors.messaggio && <p id="messaggio-error" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.messaggio}</p>}
+                      <label htmlFor="messaggio" className="text-slate-700 dark:text-gray-300">Messaggio <span style={{ color: '#EF4444' }} aria-hidden="true">*</span></label>
+                      <textarea id="messaggio" name="messaggio" required aria-required="true" placeholder="Scrivi il tuo messaggio…" value={form.messaggio} onChange={handleChange} aria-invalid={!!errors.messaggio} aria-describedby={errors.messaggio ? 'messaggio-error' : undefined} className={`${errors.messaggio ? 'error' : ''} bg-white dark:bg-[#1c2423] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#9aa8a6]`} />
+                      {errors.messaggio && <p id="messaggio-error" role="alert" className="err-msg"><i className="fas fa-exclamation-circle"></i>{errors.messaggio}</p>}
                     </div>
 
                     {/* Privacy */}
@@ -545,19 +542,21 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                         id="privacy"
                         name="privacy"
                         type="checkbox"
+                        required
+                        aria-required="true"
                         checked={form.privacy}
                         onChange={handleChange}
                         aria-invalid={!!errors.privacy}
                         aria-describedby={errors.privacy ? 'privacy-error' : undefined}
                         style={{ marginTop: '2px', width: '16px', height: '16px', accentColor: '#008C95', flexShrink: 0, cursor: 'pointer' }}
                       />
-                      <label htmlFor="privacy" className="text-slate-600 dark:text-[#9aa8a6]" style={{ fontSize: '0.8rem', lineHeight: 1.6, cursor: 'pointer' }}>
-                        Ho letto e accetto la{' '}
-                        <a href="/privacy-cookie" className="text-[#018891] dark:text-primary-on-dark" style={{ fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
-                        {' '}e acconsento al trattamento dei miei dati personali ai sensi del GDPR. <span style={{ color: '#EF4444' }}>*</span>
+                      <label htmlFor="privacy" className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.8rem', lineHeight: 1.6, cursor: 'pointer' }}>
+                        Dichiaro di aver letto l&apos;
+                        <a href="/privacy-cookie" target="_blank" rel="noopener noreferrer" className="text-primary-text dark:text-primary-on-dark" style={{ fontWeight: 700, textDecoration: 'underline' }}>Informativa privacy</a>
+                        {' '}(si apre in una nuova scheda). <span style={{ color: '#EF4444' }} aria-hidden="true">*</span>
                       </label>
                     </div>
-                    {errors.privacy && <p id="privacy-error" style={{ margin: '-0.5rem 0 0', fontSize: '0.73rem', color: '#EF4444', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><i className="fas fa-exclamation-circle"></i>{errors.privacy}</p>}
+                    {errors.privacy && <p id="privacy-error" role="alert" style={{ margin: '-0.5rem 0 0', fontSize: '0.73rem', color: '#EF4444', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><i className="fas fa-exclamation-circle"></i>{errors.privacy}</p>}
 
                     <CampoTrappola />
                     <EsitoModulo esito={esito} tipo="contatti" valori={form} />
@@ -573,7 +572,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                       )}
                     </button>
 
-                    <p className="text-slate-600 dark:text-gray-500" style={{ fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
+                    <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
                       I tuoi dati sono usati solo per rispondere alla tua richiesta, come descritto nella{' '}
                       <a href="/privacy-cookie" className="text-primary-text dark:text-primary-on-dark" style={{ fontWeight: 700 }}>Privacy Policy</a>.
                     </p>

@@ -151,7 +151,7 @@ export default function ServiziAllaPersona({ servizi: SERVICES, pagina }) {
 
       <Header active="/agenzia-per-il-lavoro" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {
@@ -260,7 +260,7 @@ export default function ServiziAllaPersona({ servizi: SERVICES, pagina }) {
             <Fragment key={i}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <i className={stat.icon} style={{ color: '#04767D', fontSize: '1rem' }}></i>
-                <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#04767D' }}>{stat.label}</span>
+                <span className="text-[#036067] dark:text-primary-on-dark" style={{ fontSize: '0.875rem', fontWeight: 700 }}>{stat.label}</span>
               </div>
               {i < arr.length - 1 && (
                 <span aria-hidden="true" style={{ width: '1px', height: '1.1rem', background: 'rgba(5,150,105,0.35)' }} />
@@ -305,7 +305,7 @@ export default function ServiziAllaPersona({ servizi: SERVICES, pagina }) {
                 }}
               >
                 Al tuo fianco nel{' '}
-                <span style={{ color: '#008C95' }}>mercato del lavoro</span>
+                <span style={{ color: 'var(--primary-text)' }}>mercato del lavoro</span>
               </h2>
               <p
                 className="text-slate-600 dark:text-gray-300"

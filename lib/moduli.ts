@@ -109,7 +109,7 @@ export const DEFINIZIONI: Record<TipoModulo, ModuloDef> = {
       { nome: 'telefono', etichetta: 'Telefono', tipo: 'telefono' },
       { nome: 'motivo', etichetta: 'Oggetto della richiesta', tipo: 'testo', obbligatorio: true, msgVuoto: "Seleziona l'oggetto della richiesta" },
       { nome: 'messaggio', etichetta: 'Messaggio', tipo: 'testo', obbligatorio: true, max: 5000 },
-      { nome: 'privacy', etichetta: 'Privacy Policy', tipo: 'consenso', obbligatorio: true, msgVuoto: PRIVACY_MIN },
+      { nome: 'privacy', etichetta: 'Privacy Policy', tipo: 'consenso', obbligatorio: true, msgVuoto: 'Devi dichiarare di aver letto l’Informativa privacy' },
     ],
   },
   candidatura: {

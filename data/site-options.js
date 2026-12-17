@@ -71,6 +71,7 @@ const SITE_OPTIONS = {
     indirizzoLink: 'https://www.google.com/maps/search/?api=1&query=Via+del+Carrubo+Vittoria+RG',
     linkLegali: [
       { label: 'Privacy e Cookie', href: '/privacy-cookie' },
+      { label: 'Accessibilità', href: '/accessibilita' },
       { label: 'Reclami e Proposte', href: '/reclami-proposte' },
       { label: 'Obblighi di pubblicazione per i beneficiari di contributi 2023', href: '/aiuti-di-stato/2023' },
       { label: 'Obblighi di pubblicazione per i beneficiari di contributi 2024', href: '/aiuti-di-stato/2024' },

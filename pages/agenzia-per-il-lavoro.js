@@ -145,7 +145,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
 
       <Header active="/agenzia-per-il-lavoro" />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx>{`
         @keyframes fadeUp {

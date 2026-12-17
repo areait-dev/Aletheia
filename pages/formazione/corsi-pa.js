@@ -1,3 +1,4 @@
+import { useCampoAccessibile, useFocusPrimoErrore } from '../../lib/campo-accessibile';
 import Head from 'next/head';
 import { useState } from 'react';
 import Header from '../../components/Header';
@@ -84,14 +85,15 @@ const focusOn = (e) => { e.target.style.borderColor = '#008C95'; };
 const focusOff = (isDark) => (e) => { e.target.style.borderColor = isDark ? 'rgba(255,255,255,0.12)' : '#CBD5E1'; };
 
 function FormField({ label, required, children, isDark, error }) {
+  const { campo, htmlFor, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-      <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
-        {label}{required && <span style={{ color: '#008C95', marginLeft: '2px' }}>*</span>}
+      <label htmlFor={htmlFor} style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
+        {label}{required && <span aria-hidden="true" style={{ color: 'var(--primary-text)', marginLeft: '2px' }}>*</span>}
       </label>
-      {children}
+      {campo}
       {error && (
-        <span role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
+        <span id={erroreId} role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
           <i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{error}
         </span>
       )}
@@ -102,6 +104,7 @@ function FormField({ label, required, children, isDark, error }) {
 function ConsulenzaPAForm({ isDark }) {
   const [fields, setFields] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  useFocusPrimoErrore(errors);
   // Invio reale: il server (pages/api/moduli/corsi-pa) risponde "ok" solo se Resend ha accettato l'email.
   const { identita } = useSiteOptions();
   const { inviando, esito, invia, azzera } = useInvioModulo('corsi-pa', identita.email);
@@ -109,7 +112,7 @@ function ConsulenzaPAForm({ isDark }) {
   const set = (k) => (e) => setFields((p) => ({ ...p, [k]: e.target.value }));
   const setCheck = (e) => setFields((p) => ({ ...p, privacy: e.target.checked }));
   const inputStyle = getInputStyle(isDark);
-  const groupLabelColor = isDark ? '#5FC2C8' : '#008C95';
+  const groupLabelColor = isDark ? '#5FC2C8' : '#04767D';
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -205,17 +208,21 @@ function ConsulenzaPAForm({ isDark }) {
         <input
           id="pa-privacy"
           type="checkbox"
+          required
+          aria-required="true"
+          aria-invalid={errors.privacy ? 'true' : undefined}
+          aria-describedby={errors.privacy ? 'pa-privacy-errore' : undefined}
           checked={fields.privacy}
           onChange={setCheck}
           style={{ marginTop: '2px', width: '16px', height: '16px', accentColor: '#008C95', flexShrink: 0, cursor: 'pointer' }}
         />
         <label htmlFor="pa-privacy" style={{ fontSize: '0.8rem', lineHeight: 1.6, cursor: 'pointer', color: isDark ? 'rgba(255,255,255,0.65)' : '#475569' }}>
           Ho letto e accetto la{' '}
-          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
-          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: '#008C95' }}>*</span>
+          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : '#04767D', fontWeight: 700, textDecoration: 'underline' }}>Privacy Policy</a>
+          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span aria-hidden="true" style={{ color: 'var(--primary-text)' }}>*</span>
         </label>
       </div>
-      {errors.privacy && <p style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
+      {errors.privacy && <p id="pa-privacy-errore" role="alert" style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
 
       <CampoTrappola />
       <EsitoModulo esito={esito} tipo="corsi-pa" valori={fields} variante={isDark ? 'scura' : 'chiara'} />
@@ -226,7 +233,7 @@ function ConsulenzaPAForm({ isDark }) {
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem',
           width: '100%', padding: '0.95rem 2rem', borderRadius: '999px', border: 'none',
-          background: '#008C95', opacity: inviando ? 0.7 : 1,
+          background: 'var(--primary-text-on-light)', opacity: inviando ? 0.7 : 1, /* WCAG AA: bianco su #04767D 5,38:1 */
           color: '#fff', fontWeight: 700, fontSize: '0.95rem', cursor: inviando ? 'not-allowed' : 'pointer',
           fontFamily: 'inherit', boxShadow: '0 4px 20px rgba(0,140,149,0.35)',
           marginTop: '0.25rem', boxSizing: 'border-box',
@@ -263,7 +270,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
 
       <Header active="/" solid />
 
-      <main>
+      <main id="contenuto">
 
       <style jsx global>{`
         @keyframes fadeUp {
@@ -322,7 +329,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
           display: flex; align-items: center; justify-content: center; gap: 0.55rem;
           width: 100%; padding: 0 2rem; min-height: var(--btn-height-lg); border-radius: var(--btn-radius); box-sizing: border-box;
           white-space: nowrap;
-          background: #008C95; color: #fff;
+          background: var(--primary-text-on-light); color: #fff; /* WCAG AA: bianco su #04767D 5,38:1 */
           font-weight: 700; font-size: 0.95rem; text-decoration: none;
           transition: filter 0.2s ease, transform 0.2s ease; border: none; cursor: pointer; font-family: inherit;
         }
@@ -572,7 +579,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
                     <i className="fas fa-phone" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
                   </div>
                   <div>
-                    <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.45)' : 'var(--muted-text)' }}>Telefono</span>
+                    <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.7)' : 'var(--muted-text)' }}>Telefono</span>
                     <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.9rem', fontWeight: 700 }}>+39 0932 862613</span>
                   </div>
                 </div>
@@ -581,7 +588,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
                     <i className="fas fa-envelope" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
                   </div>
                   <div>
-                    <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.45)' : 'var(--muted-text)' }}>Email</span>
+                    <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.7)' : 'var(--muted-text)' }}>Email</span>
                     <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.9rem', fontWeight: 700 }}>info@aletheiasrl.it</span>
                   </div>
                 </div>

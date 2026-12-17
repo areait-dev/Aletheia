@@ -1,3 +1,4 @@
+import { useCampoAccessibile } from '../lib/campo-accessibile';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
@@ -50,16 +51,17 @@ const inputClass =
   'outline-none focus:border-primary dark:focus:border-primary-on-dark transition-colors';
 
 function Field({ id, label, required, error, hint, children }) {
+  const { campo, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-xs font-bold tracking-wide text-gray-700 dark:text-gray-300">
         {label}
         {required && <span className="text-primary-text dark:text-primary-on-dark ml-0.5" aria-hidden="true">*</span>}
       </label>
-      {children}
-      {hint && !error && <p className="text-xs text-gray-600 dark:text-gray-400 m-0">{hint}</p>}
+      {campo}
+      {hint && !error && <p className="text-xs text-gray-600 dark:text-gray-300 m-0">{hint}</p>}
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-red-600 dark:text-red-400 m-0 flex items-center gap-1.5">
+        <p id={erroreId} role="alert" className="text-xs text-red-600 dark:text-red-400 m-0 flex items-center gap-1.5">
           <i className="fas fa-exclamation-circle" aria-hidden="true" /> {error}
         </p>
       )}
@@ -143,7 +145,7 @@ export default function RichiediPreventivo() {
 
       <Header active="/corsi" />
 
-      <main>
+      <main id="contenuto">
         {/* HERO: componente comune .page-hero (globals.css) */}
         <section className="page-hero page-hero--dark page-hero--left">
           <div className="container">
@@ -280,7 +282,7 @@ export default function RichiediPreventivo() {
                     <div>
                       <div className="flex items-start gap-3">
                         <input id="privacy" name="privacy" type="checkbox" checked={fields.privacy} onChange={onChange}
-                          className="mt-1 w-4 h-4 accent-[#008C95] cursor-pointer shrink-0" {...aria('privacy')} />
+                          className="mt-1 w-4 h-4 accent-[#008C95] cursor-pointer shrink-0" required aria-required="true" {...aria('privacy')} />
                         <label htmlFor="privacy" className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed cursor-pointer">
                           Ho letto e accetto la{' '}
                           <a href="/privacy-cookie" className="text-primary-text dark:text-primary-on-dark font-bold underline">Privacy Policy</a>{' '}
