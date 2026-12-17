@@ -3588,3 +3588,16 @@ html.dark .cookie-switch-track::after { background: #161C1A; } /* pallino scuro 
 /* Casella a scelta disegnata a mano (moduli azienda e candidato): l'input vero è trasparente, quindi il focus da tastiera
    va mostrato sul riquadro disegnato accanto. Anello var(--primary-on-dark) (#5FC2C8) su sfondo scuro del modulo: 8,2:1. */
 .check-personalizzato:focus-visible + div { outline: 3px solid var(--primary-on-dark); outline-offset: 3px; }
+
+/* «Torna su» (components/TornaSu.tsx): in basso a sinistra, montato solo dopo aver scorso la pagina. Sfondo --primary-text-on-light con testo bianco: 5,38:1. */
+.torna-su {
+  position: fixed; left: calc(1rem + env(safe-area-inset-left, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 9990;
+  width: 44px; height: 44px; border-radius: 9999px; border: 0; cursor: pointer;
+  background: var(--primary-text-on-light); color: #fff; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; justify-content: center;
+  animation: torna-su-entra .25s ease; transition: background-color .2s ease;
+}
+@keyframes torna-su-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.torna-su:hover { background: #036067; }
+.torna-su:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+@media (min-width: 1025px) { .torna-su { left: calc(2rem + env(safe-area-inset-left, 0px)); bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); } }

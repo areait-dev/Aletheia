@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { ThemeProvider } from '../context/ThemeContext';
+import TornaSu from '../components/TornaSu';
 import { initLenis, destroyLenis, scrollToTopNow } from '../lib/lenis';
 import SeoCentrale from '../components/SeoCentrale';
 import CookieConsent from '../components/CookieConsent';
@@ -103,6 +104,7 @@ function MyApp({ Component, pageProps }) {
                 descrizioneGlobale={seo.descrizione}
                 identita={identita}
               />
+              <TornaSu />
               <Chatbot />
               <CookieConsent />
               <GoogleAnalytics />
