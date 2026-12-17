@@ -1,4 +1,4 @@
-// Google Analytics: si carica solo sul dominio vero e solo dopo il consenso. Il dominio è simulato servendo la build locale;
+// Google Analytics: si carica solo sul dominio vero e solo dopo il consenso alla categoria «Statistici». Il dominio è simulato servendo la build locale;
 // la richiesta a Google è intercettata (nessuna visita registrata davvero).
 import { test, expect } from '@playwright/test';
 
@@ -17,11 +17,11 @@ async function prepara(page, baseURL) {
 test('analytics: senza consenso o con rifiuto non si carica nulla @rapido', async ({ page, baseURL }) => {
   const chiamate = await prepara(page, baseURL);
   await page.goto('https://www.aletheiasrl.it/contatti');
-  const banner = page.getByRole('dialog', { name: 'Consenso cookie' });
+  const banner = page.getByRole('dialog', { name: 'Cookie e privacy' });
   await expect(banner).toBeVisible();
   await page.waitForTimeout(1000);
   expect(chiamate).toEqual([]);
-  await banner.getByRole('button').first().click(); // Rifiuta
+  await banner.getByRole('button', { name: 'Rifiuta' }).click();
   await page.waitForTimeout(1000);
   expect(chiamate).toEqual([]);
 });
@@ -29,14 +29,30 @@ test('analytics: senza consenso o con rifiuto non si carica nulla @rapido', asyn
 test('analytics: dopo «Accetta» si carica con l\'ID del sito @rapido', async ({ page, baseURL }) => {
   const chiamate = await prepara(page, baseURL);
   await page.goto('https://www.aletheiasrl.it/contatti');
-  await page.getByRole('dialog', { name: 'Consenso cookie' }).getByRole('button').last().click(); // Accetta
+  await page.getByRole('dialog', { name: 'Cookie e privacy' }).getByRole('button', { name: 'Accetta tutti' }).click();
   await expect.poll(() => chiamate).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-NSW74E2HE9']);
 });
 
 test('analytics: fuori dal dominio vero non si carica, anche con il consenso @rapido', async ({ page, baseURL }) => {
   const chiamate = await prepara(page, baseURL);
   await page.goto('/contatti');
-  await page.getByRole('dialog', { name: 'Consenso cookie' }).getByRole('button').last().click();
+  await page.getByRole('dialog', { name: 'Cookie e privacy' }).getByRole('button', { name: 'Accetta tutti' }).click();
   await page.waitForTimeout(1000);
   expect(chiamate).toEqual([]);
+});
+
+test('analytics: solo «Contenuti incorporati» acceso non carica Analytics; con «Statistici» sì @rapido', async ({ page, baseURL }) => {
+  const chiamate = await prepara(page, baseURL);
+  await page.goto('https://www.aletheiasrl.it/contatti');
+  const finestra = page.getByRole('dialog', { name: 'Cookie e privacy' });
+  await finestra.getByRole('button', { name: 'Personalizza' }).click();
+  const pref = page.getByRole('dialog', { name: 'Preferenze cookie' });
+  await pref.getByRole('switch', { name: 'Contenuti incorporati' }).check();
+  await pref.getByRole('button', { name: 'Salva preferenze' }).click();
+  await page.waitForTimeout(1000);
+  expect(chiamate).toEqual([]);
+  await page.getByRole('button', { name: 'Gestisci preferenze cookie' }).click();
+  await page.getByRole('switch', { name: 'Statistici' }).check();
+  await page.getByRole('button', { name: 'Salva preferenze' }).click();
+  await expect.poll(() => chiamate).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-NSW74E2HE9']);
 });

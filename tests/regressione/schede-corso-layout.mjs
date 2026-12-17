@@ -20,7 +20,7 @@ const violazioni = [];
 let carichi = 0;
 for (const [w, h] of MISURE) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'all'); } catch {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch {} });
   const page = await ctx.newPage();
   for (const u of pagine) {
     await page.goto(base + u, { waitUntil: 'domcontentloaded' }).catch(() => {});

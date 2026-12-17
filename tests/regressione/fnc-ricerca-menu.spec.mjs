@@ -1,7 +1,7 @@
 // Pulsante del Fondo Nuove Competenze, ricerca in homepage, "Scopri tutti i corsi" nel menu hamburger.
 import { test, expect } from '@playwright/test';
 
-const consenso = async (page) => page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'all'); } catch {} });
+const consenso = async (page) => page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch {} });
 
 test('FNC: "Verifica se la tua azienda può accedere" porta al form sotto @rapido', async ({ page }) => {
   await consenso(page);

@@ -29,7 +29,7 @@ const trovati = new Map(); // firma -> { esempi:Set(pagina@larghezza), testo }
 let caricamenti = 0; let errori = 0;
 for (const w of larghezze) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w >= 1024 ? 900 : 844 }, hasTouch: w < 1100, reducedMotion: movimento });
-  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'all'); } catch { /* niente */ } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch { /* niente */ } });
   const page = await ctx.newPage();
   for (const u of pagine) {
     const r = await page.goto(base + u, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => null);
