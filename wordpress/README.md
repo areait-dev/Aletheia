@@ -46,7 +46,7 @@ Per rigenerare i gruppi da zero: `node wordpress/build-acf-json.mjs` (sovrascriv
 | Catalogo corsi | `data/coursesRaw.js` | CPT `corso` + tassonomia `categoria_corso` (con campi icona, immagine, colore, pagina; le sotto-categorie sono termini figli) |
 | Famiglie/varianti | `data/courseFamilies.js` (calcolate) | tassonomia `famiglia_corso` + campi `tipo`, `livello` |
 | Scheda editoriale del corso | `coursesDetails`, `EDITORIAL_CONTENT`, `data/content/*` | contenuto del post (descrizione) + campi `corso` (moduli, a chi è rivolto, cosa imparerai, correlati, prezzi…); FAQ del corso = CPT `faq` col campo "Corso collegato" |
-| Calendario | `data/calendario.ts` | CPT `edizione_corso` |
+| Calendario | foglio Google o WordPress | CPT `edizione_corso`: **Calendario corsi → Importa da Excel** (vedi §5c) |
 | News | `lib/newsData.js` | CPT `news` + `tag_news` (corpo = editor, immagine = in evidenza) |
 | Offerte di lavoro | `data/offerte.js` | CPT `offerta_lavoro` |
 | Archivio dei bandi (`/archivio`) | `public/pdf/archivio/*.json` + 177 PDF | CPT `archivio` (campi: famiglia, descrizione, destinatari, documenti `sezione|Titolo|URL`, titoli per elenco/panoramica) |
@@ -109,7 +109,7 @@ Sì, da WordPress, senza toccare il codice (a frontend collegato):
 2. Assegna **Categoria corso** (e sotto-categoria, termine figlio) e, se è una variante di un corso esistente (livello, aggiornamento, rischio…), la stessa **Famiglia corso**: compare nel selettore varianti della pagina.
 3. Compila **Scheda corso**: badge, tipo (corso/aggiornamento), livello, ore, prezzo o prezzi per modalità, modalità, validità, attestato, moduli, a chi è rivolto, cosa imparerai, corsi correlati.
 4. FAQ del corso: **FAQ → Aggiungi**, campo "Corso collegato".
-5. Date: **Calendario corsi → Aggiungi edizione**, scegli il corso, data, sede, posti.
+5. Date: nel file Excel del calendario (§5c), oppure **Calendario corsi → Aggiungi edizione** per una singola data.
 6. Pubblica: la pagina `/corsi/<slug>` nasce da sola (`/routes` + `getStaticPaths`) e le liste (catalogo, home, calendario, pagine di categoria) si aggiornano via revalidazione.
 
 Stato: **il catalogo (`/corsi`) e il calendario sono già collegati** (con `WP_URL` impostato un corso o un'edizione creati in WP compaiono senza toccare il codice). Restano nel codice i testi editoriali del dettaglio (`EDITORIAL_CONTENT`, `data/content/*`: un corso nuovo usa il template generico) e le pagine di categoria con elenchi scritti a mano (es. `formazione/obbligatoria.js`), che dovrebbero passare a elenchi per `categoria_corso`.
@@ -124,6 +124,16 @@ Stato: **il catalogo (`/corsi`) e il calendario sono già collegati** (con `WP_U
 6. Pubblica: la pagina nasce da sola (`getStaticPaths` con `fallback: 'blocking'`) e indice/panoramica si aggiornano via revalidazione. Una voce WP con lo stesso percorso di una locale la sostituisce (la migrazione ha già caricato le 18 storiche).
 
 I PDF storici restano nel frontend (`public/pdf/archivio`, 87 MB): le voci migrate puntano a `/pdf/archivio/...`; quelli nuovi stanno nella libreria Media di WordPress.
+
+## 5c. Calendario del mese da Excel
+
+1. **Calendario corsi → Importa da Excel**, carica il file `.xlsx` con le intestazioni `ente, corso, variante, modalita, data_inizio, data_fine, giorni, sede` (scheda `Corsi`, o la prima).
+2. Controlla l'anteprima (righe scartate con il motivo), poi conferma.
+3. Le edizioni importate la volta precedente vanno nel cestino; quelle aggiunte a mano restano.
+
+Tutte le righe importate compaiono sul sito (`GET /aletheia/v1/calendario`). Se il file ha ancora `tipologia` o `stato`, le righe `Aziendale` o `bozza` vengono scartate. Il foglio Google (variabili `GOOGLE_*`) resta di riserva: si usa finché in WordPress non è stato caricato nessun Excel.
+
+**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress solo corsi e calendario; le altre si aggiungono con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
 
 ## 6. Endpoint
 
@@ -150,7 +160,7 @@ Il frontend è predisposto **prima** che WordPress esista: senza `WP_URL` il sit
 | Verifica token HMAC e secret del webhook (tempo costante) | fatto | `lib/wp-auth.ts` |
 | `/api/preview`, `/api/exit-preview`, `/api/revalidate` | fatto | `pages/api/*` |
 | **News** (elenco, articolo, bozze in anteprima, `fallback: 'blocking'`) | fatto | `lib/wp-news.ts`, `pages/news/*` |
-| **Calendario corsi** (CPT `edizione_corso`): home "Corsi in partenza", `/calendario-corsi`, `/formazione/obbligatoria` | fatto | `lib/wp-calendario.ts` |
+| **Calendario corsi** (CPT `edizione_corso`, importazione da Excel): 8 colonne del foglio, che resta di riserva finché in WordPress non c'è un Excel caricato | fatto (lettura e sostituzione provate con funzioni WordPress simulate; pagina di importazione non provata in un WordPress reale) | `inc/calendario*.php`, `lib/wp-calendario.ts`, `pages/api/catalogo-calendario.js` |
 | **Catalogo corsi** (CPT `corso` + `categoria_corso`): elenco e pagine `/corsi/*` | fatto (solo catalogo: vedi limiti) | `lib/wp-corsi.ts`, `pages/corsi/*` |
 | **Aiuti di Stato** (CPT `aiuto_stato`) | fatto | `lib/wp-aiuti.ts`, `pages/aiuti-di-stato/[anno].js` |
 | **Anteprima live** nell'editor (`postMessage`, solo origine di WP) | fatto per le news; si estende con `useLivePayload` | `lib/live-preview.ts` |
@@ -199,26 +209,24 @@ I tipi "semplici" (faq, sede, partner) usano l'helper `lib/wp-cpt.ts` (`getCptPo
 
 ### Migrazione dei contenuti
 
-`wordpress/migrate-local-to-wp.mjs` copia in WordPress ciò che oggi vive nel codice: **102 corsi** (con categorie e sotto-categorie), **47 edizioni** del calendario, **15 news** (con tag, corpo convertito in HTML) **17 righe** di aiuti di Stato, **4 sedi**, **29 FAQ** (6 pagine di formazione) **11 loghi** partner (gruppo ecosistema e certificazioni del Footer, con variante per tema scuro) **75 schede** (18 liste), i testi di **16 pagine**, **18 bandi** dell'archivio e la pagina **opzioni-globali** (identità, menu, footer) (con `--with-images` i loghi si caricano da `public/`; gli SVG richiedono un plugin tipo Safe SVG).
+`wordpress/migrate-local-to-wp.mjs` copia in WordPress ciò che oggi vive nel codice: **102 corsi** (con categorie e sotto-categorie), **15 news** (con tag, corpo convertito in HTML) **17 righe** di aiuti di Stato, **4 sedi**, **29 FAQ** (6 pagine di formazione) **11 loghi** partner (gruppo ecosistema e certificazioni del Footer, con variante per tema scuro) **75 schede** (18 liste), i testi di **16 pagine**, **18 bandi** dell'archivio e la pagina **opzioni-globali** (identità, menu, footer) (con `--with-images` i loghi si caricano da `public/`; gli SVG richiedono un plugin tipo Safe SVG).
 
 ```bash
 node wordpress/migrate-local-to-wp.mjs                 # simulazione: elenca cosa farebbe, non scrive nulla
 WP_URL=https://cms… WP_USER=… WP_APP_PASSWORD=… node wordpress/migrate-local-to-wp.mjs --apply
-# opzioni: --only=corsi,edizioni,news,aiuti,sedi,faq,partner,schede,pagine,archivio,opzioni   --limit=5   --with-images (scarica e carica le immagini)
+# opzioni: --only=corsi,news,aiuti,sedi,faq,partner,schede,pagine,archivio,opzioni   --limit=5   --with-images (scarica e carica le immagini)
 ```
 
 - **Idempotente**: cerca per slug e aggiorna invece di duplicare; si può rieseguire dopo ogni correzione.
-- **Ordine**: corsi → edizioni → news → aiuti → sedi → faq → partner → opzioni (le edizioni puntano ai corsi: se un corso manca, l'edizione è segnalata come errore).
-- Le edizioni il cui slug locale è quello di una *famiglia* (es. `antincendio`) si agganciano alla prima variante della famiglia; il link del calendario passa poi dal redirect 301 di `next.config.js`.
+- **Ordine**: corsi → news → aiuti → sedi → faq → partner → opzioni.
 - **Testato solo contro un WordPress simulato** (mock che riproduce autenticazione, ACF, tassonomie, `_embed`, paginazione e `wptexturize`), non contro un WordPress reale. `--with-images` non è stato provato.
 - Dopo la prima esecuzione controlla in WP: categorie corso, un corso, un'edizione e una news.
 
-**Campi ACF aggiunti per il catalogo reale** (rigenerati con `node wordpress/build-acf-json.mjs`, poi *Sync* in ACF): `corso.meta_card` (righe `Icona|Testo`), badge del corso con 9 valori (Obbligatoria, Finanziato, Professionale, Agricolo, GOL, Digitale, Regionale, ECM, FSE) e `edizione_corso.categoria` (obbligatoria / regionale-fse / professionale / ecm; se vuota si deduce dalla categoria del corso).
+**Campi ACF aggiunti per il catalogo reale** (rigenerati con `node wordpress/build-acf-json.mjs`, poi *Sync* in ACF): `corso.meta_card` (righe `Icona|Testo`), badge del corso con 9 valori (Obbligatoria, Finanziato, Professionale, Agricolo, GOL, Digitale, Regionale, ECM, FSE).
 
 **Differenze note tra i dati locali e quelli letti da WordPress**
 - WordPress rende gli apostrofi dei titoli tipografici (`'` → `’`, `wptexturize`): è il comportamento standard di WP e non altera l'impaginazione.
 - `subKey` dei corsi che in locale lo avevano `null` diventa uguale a `categoryKey` (7 corsi): non cambia i filtri del catalogo.
-- Titolo e slug delle edizioni nel calendario sono quelli del *corso* WP (titolo come nel catalogo, slug della variante) e non quelli della famiglia.
 - Dei dati di una pagina di aiuti di Stato, i **paragrafi finali** restano nel codice (non hanno un campo in WP).
 
 **Limiti del catalogo**: il contenuto editoriale del dettaglio corso (`data/content/*`, `coursesDetails`, `EDITORIAL_CONTENT` in `pages/corsi/[slug].js`, 60 file) resta nel codice, indicizzato per slug di famiglia. Un corso creato solo in WordPress compare nel catalogo e ha la sua pagina con il template generico (senza i testi editoriali); i redirect 301 dei vecchi slug in `next.config.js` sono generati dai dati locali.

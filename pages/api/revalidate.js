@@ -1,6 +1,8 @@
 import { isAuthConfigured, verifyWebhookSecret } from '../../lib/wp-auth';
 import { isWpEnabled, wpGet } from '../../lib/wp';
 import { azzeraCacheCalendario, percorsiCalendario } from '../../lib/wp-calendario';
+import { getCoursesRaw } from '../../lib/wp-corsi';
+import { buildCourseFamilies } from '../../data/courseFamilies';
 
 /**
  * Webhook di pubblicazione istantanea (ISR on-demand), chiamato dal plugin WordPress al salvataggio.
@@ -16,6 +18,16 @@ const CONCURRENCY = 5;
 const PATH_RE = /^\/[A-Za-z0-9\-._~/]*$/;
 /** Percorso interno ammesso: solo caratteri sicuri, niente "//" (protocol-relative) né segmenti "..". */
 const isValidPath = (p) => typeof p === 'string' && p.length <= 200 && PATH_RE.test(p) && !p.includes('//') && !p.includes('..');
+
+/** WordPress segnala /corsi/<variante>, ma la pagina è quella del corso (famiglia): si rigenera quella. */
+async function paginaDelCorso(percorsi) {
+  if (!percorsi.some((p) => String(p).startsWith('/corsi/'))) return percorsi;
+  const famiglie = buildCourseFamilies(await getCoursesRaw(), {}, { quiet: true });
+  return percorsi.map((p) => {
+    const fam = famiglie.find((f) => f.varianti.some((v) => `/corsi/${v.slug}` === p));
+    return fam ? `/corsi/${fam.slug}` : p;
+  });
+}
 
 async function allPaths() {
   const paths = ['/'];
@@ -50,7 +62,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Servono "paths" (array) oppure "scope": "all"' });
   }
 
-  const paths = [...new Set(requested.filter(isValidPath))].slice(0, MAX_PATHS);
+  const paths = [...new Set(await paginaDelCorso(requested.filter(isValidPath)))].slice(0, MAX_PATHS);
   const revalidated = [];
   const failed = [];
 

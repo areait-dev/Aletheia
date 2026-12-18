@@ -3,6 +3,11 @@ defined( 'ABSPATH' ) || exit;
 
 function aletheia_preview_url( WP_Post $post, array $extra = [], int $ttl = 3600 ): string {
 	$t = aletheia_preview_token( $post->ID, $ttl );
+	// Indirizzo di prova protetto da Vercel: con la chiave di "Protection Bypass" (solo in wp-config.php) si apre senza login,
+	// anche nel riquadro dell'editor. Sul sito pubblico la costante non serve.
+	if ( defined( 'ALETHEIA_VERCEL_BYPASS' ) && ALETHEIA_VERCEL_BYPASS ) {
+		$extra += [ 'x-vercel-protection-bypass' => ALETHEIA_VERCEL_BYPASS, 'x-vercel-set-bypass-cookie' => 'samesitenone' ];
+	}
 	return add_query_arg( array_merge( [
 		'id'    => $post->ID,
 		'path'  => rawurlencode( aletheia_frontend_path( $post ) ),

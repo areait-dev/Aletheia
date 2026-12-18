@@ -23,7 +23,7 @@ export async function getStaticPaths() {
   return {
     paths: news.map((n) => ({ params: { slug: n.slug } })),
     // Con WordPress attivo le news nuove compaiono senza rifare il build.
-    fallback: isWpEnabled() ? 'blocking' : false,
+    fallback: isWpEnabled('news') ? 'blocking' : false,
   };
 }
 

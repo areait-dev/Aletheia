@@ -29,6 +29,8 @@ async function avvia(nome, fileFoglio, porta) {
   }
   throw new Error('server non partito');
 }
+// Il sito di questi test gira su porte proprie, fuori dallo storageState comune: il consenso cookie si imposta qui, o la finestra copre i pulsanti.
+test.beforeEach(({ page }) => page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'rejected'); } catch {} }));
 const ferma = (s) => { try { spawnSync('taskkill', ['/pid', String(s.pid), '/T', '/F']); } catch { s.kill(); } };
 
 test.describe.serial('foglio con edizioni @calendario', () => {

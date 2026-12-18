@@ -101,7 +101,7 @@ async function loadLista(lista: string): Promise<Scheda[] | null> {
 /** Lista di card nella forma usata dalla pagina: da WordPress se disponibile, altrimenti i dati locali. */
 export async function getSchede<T = Item>(lista: string): Promise<T[]> {
   const local = ((SCHEDE_LOCALI as Record<string, Item[]>)[lista] ?? []) as Item[];
-  if (!isWpEnabled()) return local as T[];
+  if (!isWpEnabled('contenuti')) return local as T[];
   const hit = memo.get(lista);
   const wp = await (hit && Date.now() - hit.at <= MEMO_TTL_MS ? hit.value : (() => {
     const value = loadLista(lista);

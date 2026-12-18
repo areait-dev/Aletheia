@@ -152,7 +152,7 @@ async function loadAllNews(): Promise<NewsItem[]> {
 
 /** Tutte le news, complete di corpo, dalla più recente. */
 export async function getAllNews(): Promise<NewsItem[]> {
-  if (!isWpEnabled()) return LOCAL_NEWS;
+  if (!isWpEnabled('news')) return LOCAL_NEWS;
   if (!memo || Date.now() - memo.at > MEMO_TTL_MS) memo = { at: Date.now(), value: loadAllNews().then(ordinaNews) };
   return memo.value;
 }
@@ -185,7 +185,7 @@ export async function getNewsArticle(
   slug: string,
   opts: { preview?: boolean; previewData?: PreviewData } = {},
 ): Promise<NewsItem | null> {
-  if (opts.preview && isWpEnabled()) {
+  if (opts.preview && isWpEnabled('news')) {
     const draft = await getDraft(opts.previewData);
     if (draft && (draft.slug === slug || String(draft.id) === slug)) return draft;
   }

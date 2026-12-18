@@ -63,7 +63,7 @@ const memo = new Map<string, { at: number; value: Promise<Pagina> }>();
 
 async function load(path: string): Promise<Pagina> {
   const local = ((PAGINE as Record<string, Testi>)[path] ?? {}) as Testi;
-  if (!isWpEnabled()) return { testi: local, seo: SEO_VUOTO, contenuto: '' };
+  if (!isWpEnabled('pagine')) return { testi: local, seo: SEO_VUOTO, contenuto: '' };
   try {
     // La home è la pagina con percorso vuoto (`path=`), non "home"
     const query = path === 'home' ? '' : path;

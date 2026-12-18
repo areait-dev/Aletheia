@@ -84,7 +84,7 @@ async function loadRows(): Promise<Parsed[] | null> {
 }
 
 async function getRows(): Promise<Parsed[] | null> {
-  if (!isWpEnabled()) return null;
+  if (!isWpEnabled('aiuti')) return null;
   if (!memo || Date.now() - memo.at > MEMO_TTL_MS) memo = { at: Date.now(), value: loadRows() as Promise<Parsed[]> };
   return memo.value;
 }

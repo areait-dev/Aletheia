@@ -1,4 +1,5 @@
 import { coursesData } from '../data/coursesRaw';
+import { buildCourseFamilies } from '../data/courseFamilies';
 import { decodeEntities, isWpEnabled, wpGetAll } from './wp';
 
 /**
@@ -52,6 +53,30 @@ function str(v: unknown): string {
   return typeof v === 'string' ? v.trim() : '';
 }
 
+/** WordPress rende tipografici trattini e virgolette (wptexturize): si torna ai segni semplici usati dal catalogo. */
+function titoloSemplice(v: string): string {
+  return decodeEntities(v).replace(/[’‘]/g, "'").replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/…/g, '...');
+}
+
+/**
+ * L'indirizzo di un corso si ricava dalla famiglia del titolo (SLUG_FAMIGLIE): un titolo cambiato in WordPress non deve far fallire il sito.
+ * Corso già esistente con un titolo non riconosciuto → resta il titolo di prima; corso nuovo di una famiglia sconosciuta → non si mostra.
+ */
+function conTitoloValido(c: CourseRaw): CourseRaw | null {
+  const riconosciuto = (x: CourseRaw) => {
+    try {
+      buildCourseFamilies([x], {}, { quiet: true });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (riconosciuto(c)) return c;
+  const prima = LOCAL.find((l) => l.slug === c.slug);
+  console.warn(`[wp] corso "${c.title}": titolo non riconosciuto, ${prima ? 'resta quello di prima' : 'non pubblicato (serve una riga in data/courseFamilies.js)'}`);
+  return prima ? { ...c, title: prima.title } : null;
+}
+
 /** Righe "a|b|c" di un campo textarea ACF (una voce per riga, righe vuote ignorate). */
 export function parseLines(v: unknown): string[][] {
   return str(v)
@@ -95,7 +120,7 @@ export function fromWpCorso(p: WpCorso, terms: Map<number, WpTerm>): CourseRaw |
   return {
     slug: p.slug,
     subKey: leaf.slug,
-    title: decodeEntities(p.title.rendered),
+    title: titoloSemplice(p.title.rendered),
     category: decodeEntities(root.name),
     categoryKey: root.slug,
     badge: str(acf.badge),
@@ -116,12 +141,16 @@ async function loadCourses(): Promise<CourseRaw[]> {
   try {
     const [posts, termsRaw] = await Promise.all([
       wpGetAll<WpCorso>(
-        '/wp/v2/corso?orderby=menu_order&order=asc&_embed=wp:featuredmedia&_fields=id,slug,title,categoria_corso,acf,_links,_embedded',
+        // WordPress non ammette orderby=menu_order per i corsi (400): l'ordine di inserimento è quello del catalogo.
+        '/wp/v2/corso?orderby=id&order=asc&_embed=wp:featuredmedia&_fields=id,slug,title,categoria_corso,acf,_links,_embedded',
       ),
       wpGetAll<WpTerm>('/wp/v2/categoria_corso?_fields=id,slug,name,parent'),
     ]);
     const terms = new Map(termsRaw.map((t) => [t.id, t]));
-    const items = posts.map((p) => fromWpCorso(p, terms)).filter((x): x is CourseRaw => x !== null);
+    const items = posts
+      .map((p) => fromWpCorso(p, terms))
+      .map((c) => c && conTitoloValido(c))
+      .filter((x): x is CourseRaw => x !== null);
     if (items.length > 0) return items;
     console.warn('[wp] nessun corso valido su WordPress: uso il catalogo locale');
   } catch (err) {
@@ -132,7 +161,7 @@ async function loadCourses(): Promise<CourseRaw[]> {
 
 /** Catalogo grezzo (WordPress se attivo, altrimenti `coursesData`), da passare a `buildCourseFamilies`. */
 export async function getCoursesRaw(): Promise<CourseRaw[]> {
-  if (!isWpEnabled()) return LOCAL;
+  if (!isWpEnabled('corsi')) return LOCAL;
   if (!memo || Date.now() - memo.at > MEMO_TTL_MS) memo = { at: Date.now(), value: loadCourses() };
   return memo.value;
 }

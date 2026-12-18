@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Migra in WordPress i contenuti che oggi vivono nel codice (data/*, lib/newsData.js):
- *   corsi (CPT corso + categoria_corso), edizioni del calendario, news (+ tag_news), aiuti di Stato,
+ *   corsi (CPT corso + categoria_corso), news (+ tag_news), aiuti di Stato,
  *   sedi, FAQ delle pagine di formazione, loghi partner (ecosistema, certificazioni) schede (liste di card), testi delle pagine (hero, sezioni, CTA), bandi dell'archivio e opzioni globali
  *   (identità, menu, footer: pagina `opzioni-globali`).
  *
  * Uso (dalla radice del progetto):
  *   node wordpress/migrate-local-to-wp.mjs                  # SIMULAZIONE: elenca cosa farebbe, non scrive nulla
  *   node wordpress/migrate-local-to-wp.mjs --apply          # scrive su WordPress
- *   opzioni: --only=corsi,edizioni,news,aiuti,sedi,faq,partner,schede,pagine,archivio,opzioni   --limit=5   --with-images
+ *   opzioni: --only=corsi,news,aiuti,sedi,faq,partner,schede,pagine,archivio,opzioni   --limit=5   --with-images
  *
  * Variabili d'ambiente (solo con --apply):
  *   WP_URL            es. https://wp.aletheiasrl.it
@@ -16,7 +16,7 @@
  *   WP_APP_PASSWORD   "Password applicazione" (Utenti → Profilo → Password applicazioni)
  *
  * È idempotente: ogni contenuto si cerca per slug e, se esiste, viene aggiornato invece di duplicato.
- * Ordine obbligato (le edizioni puntano ai corsi): corsi → edizioni → news → aiuti → sedi → faq → partner → schede → pagine → archivio → opzioni.
+ * Ordine obbligato : corsi → news → aiuti → sedi → faq → partner → schede → pagine → archivio → opzioni.
  */
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -36,7 +36,7 @@ const opt = (name) => (args.find((a) => a.startsWith(`--${name}=`)) || '').split
 const APPLY = flag('apply');
 const WITH_IMAGES = flag('with-images');
 const LIMIT = opt('limit') ? Number(opt('limit')) : Infinity;
-const ALL = ['corsi', 'edizioni', 'news', 'aiuti', 'sedi', 'faq', 'partner', 'schede', 'pagine', 'archivio', 'opzioni'];
+const ALL = ['corsi', 'news', 'aiuti', 'sedi', 'faq', 'partner', 'schede', 'pagine', 'archivio', 'opzioni', 'testi'];
 const ONLY = opt('only') ? opt('only').split(',') : ALL;
 for (const o of ONLY) if (!ALL.includes(o)) throw new Error(`--only non valido: ${o} (ammessi: ${ALL.join(', ')})`);
 
@@ -59,8 +59,6 @@ function loadModule(relPath) {
 }
 
 const { coursesData } = loadModule('data/coursesRaw.js');
-const { buildCourseFamilies } = loadModule('data/courseFamilies.js');
-const { CALENDARIO } = loadModule('data/calendario.ts');
 const { ALL_NEWS } = loadModule('lib/newsData.js');
 const AIUTI = ['2023', '2024'].map((y) => loadModule(`data/content/aiuti-di-stato/${y}.js`));
 const { SEDI } = loadModule('data/sedi.js');
@@ -76,6 +74,15 @@ const { PAGINE } = loadModule('data/pagine.js');
 const PRIVACY = loadModule('data/privacy.js');
 const { FAMIGLIE: FAMIGLIE_ARCHIVIO } = loadModule('data/archivio-famiglie.js');
 const { SCHEDE_ARCHIVIO } = loadModule('data/archivio-schede.js');
+const { acfDaContenuto } = loadModule('lib/testi-scheda.ts');
+const { buildCourseFamilies } = loadModule('data/courseFamilies.js');
+// Testi delle schede corso: per ora il solo Antincendio (corso di prova); gli altri si aggiungono qui.
+const TESTI_CORSI = {
+  antincendio: {
+    corso: loadModule('data/content/antincendio-content.js').antincendio,
+    aggiornamento: loadModule('data/content/antincendio-aggiornamento-content.js'),
+  },
+};
 
 /* ─── Client WordPress ────────────────────────────────────────── */
 
@@ -84,7 +91,7 @@ const AUTH = APPLY ? `Basic ${Buffer.from(`${process.env.WP_USER}:${process.env.
 async function wp(method, path, body) {
   const res = await fetch(`${WP_URL}/wp-json${path}`, {
     method,
-    headers: { Authorization: AUTH, 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { Authorization: AUTH, 'X-Aletheia-Authorization': AUTH, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
@@ -110,7 +117,7 @@ async function ensureTerm(taxonomy, { slug, name, parent = 0 }) {
   if (termCache.has(key)) return termCache.get(key);
   const found = await wp('GET', `/wp/v2/${taxonomy}?slug=${encodeURIComponent(slug)}&per_page=100`);
   let term = (found || []).find((t) => (t.parent || 0) === parent);
-  if (!term) term = await wp('POST', `/wp/v2/${taxonomy}`, { name, slug, parent });
+  if (!term) term = await wp('POST', `/wp/v2/${taxonomy}`, { name, slug, ...(parent ? { parent } : {}) });
   termCache.set(key, term.id);
   return term.id;
 }
@@ -127,7 +134,7 @@ async function uploadImage(url) {
     const name = (new URL(url).pathname.split('/').pop() || 'immagine').replace(/[^a-zA-Z0-9._-]/g, '') || 'immagine.jpg';
     const res = await fetch(`${WP_URL}/wp-json/wp/v2/media`, {
       method: 'POST',
-      headers: { Authorization: AUTH, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` },
+      headers: { Authorization: AUTH, 'X-Aletheia-Authorization': AUTH, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` },
       body: Buffer.from(await src.arrayBuffer()),
     });
     if (!res.ok) throw new Error(`upload ${res.status}`);
@@ -152,7 +159,7 @@ async function uploadPublicFile(webPath) {
     const ext = webPath.slice(webPath.lastIndexOf('.')).toLowerCase();
     const res = await fetch(`${WP_URL}/wp-json/wp/v2/media`, {
       method: 'POST',
-      headers: { Authorization: AUTH, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Disposition': `attachment; filename="${webPath.split('/').pop()}"` },
+      headers: { Authorization: AUTH, 'X-Aletheia-Authorization': AUTH, 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Disposition': `attachment; filename="${webPath.split('/').pop()}"` },
       body: readFileSync(file),
     });
     if (!res.ok) throw new Error(`upload ${res.status}`);
@@ -203,13 +210,6 @@ function bodyToHtml(text) {
       return `<p>${bold(para)}</p>`;
     })
     .join('\n');
-}
-
-/** Slug del corso WordPress a cui agganciare un'edizione (lo slug locale può essere quello di una famiglia). */
-function resolveCorsoSlug(slug, familiesBySlug) {
-  if (coursesData.some((c) => c.slug === slug)) return slug;
-  const fam = familiesBySlug.get(slug);
-  return fam ? fam.varianti[0].slug : null;
 }
 
 /* ─── Migrazione per entità ───────────────────────────────────── */
@@ -265,40 +265,6 @@ async function migrateCorsi() {
       },
     });
     corsoIds.set(c.slug, id);
-    return created ? 'creati' : 'aggiornati';
-  });
-}
-
-async function migrateEdizioni() {
-  const families = new Map(buildCourseFamilies(coursesData, {}, { quiet: true }).map((f) => [f.slug, f]));
-  await run('edizioni', CALENDARIO, async (e) => {
-    const corsoSlug = resolveCorsoSlug(e.slug, families);
-    if (!corsoSlug) throw new Error(`edizione ${e.id} (${e.titolo}): nessun corso per lo slug "${e.slug}"`);
-    if (!APPLY) {
-      console.log(`  · ${e.data}  ${e.titolo}  → corso ${corsoSlug}`);
-      return 'saltati';
-    }
-    let corsoId = corsoIds.get(corsoSlug);
-    if (!corsoId) {
-      const found = await wp('GET', `/wp/v2/corso?slug=${encodeURIComponent(corsoSlug)}&status=any&per_page=1`);
-      corsoId = found?.[0]?.id;
-    }
-    if (!corsoId) throw new Error(`edizione ${e.id} (${e.titolo}): il corso "${corsoSlug}" non esiste ancora in WordPress (migra prima i corsi)`);
-    const { created } = await upsert('edizione_corso', `${corsoSlug}-${e.data}-${e.id}`, {
-      title: `${e.titolo} - ${e.data}`,
-      acf: {
-        corso: corsoId,
-        data: e.data,
-        categoria: e.categoria,
-        orario: e.orario,
-        sede: e.sede,
-        durata: e.durata,
-        posti: e.posti,
-        posti_disponibili: e.postiDisponibili,
-        relatore: e.relatore || '',
-        crediti_ecm: e.creditiEcm || 0,
-      },
-    });
     return created ? 'creati' : 'aggiornati';
   });
 }
@@ -526,7 +492,7 @@ async function migrateArchivio() {
       title: r.titolo,
       menu_order: r.n,
       acf: {
-        famiglia: r.fam,
+        ...(r.fam ? { famiglia: r.fam } : {}),
         descrizione: r.d.descrizione || '',
         destinatari: r.d.destinatari || '',
         documenti,
@@ -537,6 +503,26 @@ async function migrateArchivio() {
       },
     });
     return created ? 'creati' : 'aggiornati';
+  });
+}
+
+/** Testi della pagina del corso nei campi `testo_*` del corso (variante) già presente in WordPress. */
+async function migrateTesti() {
+  const famiglie = buildCourseFamilies(coursesData, {}, { quiet: true });
+  const rows = Object.entries(TESTI_CORSI).flatMap(([slug, testi]) => {
+    const fam = famiglie.find((f) => f.slug === slug);
+    const livelli = [...new Set(fam.varianti.map((v) => v.livelloKey))];
+    return fam.varianti.map((v) => ({ v, contenuto: testi[v.tipo]?.[`livello-${livelli.indexOf(v.livelloKey) + 1}`] })).filter((r) => r.contenuto);
+  });
+  await run('testi', rows, async ({ v, contenuto }) => {
+    if (!APPLY) {
+      console.log(`  · ${v.slug}`);
+      return 'saltati';
+    }
+    const found = await wp('GET', `/wp/v2/corso?slug=${encodeURIComponent(v.slug)}&per_page=1`);
+    if (!found?.[0]) throw new Error(`testi ${v.slug}: il corso non esiste in WordPress`);
+    await wp('POST', `/wp/v2/corso/${found[0].id}`, { acf: Object.fromEntries(Object.entries(acfDaContenuto(contenuto)).filter(([, x]) => x !== '')) });
+    return 'aggiornati';
   });
 }
 
@@ -647,7 +633,6 @@ async function migrateOpzioni() {
 {
   console.log(APPLY ? `Migrazione verso ${WP_URL}` : 'SIMULAZIONE (nessuna scrittura). Aggiungi --apply per eseguire.');
   if (ONLY.includes('corsi')) await migrateCorsi();
-  if (ONLY.includes('edizioni')) await migrateEdizioni();
   if (ONLY.includes('news')) await migrateNews();
   if (ONLY.includes('aiuti')) await migrateAiuti();
   if (ONLY.includes('sedi')) await migrateSedi();
@@ -656,6 +641,7 @@ async function migrateOpzioni() {
   if (ONLY.includes('schede')) await migrateSchede();
   if (ONLY.includes('pagine')) await migratePagine();
   if (ONLY.includes('archivio')) await migrateArchivio();
+  if (ONLY.includes('testi')) await migrateTesti();
   if (ONLY.includes('opzioni')) await migrateOpzioni();
 
   console.log('\nRiepilogo');

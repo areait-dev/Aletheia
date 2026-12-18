@@ -32,6 +32,11 @@ add_action( 'init', function () {
 		'menu_icon' => 'dashicons-calendar-alt',
 		'supports'  => [ 'title', 'revisions' ],
 		'publicly_queryable' => false,
+		// Niente /wp/v2: il sito legge solo /aletheia/v1/calendario (senza note né edizioni aziendali).
+		'public'       => false,
+		'show_ui'      => true,
+		'show_in_rest' => false,
+		'show_in_graphql' => false,
 		'graphql_single_name' => 'edizioneCorso', 'graphql_plural_name' => 'edizioniCorso',
 	] ) );
 
@@ -74,7 +79,7 @@ add_action( 'init', function () {
 	}
 
 	// Categoria di catalogo (Sicurezza sul Lavoro, ECM, Regionale...) = coursesRaw.categoryKey.
-	register_taxonomy( 'categoria_corso', [ 'corso', 'edizione_corso' ], [
+	register_taxonomy( 'categoria_corso', [ 'corso' ], [
 		'labels' => [ 'name' => 'Categorie corso', 'singular_name' => 'Categoria corso' ],
 		'hierarchical' => true, 'show_in_rest' => true, 'show_admin_column' => true,
 		'show_in_graphql' => true, 'graphql_single_name' => 'categoriaCorso', 'graphql_plural_name' => 'categorieCorso',

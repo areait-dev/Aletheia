@@ -32,7 +32,7 @@ async function load(type: string): Promise<WpPost[] | null> {
 
 /** Post del tipo richiesto, o `null` se WordPress è spento / vuoto / irraggiungibile (→ ripiego locale). */
 export async function getCptPosts(type: string): Promise<WpPost[] | null> {
-  if (!isWpEnabled()) return null;
+  if (!isWpEnabled('contenuti')) return null;
   const hit = memo.get(type);
   if (hit && Date.now() - hit.at <= MEMO_TTL_MS) return hit.value;
   const value = load(type);
