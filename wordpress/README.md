@@ -133,7 +133,7 @@ I PDF storici restano nel frontend (`public/pdf/archivio`, 87 MB): le voci migra
 
 Tutte le righe importate compaiono sul sito (`GET /aletheia/v1/calendario`). Se il file ha ancora `tipologia` o `stato`, le righe `Aziendale` o `bozza` vengono scartate. Il foglio Google (variabili `GOOGLE_*`) resta di riserva: si usa finché in WordPress non è stato caricato nessun Excel.
 
-**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress solo corsi, calendario e news; le altre si aggiungono con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
+**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress tutte le parti; si possono limitare con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
 
 ## 6. Endpoint
 
@@ -194,7 +194,7 @@ I tipi "semplici" (faq, sede, partner) usano l'helper `lib/wp-cpt.ts` (`getCptPo
 
 **Home**: le ultime 3 notizie arrivano da WordPress solo con `WP_URL` attivo; senza, resta la copia storica (era già diversa dalle notizie reali: la terza card è del 2025) così il sito non cambia. Il path della home è `home` nel codice e `path=` (vuoto) nella richiesta. Con WP attivo e nessuna notizia pubblicata la home usa le notizie locali di `lib/newsData.js`.
 
-**Privacy e cookie policy**: il corpo della pagina WP `privacy-cookie` (editor classico) è reso in `<div class="legal-content">` (stili in `styles/globals.css`, con tema scuro): titoli h2/h3, paragrafi, elenchi, tabelle e citazioni. L'HTML arriva da WordPress già filtrato per i permessi dell'utente; lo si inserisce con `dangerouslySetInnerHTML`, quindi i contenuti vanno affidati solo a editor fidati. La migrazione (`--only=pagine`) carica il testo attuale, generato da `wordpress/privacy-html.mjs` con le tabelle di `data/privacy.js`. I campi `legale_privacy` e `legale_cookie` delle opzioni NON sono usati (si usa la pagina).
+**Privacy e cookie policy**: il corpo della pagina WP `privacy-cookie` (editor classico) è reso in `<div class="legal-content">` (stili in `styles/globals.css`, con tema scuro): titoli h2/h3, paragrafi, elenchi, tabelle e citazioni. L'HTML arriva da WordPress già filtrato per i permessi dell'utente; lo si inserisce con `dangerouslySetInnerHTML`, quindi i contenuti vanno affidati solo a editor fidati. La migrazione lascia vuoto il contenuto della privacy in WordPress: il sito usa il testo del codice (`data/privacy.js`). I campi `legale_privacy` e `legale_cookie` delle opzioni NON sono usati (si usa la pagina).
 
 **Schede**: ogni lista è un termine di `lista_schede` (slug = nome della lista in `data/schede.js`), l'ordine è `menu_order`, l'immagine è l'immagine in evidenza (se manca si usa quella della scheda locale con lo stesso titolo). Campi usati: titolo, contenuto (testo), `icona`, `badge`, `sottotitolo`, `link`, `meta_1`, `meta_2`, `immagine_alt`; il significato di `meta_*` per lista è in `wp-schede-map.ts`. Il colore dell'accento delle card servizi alterna per posizione; i bullets delle card (`bullets`) sono un elenco `<ul><li>` nel contenuto; stringhe semplici (es. `fondi-vantaggi`) sono il solo titolo della scheda.
 

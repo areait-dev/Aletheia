@@ -17,6 +17,7 @@ export type EnteAiuti = { ente: string; righe: RigaAiuto[] };
 export type AiutiAnno = { anno: number; enti: EnteAiuti[]; paragrafiFinali: string[] };
 
 type WpRiga = {
+  slug?: string;
   id: number;
   title: { rendered: string };
   menu_order?: number;
@@ -50,7 +51,9 @@ function parseRiga(p: WpRiga): Parsed | null {
   return {
     anno,
     ente,
-    order: p.menu_order ?? 0,
+    // WordPress non conserva l'ordine di queste righe: per quelle copiate dal sito è nel nome interno (aiuto-2024-007),
+    // quelle aggiunte dopo vanno in fondo, per data.
+    order: p.menu_order || Number(/^aiuto-\d{4}-(\d+)$/.exec(p.slug ?? '')?.[1] ?? 100000),
     iso: normalizeDate(acf.data),
     riga: { data: toItDate(acf.data), importo: str(acf.importo), titolo: decodeEntities(p.title.rendered), cup: str(acf.cup) },
   };
@@ -73,7 +76,7 @@ let memo: { at: number; value: Promise<Parsed[]> } | null = null;
 
 async function loadRows(): Promise<Parsed[] | null> {
   try {
-    const posts = await wpGetAll<WpRiga>('/wp/v2/aiuto_stato?_fields=id,title,menu_order,acf');
+    const posts = await wpGetAll<WpRiga>('/wp/v2/aiuto_stato?_fields=id,slug,title,menu_order,acf');
     const rows = posts.map(parseRiga).filter((r): r is Parsed => r !== null);
     if (rows.length > 0) return rows;
     console.warn('[wp] nessuna riga di aiuti di Stato su WordPress: uso i dati locali');

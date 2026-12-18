@@ -18,10 +18,13 @@ export async function getPartners(gruppo: GruppoPartner): Promise<Partner[]> {
     .filter((p) => acfOf(p).gruppo === gruppo)
     .map((p) => {
       const a = acfOf(p);
-      const partner: Partner = { name: titleOf(p), src: imageUrl(a.logo) };
-      const dark = imageUrl(a.logo_scuro);
+      const name = titleOf(p);
+      const delSito = local.find((l) => l.name === name); // finché in WordPress non si carica un logo, resta quello del sito
+      const partner: Partner = { name, src: imageUrl(a.logo) || delSito?.src || '' };
+      const dark = imageUrl(a.logo_scuro) || delSito?.srcDark;
       if (dark) partner.srcDark = dark;
-      if (typeof a.url === 'string' && a.url) partner.url = a.url;
+      const url = (typeof a.url === 'string' && a.url) || delSito?.url;
+      if (url) partner.url = url;
       return partner;
     })
     .filter((p) => p.name && p.src);

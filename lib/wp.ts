@@ -13,9 +13,9 @@ export const WP_URL = (process.env.WP_URL || '').replace(/\/+$/, '');
 /** Parti del sito che si possono collegare a WordPress una alla volta. */
 export type SezioneWp = 'corsi' | 'calendario' | 'news' | 'pagine' | 'aiuti' | 'contenuti' | 'sito';
 
-// Parti collegate oggi: le altre restano sui dati del codice finché i loro contenuti in WordPress non coincidono con quelli del sito.
-// `WP_SEZIONI` nell'ambiente cambia l'elenco senza toccare il codice (es. "corsi,calendario,news"; "tutte" = tutto).
-const SEZIONI = (process.env.WP_SEZIONI || 'corsi,calendario,news').split(',').map((s) => s.trim());
+// Con `WP_URL` è collegato tutto. `WP_SEZIONI` nell'ambiente limita l'elenco senza toccare il codice (es. "corsi,calendario,news"):
+// serve a riportare una parte sui dati del codice se qualcosa in WordPress non va.
+const SEZIONI = (process.env.WP_SEZIONI || 'tutte').split(',').map((s) => s.trim());
 
 /** Senza argomento: WordPress è configurato. Con la sezione: quella parte del sito legge da WordPress. */
 export function isWpEnabled(sezione?: SezioneWp): boolean {
@@ -90,8 +90,14 @@ const NAMED_ENTITIES: Record<string, string> = {
 };
 
 /** Decodifica le entità HTML che WordPress mette in title.rendered / excerpt.rendered. */
+/** WordPress trasforma apostrofi, virgolette e trattini in segni tipografici (entità numeriche): si torna a quelli scritti. */
+export function comeScritto(html: string): string {
+  const segni: Record<string, string> = { '8216': "'", '8217': "'", '8220': '"', '8221': '"', '8211': '-', '8212': '--', '8230': '...' };
+  return html.replace(/&#(8216|8217|8220|8221|8211|8212|8230);/g, (_, n) => segni[n]);
+}
+
 export function decodeEntities(input: string): string {
-  return input
+  return comeScritto(input)
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);

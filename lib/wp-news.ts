@@ -1,5 +1,5 @@
 import { ALL_NEWS } from './newsData';
-import { decodeEntities, htmlToText, isWpEnabled, wpGet, wpGetAll } from './wp';
+import { comeScritto, decodeEntities, htmlToText, isWpEnabled, wpGet, wpGetAll } from './wp';
 import { verifyPreviewToken } from './wp-auth';
 import { styleBodyHtml } from './wp-html';
 
@@ -75,12 +75,6 @@ export function ordinaNews<T extends { date: string; title: string }>(news: T[])
 const LOCAL_NEWS = ordinaNews(ALL_NEWS as NewsItem[]);
 
 /* ─── Adattatori WordPress → NewsItem ─────────────────────────── */
-
-/** WordPress trasforma apostrofi, virgolette e trattini in segni tipografici (entità numeriche): si torna a quelli scritti. */
-function comeScritto(html: string): string {
-  const segni: Record<string, string> = { '8216': "'", '8217': "'", '8220': '"', '8221': '"', '8211': '-', '8212': '--', '8230': '...' };
-  return html.replace(/&#(8216|8217|8220|8221|8211|8212|8230);/g, (_, n) => segni[n]);
-}
 
 /** Foto ancora uguale (stesso nome) a quella del sito: si usa il file del codice; una foto nuova arriva da WordPress. */
 function immagine(wp: string | null | undefined, locale: string | null | undefined): string | null {
