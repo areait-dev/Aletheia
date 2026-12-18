@@ -24,7 +24,6 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { privacyHtml } from './privacy-html.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -71,7 +70,6 @@ const { SITE_OPTIONS } = loadModule('data/site-options.js');
 const { SCHEDE_LOCALI } = loadModule('data/schede.js');
 const { LISTE: LISTE_SCHEDE } = loadModule('lib/wp-schede-map.ts');
 const { PAGINE } = loadModule('data/pagine.js');
-const PRIVACY = loadModule('data/privacy.js');
 const { FAMIGLIE: FAMIGLIE_ARCHIVIO } = loadModule('data/archivio-famiglie.js');
 const { SCHEDE_ARCHIVIO } = loadModule('data/archivio-schede.js');
 const { acfDaContenuto } = loadModule('lib/testi-scheda.ts');
@@ -423,8 +421,7 @@ async function migratePagine() {
     }
     await wp('POST', `/wp/v2/pages/${id}`, {
       acf,
-      // Il testo lungo della privacy è il contenuto della pagina WP (editor)
-      ...(path === 'privacy-cookie' ? { content: privacyHtml(PRIVACY) } : {}),
+      // Privacy: il contenuto resta VUOTO, così il sito mostra il testo del codice (con le sue tabelle); ciò che si scrive qui lo sostituisce.
     });
     return existed ? 'aggiornati' : 'creati';
   });
@@ -470,15 +467,20 @@ async function migrateArchivio() {
     const d = descr[slug] || {};
     const titolo = d.titolo || titoloFromSlug(ultimo);
     const titoloIndice = fam ? titolo : titoloFromSlug(slug);
-    const titoloPanoramica = fam?.sottovoci.find((s) => s.slug === ultimo)?.titolo ?? titoloIndice;
+    const titoloPanoramica = fam?.sottovoci.find((s) => s.slug === ultimo)?.titolo ?? titolo;
     return { n: i + 1, slug, fam: fam?.chiave || '', ultimo, d, titolo, titoloIndice, titoloPanoramica, documenti: index[slug] };
   });
   // Voci con layout a scheda (data/archivio-schede.js): documenti in "altri", campi `scheda_*` e `layout` = scheda.
-  SCHEDE_ARCHIVIO.forEach((s, i) => {
-    rows.push({
-      n: rows.length + 1, slug: s.slug, fam: '', ultimo: s.slug, d: { descrizione: s.descrizione, destinatari: '' },
-      titolo: s.titolo, titoloIndice: s.titolo, titoloPanoramica: s.titolo, documenti: { altri: s.documenti }, scheda: s,
-    });
+  SCHEDE_ARCHIVIO.forEach((s) => {
+    // Come nel sito (lib/wp-archivio.ts): una scheda che sostituisce una voce storica ne tiene famiglia e titoli di elenco.
+    const i = rows.findIndex((r) => r.slug === s.slug);
+    const prima = i >= 0 ? rows[i] : null;
+    const riga = {
+      n: prima?.n ?? rows.length + 1, slug: s.slug, fam: prima?.fam ?? '', ultimo: prima?.ultimo ?? s.slug, d: { descrizione: s.descrizione, destinatari: '' },
+      titolo: s.titolo, titoloIndice: prima?.titoloIndice ?? s.titolo, titoloPanoramica: prima?.titoloPanoramica ?? s.titolo, documenti: { altri: s.documenti }, scheda: s,
+    };
+    if (prima) rows[i] = riga;
+    else rows.push(riga);
   });
   await run('archivio', rows, async (r) => {
     if (!APPLY) {
@@ -487,7 +489,7 @@ async function migrateArchivio() {
     }
     const documenti = Object.entries(r.documenti)
       // `testo` (metadati dell'estrazione) non è una sezione di documenti: si considerano solo gli array
-      .flatMap(([sezione, docs]) => (Array.isArray(docs) ? docs.map((doc) => `${sezione}|${doc.titoloLink}|${doc.percorsoLocale}`) : []))
+      .flatMap(([sezione, docs]) => (Array.isArray(docs) ? docs.map((doc) => [sezione, doc.titoloLink, doc.percorsoLocale, doc.gruppo].filter(Boolean).join('|')) : []))
       .join('\n');
     const { created } = await upsert('archivio', r.ultimo, {
       title: r.titolo,

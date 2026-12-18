@@ -22,7 +22,7 @@ import type { WpPost } from './wp-cpt';
  * il testo di `descrizione` diventa "Di cosa si tratta" e i documenti si mostrano in un'unica lista.
  */
 
-export type Doc = { titoloLink: string; percorsoLocale: string };
+export type Doc = { titoloLink: string; percorsoLocale: string; gruppo?: string };
 export type Documenti = Record<string, Doc[]>;
 /** Contenuti del layout a scheda. `extra`: qualifiche (`chips`), sedi (`sedi`) o corsi con durata (`corsi`, voci "Nome | durata") sotto i requisiti. */
 export type Scheda = {
@@ -137,15 +137,15 @@ function locali(): VoceArchivio[] {
   return [...unite, ...schede.filter((v) => !usate.has(v.slug))];
 }
 
-/** `sezione|Titolo|URL` per riga → documenti per sezione (una sezione sconosciuta finisce in "altri"). */
+/** `sezione|Titolo|URL|Titoletto del gruppo (facoltativo)` per riga → documenti per sezione (una sezione sconosciuta finisce in "altri"). */
 export function parseDocumenti(text: unknown): Documenti {
   const out: Documenti = {};
   const chiavi = SEZIONI.map((x) => x.key);
   for (const riga of lines(text)) {
-    const [sez = '', titolo = '', url = ''] = riga.split('|').map((c) => c.trim());
+    const [sez = '', titolo = '', url = '', gruppo = ''] = riga.split('|').map((c) => c.trim());
     if (!titolo || !url) continue;
     const key = chiavi.includes(sez) ? sez : 'altri';
-    (out[key] = out[key] ?? []).push({ titoloLink: titolo, percorsoLocale: url });
+    (out[key] = out[key] ?? []).push({ titoloLink: titolo, percorsoLocale: url, ...(gruppo ? { gruppo } : {}) });
   }
   return out;
 }

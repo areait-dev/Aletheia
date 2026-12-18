@@ -109,6 +109,8 @@ export const LISTE: Record<string, Mapping> = {
       modalita: c.meta2,
       ...(c.sottotitolo ? { durata: c.sottotitolo } : {}),
       ...(c.link.href ? { href: c.link.href } : {}),
+      // Inquadratura della foto: non ha un campo in WordPress, resta quella della card del sito
+      ...(loc?.imagePosition ? { imagePosition: loc.imagePosition } : {}),
       image: c.immagine || s(loc?.image),
       imageAlt: c.immagineAlt,
     }),
