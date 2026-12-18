@@ -7,12 +7,15 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { ThemeProvider } from '../context/ThemeContext';
 import TornaSu from '../components/TornaSu';
+import AvvisoAnteprima from '../components/AvvisoAnteprima';
 import { initLenis, destroyLenis, scrollToTopNow } from '../lib/lenis';
 import SeoCentrale from '../components/SeoCentrale';
 import CookieConsent from '../components/CookieConsent';
 import GoogleAnalytics from '../components/GoogleAnalytics';
 import { SITE_OPTIONS } from '../data/site-options';
 import { SiteOptionsProvider } from '../context/SiteOptionsContext';
+import { useLivePayload } from '../lib/live-preview';
+import { unisci } from '../lib/testi-pagina';
 
 // Istante dell'ultimo Indietro/Avanti del browser (vedi il gestore dei cambi di pagina in MyApp).
 let ultimoRitornoCronologia = 0;
@@ -24,6 +27,11 @@ const Chatbot = dynamic(() => import('../components/Chatbot'), { ssr: false });
 function MyApp({ Component, pageProps }) {
   // `siteOptions` arriva da getStaticProps (lib/wp-site.ts → withSiteOptions); se manca, il contesto usa i dati locali.
   const { siteOptions, ...restProps } = pageProps;
+  // Anteprima nell'editor di WordPress: i testi della pagina che si sta modificando, anche non salvati, sopra quelli pubblicati.
+  const live = useLivePayload();
+  if (live?.postType === 'page' && restProps.pagina?.id === live.postId) {
+    restProps.pagina = { ...restProps.pagina, testi: unisci(restProps.pagina.testi, live.acf), contenuto: live.content.trim() };
+  }
   const { identita, seo } = siteOptions || SITE_OPTIONS;
   // "Nascondi ai motori di ricerca" (campo SEO della pagina WordPress): le pagine collegate ricevono `pagina.seo.noindex`
   // tra le props. In locale è sempre false: nessun tag in più.
@@ -105,6 +113,7 @@ function MyApp({ Component, pageProps }) {
                 identita={identita}
               />
               <TornaSu />
+              <AvvisoAnteprima />
               <Chatbot />
               <CookieConsent />
               <GoogleAnalytics />
