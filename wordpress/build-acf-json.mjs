@@ -51,7 +51,7 @@ const pt = (p) => [[{ param: 'post_type', operator: '==', value: p }]];
 const pts = (list) => list.map((p) => [{ param: 'post_type', operator: '==', value: p }]);
 
 // position: 'acf_after_title' = campi subito sotto il titolo (editor classico, vedi use_block_editor_for_post_type in acf-json.php).
-function group(key, title, location, build, { position = 'acf_after_title', menu_order = 0 } = {}) {
+function group(key, title, location, build, { position = 'acf_after_title', menu_order = 0, show_in_rest = 1 } = {}) {
   ctx = key;
   const g = {
     key: `group_al_${key}`,
@@ -66,7 +66,7 @@ function group(key, title, location, build, { position = 'acf_after_title', menu
     hide_on_screen: '',
     active: true,
     description: '',
-    show_in_rest: 1, // espone i campi in /wp/v2/... sotto "acf"
+    show_in_rest, // espone i campi in /wp/v2/... sotto "acf"
     modified: MODIFIED,
   };
   writeFileSync(OUT + `group_al_${key}.json`, JSON.stringify(g, null, 2) + '\n');
@@ -82,23 +82,29 @@ group('corso', 'Corso - Scheda', pt('corso'), () => [
   num('durata_ore', 'Durata (ore)'),
   num('prezzo', 'Prezzo (€)', { instructions: 'Vuoto = "su richiesta".' }),
   list('prezzi_variante', 'Prezzi per modalità', 'Etichetta|Importo (es. Aula|80)', { rows: 3 }),
-  chk('modalita', 'Modalità', { Aula: 'Aula', FAD: 'FAD', Videoconferenza: 'Videoconferenza' }),
-  text('validita', 'Validità / aggiornamento'),
-  text('attestato', 'Attestato', { default_value: 'Attestato valido in tutta Italia' }),
-  num('partecipanti_max', 'Partecipanti max'),
   text('icona', 'Icona meta (emoji o classe Font Awesome)'),
   list('meta_card', 'Dettagli sulla card', 'Icona|Testo (es. 🔥|4 ore oppure 💰|100% Finanziato)', { rows: 3 }),
   text('gradiente', 'Gradiente card (CSS)', { instructions: 'Fallback se manca l\'immagine in evidenza.' }),
-  list('moduli', 'Programma / moduli', 'Titolo modulo|Ore teoria|Ore pratica|Argomenti separati da ; (ore pratica e argomenti facoltativi). Con una sola durata, mettila in "Ore teoria"', { rows: 8 }),
-  list('destinatari', 'A chi è rivolto', 'una voce per riga', { rows: 5 }),
-  list('cosa_imparerai', 'Cosa imparerai', 'una voce per riga', { rows: 5 }),
-  F('relationship', 'corsi_correlati', 'Corsi correlati', { post_type: ['corso'], return_format: 'id', filters: ['search', 'taxonomy'], max: 6 }),
   text('target', 'Target in una riga', { instructions: 'Es. Lavoratori, RLS, RSPP (card e sidebar).' }),
   text('studenti', 'Numero formati (opzionale)', { placeholder: '150+' }),
   text('livello_difficolta', 'Livello (Base, Intermedio…)'),
   text('stato_card', 'Etichetta stato sulla card', { default_value: 'Attestato Valido Italia' }),
   text('immagine_alt', 'Testo alternativo immagine'),
 ]);
+
+// Testi della pagina del corso, uno per variante (lib/testi-scheda.ts in Next). Un campo vuoto lascia il testo attuale del sito.
+group('corso_testi', 'Corso - Testi della pagina', pt('corso'), () => [
+  area('testo_descrizione', 'Descrizione', { rows: 10, instructions: 'Paragrafi separati da una riga vuota.' }),
+  list('testo_destinatari', 'A chi è rivolto', 'una voce per riga', { rows: 5 }),
+  list('testo_impari', 'Cosa imparerai', 'una voce per riga', { rows: 6 }),
+  area('testo_faq', 'Domande frequenti', { rows: 12, instructions: 'Una riga "D: domanda" e sotto "R: risposta".' }),
+  area('testo_moduli', 'Programma / moduli', { rows: 14, instructions: 'Per ogni modulo: "# Titolo", poi "ore: 4" (oppure "teoria: 2" e "pratica: 1") e gli argomenti, uno per riga con "- ".' }),
+  num('testo_durata_ore', 'Durata (ore)'),
+  list('testo_modalita', 'Modalità', 'una per riga, es. Aula', { rows: 3 }),
+  text('testo_validita', 'Validità / aggiornamento'),
+  text('testo_attestato', 'Attestato'),
+  num('testo_partecipanti', 'Partecipanti max'),
+], { menu_order: 1 });
 
 // Dati delle categorie di catalogo (le sotto-categorie sono termini figli: lo slug è il parametro ?categoria=).
 // Nome = nome del termine, descrizione = descrizione nativa del termine.
@@ -125,18 +131,17 @@ group('scheda', 'Scheda - Dati', pt('scheda'), () => [
   text('immagine_alt', 'Testo alternativo immagine'),
 ], { position: 'side' });
 
+// Stesse colonne del file Excel del calendario (inc/calendario.php); il sito le legge da /aletheia/v1/calendario.
 group('edizione', 'Edizione - Dati', pt('edizione_corso'), () => [
-  post('corso', 'Corso', 'corso'),
-  date('data', 'Data', 'Y-m-d'),
-  sel('categoria', 'Categoria calendario', { obbligatoria: 'Obbligatoria', 'regionale-fse': 'Regionale FSE', professionale: 'Professionale', ecm: 'ECM' }, { instructions: 'Se vuota si deduce dalla categoria del corso.' }),
-  text('orario', 'Orario', { placeholder: '09:00 - 13:00' }),
+  text('corso', 'Corso', { instructions: 'Il nome come nel catalogo del sito.', required: 1 }),
+  text('variante', 'Variante', { placeholder: 'Rischio medio Livello 2 (8 ore)' }),
+  text('modalita', 'Modalità'),
+  date('data_inizio', 'Data inizio', 'd/m/Y', { required: 1 }),
+  date('data_fine', 'Data fine', 'd/m/Y'),
+  text('giorni', 'Giorni'),
   text('sede', 'Sede'),
-  text('durata', 'Durata', { placeholder: '8 ore' }),
-  num('posti', 'Posti totali'),
-  num('posti_disponibili', 'Posti disponibili'),
-  text('relatore', 'Relatore (solo ECM)'),
-  num('crediti_ecm', 'Crediti ECM (solo ECM)'),
-]);
+  text('ente', 'Ente'),
+], { show_in_rest: 0 });
 
 group('news', 'News - Campi aggiuntivi', pt('news'), () => [
   text('fonte', 'Fonte'),

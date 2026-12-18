@@ -1,0 +1,187 @@
+{
+  "key": "group_al_corso_testi",
+  "title": "Corso - Testi della pagina",
+  "fields": [
+    {
+      "key": "field_al_corso_testi_testo_descrizione",
+      "label": "Descrizione",
+      "name": "testo_descrizione",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Paragrafi separati da una riga vuota.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 10,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_destinatari",
+      "label": "A chi è rivolto",
+      "name": "testo_destinatari",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una voce per riga. Formato: una voce per riga",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 5,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_impari",
+      "label": "Cosa imparerai",
+      "name": "testo_impari",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una voce per riga. Formato: una voce per riga",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 6,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_faq",
+      "label": "Domande frequenti",
+      "name": "testo_faq",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una riga \"D: domanda\" e sotto \"R: risposta\".",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 12,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_moduli",
+      "label": "Programma / moduli",
+      "name": "testo_moduli",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Per ogni modulo: \"# Titolo\", poi \"ore: 4\" (oppure \"teoria: 2\" e \"pratica: 1\") e gli argomenti, uno per riga con \"- \".",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 14,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_durata_ore",
+      "label": "Durata (ore)",
+      "name": "testo_durata_ore",
+      "aria-label": "",
+      "type": "number",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_al_corso_testi_testo_modalita",
+      "label": "Modalità",
+      "name": "testo_modalita",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una voce per riga. Formato: una per riga, es. Aula",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_corso_testi_testo_validita",
+      "label": "Validità / aggiornamento",
+      "name": "testo_validita",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_al_corso_testi_testo_attestato",
+      "label": "Attestato",
+      "name": "testo_attestato",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    },
+    {
+      "key": "field_al_corso_testi_testo_partecipanti",
+      "label": "Partecipanti max",
+      "name": "testo_partecipanti",
+      "aria-label": "",
+      "type": "number",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      }
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "corso"
+      }
+    ]
+  ],
+  "menu_order": 1,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 1,
+  "modified": 1797590690
+}

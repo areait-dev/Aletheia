@@ -3,35 +3,21 @@ import { CALENDARIO } from '../data/calendario';
 import { coursesData } from '../data/coursesRaw';
 import { buildCourseFamilies, resolveCourseImage } from '../data/courseFamilies';
 import type { CategoriaCorso, CorsoCalendario } from '../data/calendario';
-import { decodeEntities, isWpEnabled, wpGetAll } from './wp';
+import { isWpEnabled, wpGet } from './wp';
 import { descriviErroreFoglio, foglioGoogleConfigurato, leggiScheda } from './google-sheets';
 import { righeFoglioToEdizioni } from './calendario-foglio';
 import type { VoceCatalogo } from './calendario-foglio';
 
 /**
- * Calendario corsi: sorgente WordPress (CPT `edizione_corso`) con ripiego sui dati locali.
+ * Calendario corsi: foglio Google o WordPress (Calendario corsi → Importa da Excel), con le stesse regole per entrambi.
  * Restituisce lo stesso formato `CorsoCalendario` di data/calendario.ts, quindi le pagine non cambiano.
  * SOLO lato server (getStaticProps).
  *
- * Mappatura in WordPress: ogni edizione punta a un `corso` (campo ACF `corso`); slug, titolo e categoria
- * (tassonomia `categoria_corso`, anche tramite il termine padre) arrivano dal corso.
+ * Da WordPress arrivano righe con le stesse intestazioni del foglio (GET /aletheia/v1/calendario).
  */
 
-type WpAcf = Record<string, unknown>;
-
-type WpEdizione = {
-  id: number;
-  title?: { rendered: string };
-  categoria_corso?: number[];
-  acf?: WpAcf | unknown[];
-};
-
-type WpCorsoLight = { id: number; slug: string; title: { rendered: string }; categoria_corso?: number[] };
-type WpTerm = { id: number; slug: string; parent: number };
-
 /**
- * Slug dei termini di `categoria_corso` → categoria del calendario. Usata solo se l'edizione non ha il campo
- * esplicito `categoria`. Segue la mappatura documentata in data/calendario.ts: le categorie di catalogo della
+ * Categoria di catalogo di un corso → categoria del calendario. Segue la mappatura documentata in data/calendario.ts: le categorie di catalogo della
  * formazione obbligatoria (sicurezza, attrezzature, fitosanitario, alimentare) confluiscono in 'obbligatoria'.
  */
 const CATEGORIA_BY_TERM: Record<string, CategoriaCorso> = {
@@ -47,9 +33,7 @@ const CATEGORIA_BY_TERM: Record<string, CategoriaCorso> = {
   ecm: 'ecm',
 };
 
-const CATEGORIE_VALIDE: CategoriaCorso[] = ['obbligatoria', 'regionale-fse', 'professionale', 'ecm'];
-
-/** Accetta Y-m-d (formato impostato nel campo ACF), YYYYMMDD e d/m/Y. Restituisce '' se non valida. */
+/** Accetta Y-m-d (formato impostato nel campo ACF), YYYYMMDD e d/m/Y. Restituisce '' se non valida. Usata dagli aiuti di Stato. */
 export function normalizeDate(value: unknown): string {
   const s = String(value ?? '').trim();
   let m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
@@ -61,90 +45,12 @@ export function normalizeDate(value: unknown): string {
   return '';
 }
 
-function str(v: unknown): string {
-  return typeof v === 'string' ? v.trim() : '';
-}
-
-function num(v: unknown): number {
-  const n = Number(v);
-  return Number.isFinite(n) ? n : 0;
-}
-
-function categoriaFromTerms(termIds: number[], terms: Map<number, WpTerm>): CategoriaCorso | null {
-  for (const id of termIds) {
-    // si risale ai termini padre: una sotto-categoria eredita la categoria del padre
-    for (let t = terms.get(id), guard = 0; t && guard < 5; t = terms.get(t.parent), guard += 1) {
-      const found = CATEGORIA_BY_TERM[t.slug];
-      if (found) return found;
-    }
-  }
-  return null;
-}
-
-export function fromWpEdizione(
-  p: WpEdizione,
-  corsi: Map<number, WpCorsoLight>,
-  terms: Map<number, WpTerm>,
-): CorsoCalendario | null {
-  const acf = p.acf && !Array.isArray(p.acf) ? p.acf : {};
-  const corso = corsi.get(Number(acf.corso));
-  const data = normalizeDate(acf.data);
-  if (!corso || !data) return null; // edizione senza corso o senza data: non è pubblicabile
-
-  const posti = num(acf.posti);
-  const postiDisponibili = acf.posti_disponibili === '' || acf.posti_disponibili == null ? posti : num(acf.posti_disponibili);
-  const relatore = str(acf.relatore);
-  const crediti = num(acf.crediti_ecm);
-  const esplicita = str(acf.categoria) as CategoriaCorso;
-  const categoria =
-    (CATEGORIE_VALIDE.includes(esplicita) ? esplicita : null) ??
-    categoriaFromTerms(p.categoria_corso ?? [], terms) ??
-    categoriaFromTerms(corso.categoria_corso ?? [], terms) ??
-    'professionale';
-
-  return {
-    id: p.id,
-    titolo: decodeEntities(corso.title.rendered),
-    slug: corso.slug,
-    categoria,
-    data,
-    orario: str(acf.orario),
-    sede: str(acf.sede),
-    durata: str(acf.durata),
-    posti,
-    postiDisponibili: Math.min(postiDisponibili, posti || postiDisponibili),
-    ...(relatore ? { relatore } : {}),
-    ...(crediti > 0 ? { creditiEcm: crediti } : {}),
-  };
-}
-
-// Stesso criterio delle news: il TTL breve evita di servire dati vecchi dopo un webhook.
-const MEMO_TTL_MS = 5000;
-let memo: { at: number; fonte: Fonte; value: Promise<CorsoCalendario[]> } | null = null;
-
-async function loadCalendario(): Promise<CorsoCalendario[]> {
-  try {
-    const [edizioni, corsiRaw, termsRaw] = await Promise.all([
-      wpGetAll<WpEdizione>('/wp/v2/edizione_corso?_fields=id,title,categoria_corso,acf'),
-      wpGetAll<WpCorsoLight>('/wp/v2/corso?_fields=id,slug,title,categoria_corso'),
-      wpGetAll<WpTerm>('/wp/v2/categoria_corso?_fields=id,slug,parent'),
-    ]);
-    const corsi = new Map(corsiRaw.map((c) => [c.id, c]));
-    const terms = new Map(termsRaw.map((t) => [t.id, t]));
-    const items = edizioni.map((e) => fromWpEdizione(e, corsi, terms)).filter((x): x is CorsoCalendario => x !== null);
-    if (items.length > 0) return items.sort((a, b) => a.data.localeCompare(b.data) || a.id - b.id);
-    console.warn('[wp] nessuna edizione di corso valida su WordPress: uso il calendario locale');
-  } catch (err) {
-    console.warn(`[wp] calendario non disponibile da WordPress, uso i dati locali: ${(err as Error).message}`);
-  }
-  return CALENDARIO;
-}
-
 // ───────── Fonte del calendario ─────────
 // UNICA funzione che alimenta tutte le pagine (calendario, "Corsi in partenza" in home, Formazione obbligatoria, schede corso).
 // Ordine: file di prova (solo test) > foglio Google > WordPress > dati locali (data/calendario.ts, sviluppo e test).
 // CALENDARIO_FONTE=locale forza i dati locali anche se ci sono le credenziali Google (build e server dei test di regressione).
 type Fonte = 'file' | 'google' | 'wp' | 'locale';
+let memo: { at: number; fonte: Fonte; value: Promise<CorsoCalendario[]> } | null = null;
 function fonte(): Fonte {
   if (process.env.CALENDARIO_FOGLIO_FILE) return 'file';
   if (process.env.CALENDARIO_FONTE === 'locale') return 'locale';
@@ -154,11 +60,12 @@ function fonte(): Fonte {
 }
 
 const NOME_SCHEDA_FOGLIO = 'Corsi';
+const MEMO_TTL_WP_MS = 5000; // TTL breve: dopo il webhook non si servono dati vecchi
 const MEMO_TTL_FOGLIO_MS = 20_000; // il foglio ha un limite di richieste al minuto: una lettura ogni 20 s al massimo (build e rigenerazioni condividono la copia)
 let ultimoFoglioValido: CorsoCalendario[] | null = null;
 
 /** Il catalogo come serve al foglio: famiglie (slug, titolo, categoria del calendario). */
-function catalogoPerFoglio(): VoceCatalogo[] {
+export function catalogoPerFoglio(): VoceCatalogo[] {
   return famiglie().map((f) => ({
     slug: f.slug,
     titolo: f.titolo,
@@ -166,19 +73,21 @@ function catalogoPerFoglio(): VoceCatalogo[] {
   }));
 }
 
-async function loadFoglio(f: 'file' | 'google'): Promise<CorsoCalendario[]> {
+async function loadFoglio(f: 'file' | 'google' | 'wp'): Promise<CorsoCalendario[]> {
   try {
     const righe =
       f === 'file'
         ? (JSON.parse((await import('node:fs')).readFileSync(process.env.CALENDARIO_FOGLIO_FILE as string, 'utf8')) as string[][])
-        : await leggiScheda(NOME_SCHEDA_FOGLIO);
+        : f === 'google'
+          ? await leggiScheda(NOME_SCHEDA_FOGLIO)
+          : await wpGet<string[][]>('/aletheia/v1/calendario');
     const { edizioni, avvisi } = righeFoglioToEdizioni(righe, catalogoPerFoglio());
     for (const a of avvisi) console.warn(`[calendario] ${a}`);
     ultimoFoglioValido = edizioni;
     return edizioni;
   } catch (err) {
     // Mai date inventate: se il foglio non si legge si tiene l'ultima lettura buona, altrimenti "Nuove date in arrivo". Messaggio senza credenziali.
-    const msg = f === 'file' ? (err as Error).message : descriviErroreFoglio(err);
+    const msg = f === 'google' ? descriviErroreFoglio(err) : (err as Error).message;
     const seguito = ultimoFoglioValido ? ': uso la lettura valida precedente' : ': nessuna edizione';
     console.warn(`[calendario] foglio non disponibile (${msg})${seguito}`);
     return ultimoFoglioValido ?? [];
@@ -189,9 +98,9 @@ async function loadFoglio(f: 'file' | 'google'): Promise<CorsoCalendario[]> {
 export async function getCalendario(): Promise<CorsoCalendario[]> {
   const f = fonte();
   if (f === 'locale') return CALENDARIO;
-  const ttl = f === 'wp' ? MEMO_TTL_MS : MEMO_TTL_FOGLIO_MS;
+  const ttl = f === 'wp' ? MEMO_TTL_WP_MS : MEMO_TTL_FOGLIO_MS;
   if (!memo || memo.fonte !== f || Date.now() - memo.at > ttl) {
-    memo = { at: Date.now(), fonte: f, value: f === 'wp' ? loadCalendario() : loadFoglio(f) };
+    memo = { at: Date.now(), fonte: f, value: loadFoglio(f) };
   }
   return memo.value;
 }

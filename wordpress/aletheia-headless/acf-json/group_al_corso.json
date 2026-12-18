@@ -131,74 +131,6 @@
       "new_lines": ""
     },
     {
-      "key": "field_al_corso_modalita",
-      "label": "Modalità",
-      "name": "modalita",
-      "aria-label": "",
-      "type": "checkbox",
-      "instructions": "",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "choices": {
-        "Aula": "Aula",
-        "FAD": "FAD",
-        "Videoconferenza": "Videoconferenza"
-      },
-      "return_format": "value",
-      "layout": "horizontal"
-    },
-    {
-      "key": "field_al_corso_validita",
-      "label": "Validità / aggiornamento",
-      "name": "validita",
-      "aria-label": "",
-      "type": "text",
-      "instructions": "",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      }
-    },
-    {
-      "key": "field_al_corso_attestato",
-      "label": "Attestato",
-      "name": "attestato",
-      "aria-label": "",
-      "type": "text",
-      "instructions": "",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "default_value": "Attestato valido in tutta Italia"
-    },
-    {
-      "key": "field_al_corso_partecipanti_max",
-      "label": "Partecipanti max",
-      "name": "partecipanti_max",
-      "aria-label": "",
-      "type": "number",
-      "instructions": "",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      }
-    },
-    {
       "key": "field_al_corso_icona",
       "label": "Icona meta (emoji o classe Font Awesome)",
       "name": "icona",
@@ -244,81 +176,6 @@
         "class": "",
         "id": ""
       }
-    },
-    {
-      "key": "field_al_corso_moduli",
-      "label": "Programma / moduli",
-      "name": "moduli",
-      "aria-label": "",
-      "type": "textarea",
-      "instructions": "Una voce per riga. Formato: Titolo modulo|Ore teoria|Ore pratica|Argomenti separati da ; (ore pratica e argomenti facoltativi). Con una sola durata, mettila in \"Ore teoria\"",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "rows": 8,
-      "new_lines": ""
-    },
-    {
-      "key": "field_al_corso_destinatari",
-      "label": "A chi è rivolto",
-      "name": "destinatari",
-      "aria-label": "",
-      "type": "textarea",
-      "instructions": "Una voce per riga. Formato: una voce per riga",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "rows": 5,
-      "new_lines": ""
-    },
-    {
-      "key": "field_al_corso_cosa_imparerai",
-      "label": "Cosa imparerai",
-      "name": "cosa_imparerai",
-      "aria-label": "",
-      "type": "textarea",
-      "instructions": "Una voce per riga. Formato: una voce per riga",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "rows": 5,
-      "new_lines": ""
-    },
-    {
-      "key": "field_al_corso_corsi_correlati",
-      "label": "Corsi correlati",
-      "name": "corsi_correlati",
-      "aria-label": "",
-      "type": "relationship",
-      "instructions": "",
-      "required": 0,
-      "conditional_logic": 0,
-      "wrapper": {
-        "width": "",
-        "class": "",
-        "id": ""
-      },
-      "post_type": [
-        "corso"
-      ],
-      "return_format": "id",
-      "filters": [
-        "search",
-        "taxonomy"
-      ],
-      "max": 6
     },
     {
       "key": "field_al_corso_target",
@@ -416,5 +273,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 1,
-  "modified": 1791383856
+  "modified": 1797590690
 }

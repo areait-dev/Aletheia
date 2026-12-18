@@ -24,7 +24,6 @@ function aletheia_revalidate( array $body ): void {
 function aletheia_dependent_paths( string $post_type ): array {
 	$map = [
 		'corso'          => [ '/', '/corsi', '/calendario-corsi', '/formazione/obbligatoria', '/formazione/professionale-specialistica', '/formazione/regionale', '/formazione/regionale-fse', '/formazione/ecm' ],
-		'edizione_corso' => [ '/', '/calendario-corsi' ],
 		'news'           => [ '/', '/news' ],
 		'offerta_lavoro' => [ '/agenzia-per-il-lavoro', '/agenzia-per-il-lavoro/servizi-alla-persona' ],
 		'aiuto_stato'    => [ '/aiuti-di-stato/2023', '/aiuti-di-stato/2024' ],
@@ -42,6 +41,13 @@ function aletheia_revalidate_post( WP_Post $post ): void {
 	// Pagina opzioni (header, footer, SEO...) e tipi trasversali (FAQ, partner, schede) toccano ogni pagina.
 	if ( (int) $post->ID === aletheia_options_page_id() || in_array( $post->post_type, [ 'faq', 'partner', 'scheda' ], true ) ) {
 		aletheia_revalidate( [ 'scope' => 'all' ] );
+		return;
+	}
+	// Le date compaiono anche nelle schede corso: il sito sa quali pagine rigenerare.
+	if ( $post->post_type === 'edizione_corso' ) {
+		if ( empty( $GLOBALS['aletheia_cal_in_importazione'] ) ) {
+			aletheia_revalidate( [ 'scope' => 'calendario' ] );
+		}
 		return;
 	}
 	$paths = aletheia_dependent_paths( $post->post_type );

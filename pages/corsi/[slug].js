@@ -19,6 +19,9 @@ import { OG_IMAGE_DEFAULT, urlAssoluto } from '../../lib/seo';
 import Link from 'next/link';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { getCoursesRaw } from '../../lib/wp-corsi';
+import { getTestiCorsi } from '../../lib/wp-testi-corso';
+import { testiDaAcf, unisciTesti } from '../../lib/testi-scheda';
+import { useLivePayload } from '../../lib/live-preview';
 import { isrOptions } from '../../lib/wp';
 import { buildCourseFamilies, resolveRelatedCourse } from '../../data/courseFamilies';
 import { FALLBACK_DEFAULT } from '../../data/courseImages';
@@ -1317,10 +1320,13 @@ const NOME_BREVE_SEO = {
 };
 
 /** Titolo, descrizione, immagine e dati strutturati (Course + un CourseInstance per ogni edizione in calendario) della scheda, per components/SeoCentrale.tsx. */
-function seoScheda(famiglia, edizioni) {
+function seoScheda(famiglia, edizioni, testiWp = {}) {
   // Contenuti dei livelli del corso base (l'aggiornamento non entra nell'intervallo di ore); se la famiglia ha solo aggiornamenti, quelli.
   const livelli = Array.from(new Set(famiglia.varianti.map((v) => v.livelloKey)));
-  const per = (tipo) => livelli.map((_, i) => EDITORIAL_CONTENT[famiglia.id]?.[tipo]?.[`livello-${i + 1}`]).filter(Boolean);
+  const per = (tipo) => livelli.map((key, i) => {
+    const variante = famiglia.varianti.find((v) => v.livelloKey === key && v.tipo === tipo);
+    return unisciTesti(EDITORIAL_CONTENT[famiglia.id]?.[tipo]?.[`livello-${i + 1}`], testiWp[variante?.slug]?.testi);
+  }).filter(Boolean);
   const contenuti = per('corso').length ? per('corso') : per('aggiornamento');
   const modalita = [];
   contenuti.forEach((c) => [].concat(c.modalita || []).forEach((m) => modalita.push(m)));
@@ -1381,11 +1387,14 @@ async function getPageStaticProps({ params }) {
   // Tutte le edizioni future del corso: la scheda può aprirsi su una precisa (?edizione=AAAA-MM-GG, dalle card del calendario).
   const oggi = oggiItalia();
   const edizioni = soloFuture(await getCalendario(), oggi).filter((c) => c.slug === params.slug && c.data >= oggi).sort((a, b) => a.data.localeCompare(b.data) || a.id - b.id);
-  return { props: { slug: params.slug, coursesRaw: catalogo, prossimaEdizione, edizioni, seoPagina: seoScheda(famigliaSeo, edizioni) }, ...isrOptions() };
+  // Testi scritti in WordPress per le varianti di questo corso: un campo vuoto lascia quello di data/content/.
+  const testiWp = await getTestiCorsi(famigliaSeo.varianti.map((v) => v.slug));
+  return { props: { slug: params.slug, coursesRaw: catalogo, prossimaEdizione, edizioni, testiWp, seoPagina: seoScheda(famigliaSeo, edizioni, testiWp) }, ...isrOptions() };
 }
 
-export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizione, edizioni = [] }) {
+export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizione, edizioni = [], testiWp = {} }) {
   const router = useRouter();
+  const live = useLivePayload(); // anteprima nell'editor di WordPress (valori non ancora salvati)
   const slug = slugProp ?? router.query.slug;
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'moduli' - indipendente da livello/tipo, non si resetta al cambio
   const [selectedLivelloKey, setSelectedLivelloKey] = useState(null);
@@ -1525,11 +1534,18 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
   // per famiglie a variante unica di tipo "aggiornamento" (es. trattori-agricoli-o-forestali) lo
   // switcher corso/aggiornamento è nascosto e selectedTipo resta bloccato sul default 'corso',
   // che altrimenti farebbe fallire il lookup pur avendo contenuto editoriale disponibile.
-  const contenutoDiretto = EDITORIAL_CONTENT[family.id]?.[varianteCorrente.tipo]?.[editorialLivelloKey] ?? null;
+  // Testi della variante: quelli del codice con sopra i campi compilati in WordPress (in anteprima live, quelli nel modulo dell'editor).
+  const testiDi = (tipo) => {
+    const wp = testiWp[variantiLivello.find((v) => v.tipo === tipo)?.slug];
+    const testi = live?.postType === 'corso' && wp?.id === live.postId ? testiDaAcf(live.acf) : wp?.testi;
+    const unito = unisciTesti(EDITORIAL_CONTENT[family.id]?.[tipo]?.[editorialLivelloKey], testi);
+    return unito && { descrizione: '', ...unito };
+  };
+  const contenutoDiretto = testiDi(varianteCorrente.tipo);
   // Una variante di AGGIORNAMENTO eredita dal corso base dello stesso livello modalità, attestato, validità e partecipanti quando non li
   // indica (lib/ereditarieta-contenuti.ts): nei file data/content/ non si copiano a mano, e vale anche per i corsi futuri.
   const contenutoLivello = varianteCorrente.tipo === 'aggiornamento'
-    ? ereditaDalBase(contenutoDiretto, EDITORIAL_CONTENT[family.id]?.corso?.[editorialLivelloKey] ?? null)
+    ? ereditaDalBase(contenutoDiretto, testiDi('corso'))
     : contenutoDiretto;
 
   // Corsi correlati: priorità alla curatela editoriale (contenutoLivello.corsiCorrelati, nei file
