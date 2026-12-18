@@ -131,7 +131,9 @@ I PDF storici restano nel frontend (`public/pdf/archivio`, 87 MB): le voci migra
 2. Controlla l'anteprima (righe scartate con il motivo), poi conferma.
 3. Le edizioni importate la volta precedente vanno nel cestino; quelle aggiunte a mano restano.
 
-Tutte le righe importate compaiono sul sito (`GET /aletheia/v1/calendario`). Se il file ha ancora `tipologia` o `stato`, le righe `Aziendale` o `bozza` vengono scartate. Per passare dal foglio Google a WordPress si tolgono le variabili `GOOGLE_*` dall'hosting.
+Tutte le righe importate compaiono sul sito (`GET /aletheia/v1/calendario`). Se il file ha ancora `tipologia` o `stato`, le righe `Aziendale` o `bozza` vengono scartate. Il foglio Google (variabili `GOOGLE_*`) resta di riserva: si usa finché in WordPress non è stato caricato nessun Excel.
+
+**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress solo corsi e calendario; le altre si aggiungono con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
 
 ## 6. Endpoint
 
@@ -158,7 +160,7 @@ Il frontend è predisposto **prima** che WordPress esista: senza `WP_URL` il sit
 | Verifica token HMAC e secret del webhook (tempo costante) | fatto | `lib/wp-auth.ts` |
 | `/api/preview`, `/api/exit-preview`, `/api/revalidate` | fatto | `pages/api/*` |
 | **News** (elenco, articolo, bozze in anteprima, `fallback: 'blocking'`) | fatto | `lib/wp-news.ts`, `pages/news/*` |
-| **Calendario corsi** (CPT `edizione_corso`, importazione da Excel): 8 colonne del foglio, che resta la fonte finché le variabili `GOOGLE_*` sono impostate | fatto (lettura e sostituzione provate con funzioni WordPress simulate; pagina di importazione non provata in un WordPress reale) | `inc/calendario*.php`, `lib/wp-calendario.ts`, `pages/api/catalogo-calendario.js` |
+| **Calendario corsi** (CPT `edizione_corso`, importazione da Excel): 8 colonne del foglio, che resta di riserva finché in WordPress non c'è un Excel caricato | fatto (lettura e sostituzione provate con funzioni WordPress simulate; pagina di importazione non provata in un WordPress reale) | `inc/calendario*.php`, `lib/wp-calendario.ts`, `pages/api/catalogo-calendario.js` |
 | **Catalogo corsi** (CPT `corso` + `categoria_corso`): elenco e pagine `/corsi/*` | fatto (solo catalogo: vedi limiti) | `lib/wp-corsi.ts`, `pages/corsi/*` |
 | **Aiuti di Stato** (CPT `aiuto_stato`) | fatto | `lib/wp-aiuti.ts`, `pages/aiuti-di-stato/[anno].js` |
 | **Anteprima live** nell'editor (`postMessage`, solo origine di WP) | fatto per le news; si estende con `useLivePayload` | `lib/live-preview.ts` |

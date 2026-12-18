@@ -70,7 +70,7 @@ add_action( 'rest_api_init', function () {
 
 /** Nomi dei corsi accettati dal sito; null se il sito non risponde (allora il controllo si salta, e lo si dice). */
 function aletheia_cal_catalogo(): ?array {
-	$r = wp_remote_get( aletheia_frontend_url() . '/api/catalogo-calendario', [ 'timeout' => 8 ] );
+	$r = wp_remote_get( aletheia_frontend_url() . '/api/catalogo-calendario', [ 'timeout' => 8, 'headers' => aletheia_vercel_header() ] );
 	if ( is_wp_error( $r ) || 200 !== wp_remote_retrieve_response_code( $r ) ) {
 		return null;
 	}

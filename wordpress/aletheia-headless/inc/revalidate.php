@@ -5,6 +5,10 @@ defined( 'ABSPATH' ) || exit;
  * Pubblicazione istantanea: a ogni modifica WP chiama POST {frontend}/api/revalidate (ISR on-demand).
  * Header x-aletheia-secret = secret condiviso. Body: { paths: string[] } oppure { scope: "all" }.
  */
+function aletheia_vercel_header(): array {
+	return defined( 'ALETHEIA_VERCEL_BYPASS' ) && ALETHEIA_VERCEL_BYPASS ? [ 'x-vercel-protection-bypass' => ALETHEIA_VERCEL_BYPASS ] : [];
+}
+
 function aletheia_revalidate( array $body ): void {
 	// Interruttore per le importazioni di massa (wp-config.php: define( 'ALETHEIA_DISABLE_REVALIDATE', true )):
 	// evita una rigenerazione totale per ogni scheda/FAQ importata. A fine import: rimuovere la costante e
@@ -15,7 +19,7 @@ function aletheia_revalidate( array $body ): void {
 	wp_remote_post( aletheia_frontend_url() . '/api/revalidate', [
 		'timeout'  => 5,
 		'blocking' => false, // non rallenta il salvataggio
-		'headers'  => [ 'Content-Type' => 'application/json', 'x-aletheia-secret' => aletheia_secret() ],
+		'headers'  => [ 'Content-Type' => 'application/json', 'x-aletheia-secret' => aletheia_secret() ] + aletheia_vercel_header(),
 		'body'     => wp_json_encode( $body ),
 	] );
 }

@@ -10,8 +10,17 @@
 
 export const WP_URL = (process.env.WP_URL || '').replace(/\/+$/, '');
 
-export function isWpEnabled(): boolean {
-  return WP_URL !== '';
+/** Parti del sito che si possono collegare a WordPress una alla volta. */
+export type SezioneWp = 'corsi' | 'calendario' | 'news' | 'pagine' | 'aiuti' | 'contenuti' | 'sito';
+
+// Parti collegate oggi: le altre restano sui dati del codice finché i loro contenuti in WordPress non coincidono con quelli del sito.
+// `WP_SEZIONI` nell'ambiente cambia l'elenco senza toccare il codice (es. "corsi,calendario,news"; "tutte" = tutto).
+const SEZIONI = (process.env.WP_SEZIONI || 'corsi,calendario').split(',').map((s) => s.trim());
+
+/** Senza argomento: WordPress è configurato. Con la sezione: quella parte del sito legge da WordPress. */
+export function isWpEnabled(sezione?: SezioneWp): boolean {
+  if (WP_URL === '') return false;
+  return !sezione || SEZIONI.includes('tutte') || SEZIONI.includes(sezione);
 }
 
 /** Secondi di rete di sicurezza per l'ISR: il webhook /api/revalidate è il canale principale. */

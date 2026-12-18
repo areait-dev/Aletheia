@@ -92,7 +92,7 @@ export async function getStaticPaths() {
   const anni = await getAiutiAnni();
   return {
     paths: anni.map((anno) => ({ params: { anno } })),
-    fallback: isWpEnabled() ? 'blocking' : false,
+    fallback: isWpEnabled('aiuti') ? 'blocking' : false,
   };
 }
 

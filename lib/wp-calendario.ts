@@ -47,15 +47,15 @@ export function normalizeDate(value: unknown): string {
 
 // ───────── Fonte del calendario ─────────
 // UNICA funzione che alimenta tutte le pagine (calendario, "Corsi in partenza" in home, Formazione obbligatoria, schede corso).
-// Ordine: file di prova (solo test) > foglio Google > WordPress > dati locali (data/calendario.ts, sviluppo e test).
+// Ordine: file di prova (solo test) > WordPress (Excel importato; se è vuoto o non risponde resta il foglio Google) > foglio Google > dati locali (data/calendario.ts, sviluppo e test).
 // CALENDARIO_FONTE=locale forza i dati locali anche se ci sono le credenziali Google (build e server dei test di regressione).
 type Fonte = 'file' | 'google' | 'wp' | 'locale';
 let memo: { at: number; fonte: Fonte; value: Promise<CorsoCalendario[]> } | null = null;
 function fonte(): Fonte {
   if (process.env.CALENDARIO_FOGLIO_FILE) return 'file';
   if (process.env.CALENDARIO_FONTE === 'locale') return 'locale';
+  if (isWpEnabled('calendario')) return 'wp';
   if (foglioGoogleConfigurato()) return 'google';
-  if (isWpEnabled()) return 'wp';
   return 'locale';
 }
 
@@ -94,13 +94,19 @@ async function loadFoglio(f: 'file' | 'google' | 'wp'): Promise<CorsoCalendario[
   }
 }
 
+/** Finché in WordPress non è stato caricato nessun Excel, le date restano quelle del foglio Google. */
+async function loadWpConRipiego(): Promise<CorsoCalendario[]> {
+  const daWp = await loadFoglio('wp');
+  return daWp.length === 0 && foglioGoogleConfigurato() ? loadFoglio('google') : daWp;
+}
+
 /** Tutte le edizioni pubblicate (anche passate: il filtro sul futuro è soloFuture, uguale per tutte le pagine). */
 export async function getCalendario(): Promise<CorsoCalendario[]> {
   const f = fonte();
   if (f === 'locale') return CALENDARIO;
   const ttl = f === 'wp' ? MEMO_TTL_WP_MS : MEMO_TTL_FOGLIO_MS;
   if (!memo || memo.fonte !== f || Date.now() - memo.at > ttl) {
-    memo = { at: Date.now(), fonte: f, value: loadFoglio(f) };
+    memo = { at: Date.now(), fonte: f, value: f === 'wp' ? loadWpConRipiego() : loadFoglio(f) };
   }
   return memo.value;
 }

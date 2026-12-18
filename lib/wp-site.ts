@@ -150,7 +150,7 @@ let memo: { at: number; value: Promise<SiteOptions> } | null = null;
 async function load(): Promise<SiteOptions> {
   const certificazioni = await getPartners('certificazioni');
   const chatbotFaq = await getChatbotFaqs(); // null se WordPress è spento: il chatbot usa i testi locali
-  if (!isWpEnabled()) return build({}, certificazioni, chatbotFaq);
+  if (!isWpEnabled('sito')) return build({}, certificazioni, chatbotFaq);
   try {
     const acf = await wpGet<Acf | unknown[]>('/aletheia/v1/options');
     return build(Array.isArray(acf) ? {} : acf, certificazioni, chatbotFaq);

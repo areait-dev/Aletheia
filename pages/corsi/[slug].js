@@ -1441,6 +1441,15 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
     if (router.query.tipo === 'aggiornamento') setSelectedTipo('aggiornamento');
   }, [family, router.isReady, router.query.livello, router.query.tipo, selectedLivelloKey]);
 
+  // Anteprima nell'editor di WordPress: la pagina si apre sulla variante che si sta modificando (l'indirizzo di un aggiornamento non lo dice).
+  useEffect(() => {
+    if (live?.postType !== 'corso') return;
+    const variante = family?.varianti.find((v) => testiWp[v.slug]?.id === live.postId);
+    if (!variante) return;
+    setSelectedLivelloKey(variante.livelloKey);
+    setSelectedTipo(variante.tipo);
+  }, [live?.postId]); // eslint-disable-line react-hooks/exhaustive-deps -- solo quando cambia il corso in modifica
+
   // Su un caricamento diretto (refresh/URL diretto) il router non è ancora "ready" al primo render
   // server/client: router.query.slug è vuoto finché Next.js non idrata i parametri della route, quindi
   // "family" risulta temporaneamente non trovata anche per uno slug valido. Senza questo guard si vedeva

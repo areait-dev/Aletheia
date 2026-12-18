@@ -23,7 +23,7 @@ export async function getStaticPaths() {
     ...voci.filter((v) => !VOCI_SPOSTATE[v.slug]).map((v) => ({ params: { slug: v.slug.split('/') } })),
     ...FAMIGLIE.map((f) => ({ params: { slug: [f.chiave] } })),
   ];
-  return { paths, fallback: isWpEnabled() ? 'blocking' : false };
+  return { paths, fallback: isWpEnabled('contenuti') ? 'blocking' : false };
 }
 
 // Frasi che completano una descrizione troppo corta fino ai 140 caratteri minimi (le descrizioni dell'archivio sono spesso brevi)
