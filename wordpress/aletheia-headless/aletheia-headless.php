@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Aletheia Headless
  * Description: Backend headless per il frontend Next.js di Alètheia Srl (ACF gratuito): CPT, field group in acf-json, REST, revalidazione e anteprima live.
- * Version: 0.4.1
+ * Version: 0.4.2
  * Requires PHP: 7.4
  * Text Domain: aletheia
  *
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'ALETHEIA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ALETHEIA_URL', plugin_dir_url( __FILE__ ) );
-define( 'ALETHEIA_VERSION', '0.4.1' );
+define( 'ALETHEIA_VERSION', '0.4.2' );
 
 // Alcuni hosting (Aruba) non fanno arrivare a PHP l'intestazione Authorization: la migrazione manda le stesse credenziali
 // anche in X-Aletheia-Authorization. Vale solo in HTTPS e se manca quella normale; la password la controlla sempre WordPress.

@@ -76,13 +76,13 @@ const { FAMIGLIE: FAMIGLIE_ARCHIVIO } = loadModule('data/archivio-famiglie.js');
 const { SCHEDE_ARCHIVIO } = loadModule('data/archivio-schede.js');
 const { acfDaContenuto } = loadModule('lib/testi-scheda.ts');
 const { buildCourseFamilies } = loadModule('data/courseFamilies.js');
-// Testi delle schede corso: per ora il solo Antincendio (corso di prova); gli altri si aggiungono qui.
-const TESTI_CORSI = {
-  antincendio: {
-    corso: loadModule('data/content/antincendio-content.js').antincendio,
-    aggiornamento: loadModule('data/content/antincendio-aggiornamento-content.js'),
-  },
-};
+/** Testi delle schede corso: la stessa tabella (EDITORIAL_CONTENT) che usa la pagina, letta da lì per non averne una copia. */
+function testiCorsi() {
+  const pagina = readFileSync(join(ROOT, 'pages/corsi/[slug].js'), 'utf8').replace(/\r\n/g, '\n');
+  const moduli = [...pagina.matchAll(/^import (\w+) from '\.\.\/\.\.\/(data\/content\/[\w/-]+)';$/gm)].map(([, nome, file]) => { const m = loadModule(`${file}.js`); return [nome, m.default ?? m]; });
+  const tabella = pagina.match(/^const EDITORIAL_CONTENT = (\{\n[\s\S]*?\n\});$/m)[1];
+  return vm.runInNewContext(`(${tabella})`, Object.fromEntries(moduli));
+}
 
 /* ─── Client WordPress ────────────────────────────────────────── */
 
@@ -198,7 +198,7 @@ function bodyToHtml(text) {
     .filter(Boolean)
     .map((para) => {
       const t = para.trim();
-      if (/^\*\*[^*]+\*\*$/.test(t)) return `<h2>${escHtml(t.slice(2, -2))}</h2>`;
+      if (/^\*\*[^*]+\*\*$/.test(t)) return `<h2><strong>${escHtml(t.slice(2, -2))}</strong></h2>`;
       if (/^\d+\.\s/m.test(para)) {
         const items = para.split('\n').filter(Boolean).map((i) => `<li>${bold(i.replace(/^\d+\.\s/, ''))}</li>`);
         return `<ol>${items.join('')}</ol>`;
@@ -207,7 +207,8 @@ function bodyToHtml(text) {
         const items = para.split('\n').filter((l) => l.startsWith('- ')).map((i) => `<li>${bold(i.slice(2))}</li>`);
         return `<ul>${items.join('')}</ul>`;
       }
-      return `<p>${bold(para)}</p>`;
+      // Righe che contengono già HTML (link, corsivo): il sito le interpreta, quindi non vanno rese come testo.
+      return /^<(a|em|strong)\b/.test(t) ? `<p>${t}</p>` : `<p>${bold(para)}</p>`;
     })
     .join('\n');
 }
@@ -277,7 +278,7 @@ async function migrateNews() {
     }
     const tagIds = [];
     for (const tag of n.tags || []) tagIds.push(await ensureTerm('tag_news', { slug: tag, name: titleCase(tag) }));
-    const media = await uploadImage(n.image);
+    const media = await uploadPublicFile(n.image);
     const { created } = await upsert('news', n.slug, {
       title: n.title,
       excerpt: n.excerpt,
@@ -509,8 +510,9 @@ async function migrateArchivio() {
 /** Testi della pagina del corso nei campi `testo_*` del corso (variante) già presente in WordPress. */
 async function migrateTesti() {
   const famiglie = buildCourseFamilies(coursesData, {}, { quiet: true });
-  const rows = Object.entries(TESTI_CORSI).flatMap(([slug, testi]) => {
-    const fam = famiglie.find((f) => f.slug === slug);
+  const rows = Object.entries(testiCorsi()).flatMap(([id, testi]) => {
+    const fam = famiglie.find((f) => f.id === id);
+    if (!fam) return [];
     const livelli = [...new Set(fam.varianti.map((v) => v.livelloKey))];
     return fam.varianti.map((v) => ({ v, contenuto: testi[v.tipo]?.[`livello-${livelli.indexOf(v.livelloKey) + 1}`] })).filter((r) => r.contenuto);
   });
@@ -519,9 +521,12 @@ async function migrateTesti() {
       console.log(`  · ${v.slug}`);
       return 'saltati';
     }
-    const found = await wp('GET', `/wp/v2/corso?slug=${encodeURIComponent(v.slug)}&per_page=1`);
+    const found = await wp('GET', `/wp/v2/corso?slug=${encodeURIComponent(v.slug)}&per_page=1&_fields=id,acf&x=${Date.now()}`);
     if (!found?.[0]) throw new Error(`testi ${v.slug}: il corso non esiste in WordPress`);
-    await wp('POST', `/wp/v2/corso/${found[0].id}`, { acf: Object.fromEntries(Object.entries(acfDaContenuto(contenuto)).filter(([, x]) => x !== '')) });
+    // Si scrivono SOLO i campi vuoti: quello che è stato modificato in WordPress non si sovrascrive mai.
+    const vuoti = Object.entries(acfDaContenuto(contenuto)).filter(([k, x]) => x !== '' && [undefined, null, '', false].includes(found[0].acf?.[k]));
+    if (vuoti.length === 0) return 'saltati';
+    await wp('POST', `/wp/v2/corso/${found[0].id}`, { acf: Object.fromEntries(vuoti) });
     return 'aggiornati';
   });
 }

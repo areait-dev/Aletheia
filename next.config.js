@@ -115,14 +115,7 @@ function wpOrigin() {
 }
 
 /** @type {import('next').NextConfig} */
-/** Origine di WordPress per l'anteprima live nel browser: se non è indicata a parte si ricava da WP_URL. */
-function origineWordPress() {
-  if (process.env.NEXT_PUBLIC_WP_ORIGIN) return process.env.NEXT_PUBLIC_WP_ORIGIN;
-  return process.env.WP_URL ? new URL(process.env.WP_URL).origin : '';
-}
-
 const nextConfig = {
-  env: { NEXT_PUBLIC_WP_ORIGIN: origineWordPress() },
   // Solo per i test di regressione (tests/regressione): build in una cartella separata così non si pesta `next dev`.
   // Senza la variabile vale `.next` come sempre.
   distDir: process.env.NEXT_DIST_DIR || '.next',

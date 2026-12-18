@@ -146,6 +146,9 @@ group('edizione', 'Edizione - Dati', pt('edizione_corso'), () => [
 group('news', 'News - Campi aggiuntivi', pt('news'), () => [
   text('fonte', 'Fonte'),
   num('tempo_lettura', 'Tempo di lettura (minuti)'),
+  text('scadenza', 'Non mostrare in home dopo il', { placeholder: 'AAAA-MM-GG' }),
+  area('fonti', 'Fonti', { rows: 3, instructions: 'Una per riga: Titolo | indirizzo' }),
+  list('corsi_collegati', 'Corsi collegati', 'uno per riga, la parte finale dell’indirizzo (es. antincendio)', { rows: 3 }),
 ], { position: 'side' });
 
 group('offerta', 'Offerta di lavoro - Dati', pt('offerta_lavoro'), () => [

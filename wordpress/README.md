@@ -133,7 +133,7 @@ I PDF storici restano nel frontend (`public/pdf/archivio`, 87 MB): le voci migra
 
 Tutte le righe importate compaiono sul sito (`GET /aletheia/v1/calendario`). Se il file ha ancora `tipologia` o `stato`, le righe `Aziendale` o `bozza` vengono scartate. Il foglio Google (variabili `GOOGLE_*`) resta di riserva: si usa finché in WordPress non è stato caricato nessun Excel.
 
-**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress solo corsi e calendario; le altre si aggiungono con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
+**Parti del sito collegate:** con `WP_URL` impostato leggono da WordPress solo corsi, calendario e news; le altre si aggiungono con `WP_SEZIONI` (vedi `.env.example`, elenco in `lib/wp.ts`).
 
 ## 6. Endpoint
 
