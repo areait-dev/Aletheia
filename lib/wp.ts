@@ -15,7 +15,7 @@ export type SezioneWp = 'corsi' | 'calendario' | 'news' | 'pagine' | 'aiuti' | '
 
 // Parti collegate oggi: le altre restano sui dati del codice finché i loro contenuti in WordPress non coincidono con quelli del sito.
 // `WP_SEZIONI` nell'ambiente cambia l'elenco senza toccare il codice (es. "corsi,calendario,news"; "tutte" = tutto).
-const SEZIONI = (process.env.WP_SEZIONI || 'corsi,calendario').split(',').map((s) => s.trim());
+const SEZIONI = (process.env.WP_SEZIONI || 'corsi,calendario,news').split(',').map((s) => s.trim());
 
 /** Senza argomento: WordPress è configurato. Con la sezione: quella parte del sito legge da WordPress. */
 export function isWpEnabled(sezione?: SezioneWp): boolean {

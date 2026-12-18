@@ -76,6 +76,41 @@ const LOCAL_NEWS = ordinaNews(ALL_NEWS as NewsItem[]);
 
 /* ─── Adattatori WordPress → NewsItem ─────────────────────────── */
 
+/** WordPress trasforma apostrofi, virgolette e trattini in segni tipografici (entità numeriche): si torna a quelli scritti. */
+function comeScritto(html: string): string {
+  const segni: Record<string, string> = { '8216': "'", '8217': "'", '8220': '"', '8221': '"', '8211': '-', '8212': '--', '8230': '...' };
+  return html.replace(/&#(8216|8217|8220|8221|8211|8212|8230);/g, (_, n) => segni[n]);
+}
+
+/** Foto ancora uguale (stesso nome) a quella del sito: si usa il file del codice; una foto nuova arriva da WordPress. */
+function immagine(wp: string | null | undefined, locale: string | null | undefined): string | null {
+  if (!wp) return locale ?? null;
+  return locale && wp.split('/').pop() === locale.split('/').pop() ? locale : wp;
+}
+
+const righe = (v: unknown) => String(v ?? '').split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
+
+/**
+ * Dati che l'articolo può avere oltre al testo. Vale il campo compilato in WordPress; se è vuoto resta il valore che l'articolo ha nel codice.
+ * Il titolo breve del codice vale solo finché il titolo è lo stesso.
+ */
+function completa(item: NewsItem, acf: WpAcf): NewsItem {
+  const locale = LOCAL_NEWS.find((n) => n.slug === item.slug);
+  const titoloSeo = String(acf.seo_titolo ?? '').trim() || (locale?.title === item.title ? locale.titoloSeo : '');
+  const scadenza = String(acf.scadenza ?? '').trim() || locale?.scadenza;
+  const fontiWp = righe(acf.fonti).map((r) => r.split('|').map((x) => x.trim())).filter((r) => r[0] && r[1]).map(([titolo, url]) => ({ titolo, url }));
+  const fonti = fontiWp.length ? fontiWp : locale?.fonti;
+  const corsiCollegati = righe(acf.corsi_collegati).length ? righe(acf.corsi_collegati) : locale?.corsiCollegati;
+  return {
+    ...item,
+    image: immagine(item.image, locale?.image),
+    ...(titoloSeo ? { titoloSeo } : {}),
+    ...(scadenza ? { scadenza } : {}),
+    ...(fonti ? { fonti } : {}),
+    ...(corsiCollegati ? { corsiCollegati } : {}),
+  };
+}
+
 function acfOf(acf: WpAcf | unknown[] | undefined): WpAcf {
   return acf && !Array.isArray(acf) ? acf : {};
 }
@@ -98,25 +133,25 @@ function excerptFrom(excerptHtml: string | undefined, contentHtml: string): stri
 }
 
 export function fromWpPost(p: WpNewsPost): NewsItem {
-  const content = p.content?.rendered ?? '';
+  const content = comeScritto(p.content?.rendered ?? '');
   const terms = (p._embedded?.['wp:term'] ?? []).flat();
-  return withExtras(
+  return completa(withExtras(
     {
       id: p.id,
       slug: p.slug,
-      title: decodeEntities(p.title.rendered),
-      excerpt: excerptFrom(p.excerpt?.rendered, content),
+      title: decodeEntities(comeScritto(p.title.rendered)),
+      excerpt: excerptFrom(comeScritto(p.excerpt?.rendered ?? ''), content),
       date: p.date.slice(0, 10),
       image: p._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null,
       tags: terms.filter((t) => t.taxonomy === 'tag_news').map((t) => t.slug),
       bodyHtml: styleBodyHtml(content),
     },
     acfOf(p.acf),
-  );
+  ), acfOf(p.acf));
 }
 
 export function fromWpPayload(p: WpPagePayload): NewsItem {
-  return withExtras(
+  return completa(withExtras(
     {
       id: p.id,
       slug: p.slug,
@@ -128,7 +163,7 @@ export function fromWpPayload(p: WpPagePayload): NewsItem {
       bodyHtml: styleBodyHtml(p.content),
     },
     acfOf(p.acf),
-  );
+  ), acfOf(p.acf));
 }
 
 /* ─── Lettura con ripiego locale ──────────────────────────────── */

@@ -31,6 +31,56 @@
         "class": "",
         "id": ""
       }
+    },
+    {
+      "key": "field_al_news_scadenza",
+      "label": "Non mostrare in home dopo il",
+      "name": "scadenza",
+      "aria-label": "",
+      "type": "text",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "placeholder": "AAAA-MM-GG"
+    },
+    {
+      "key": "field_al_news_fonti",
+      "label": "Fonti",
+      "name": "fonti",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una per riga: Titolo | indirizzo",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_al_news_corsi_collegati",
+      "label": "Corsi collegati",
+      "name": "corsi_collegati",
+      "aria-label": "",
+      "type": "textarea",
+      "instructions": "Una voce per riga. Formato: uno per riga, la parte finale dell’indirizzo (es. antincendio)",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "rows": 3,
+      "new_lines": ""
     }
   ],
   "location": [
@@ -51,5 +101,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 1,
-  "modified": 1791383856
+  "modified": 1797599995
 }
