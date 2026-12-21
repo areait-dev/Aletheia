@@ -11,7 +11,7 @@ const SEO_SCHEDE_MANUALI = {
   },
   'formazione-del-preposto': {
     title: 'Corso preposto 12 ore art. 19 D.Lgs. 81/08 | Alètheia',
-    description: 'Corso di formazione per preposti a Vittoria (RG): 12 ore, aggiornamento biennale di 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date.',
+    description: 'Corso preposti a Vittoria (RG): 12 ore, aggiornamento biennale, minimo 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date.',
   },
   'coordinatori-cantieri-cse-csp': {
     title: 'Corso coordinatori sicurezza cantieri CSE CSP | Alètheia',
