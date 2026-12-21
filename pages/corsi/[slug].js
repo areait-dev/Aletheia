@@ -1606,7 +1606,8 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
   return (
     <>
       <Head>
-        <title>{`${course.title} - Alètheia Srl`}</title>
+        {/* Niente <title> qui: title, description, canonical e Open Graph di una scheda li mette SOLO SeoCentrale (seoPagina). Un secondo <title> nella
+            pagina vinceva sul browser dopo l'idratazione (next/head tiene l'ultimo registrato) e il title cambiava da quello del server. */}
         <link rel="icon" type="image/png" href="/favicon.png" />
       </Head>
 
