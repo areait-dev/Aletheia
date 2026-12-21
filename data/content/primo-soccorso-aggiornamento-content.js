@@ -15,7 +15,7 @@ module.exports = {
 
     descrizione: `Il corso di aggiornamento primo soccorso Gruppo A è il percorso obbligatorio per tutti i lavoratori che hanno già conseguito l'attestato base da 16 ore e devono rinnovare la propria abilitazione entro i termini previsti dalla normativa. Il D.M. 388/2003, in combinato con il D.Lgs. 81/08, stabilisce che gli addetti al primo soccorso aziendale devono aggiornarsi obbligatoriamente ogni 3 anni.
 
-Per il Gruppo A l'aggiornamento ha una durata di 6 ore e deve includere una parte pratica con esercitazioni su manichino - non è sufficiente la sola formazione teorica. La scadenza dell'attestato di primo soccorso decorre dalla data di conclusione del corso base o dell'ultimo aggiornamento effettuato. Il mancato rinnovo nei termini previsti comporta la decadenza della designazione e l'obbligo di ripetere l'intero corso base da 16 ore, non il solo aggiornamento.
+Il corso di aggiornamento per il Gruppo A proposto da Alètheia dura 6 ore e comprende una parte pratica con esercitazioni su manichino: il D.M. 388/2003 richiede la ripetizione triennale almeno per la capacità di intervento pratico, non è sufficiente la sola teoria. La scadenza dell'attestato di primo soccorso decorre dalla data di conclusione del corso base o dell'ultimo aggiornamento effettuato. Il mancato rinnovo nei termini previsti comporta la decadenza della designazione e l'obbligo di ripetere l'intero corso base da 16 ore, non il solo aggiornamento.
 
 Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttamente in azienda (di norma per gruppi di circa 8 dipendenti, con valutazione caso per caso); l'aula virtuale è ammessa solo per la parte teorica, mentre la FAD non è prevista. Le esercitazioni pratiche devono essere svolte obbligatoriamente in presenza.`,
 
@@ -70,7 +70,7 @@ Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttame
     partecipantiMax: 30,
     prezzo: 80,
 
-    descrizione: `Il corso di aggiornamento primo soccorso Gruppo B e C è il percorso obbligatorio per i lavoratori designati come addetti al primo soccorso nelle aziende dei Gruppi B e C che devono rinnovare la propria abilitazione entro i termini previsti dalla normativa. Con una durata di 4 ore, più snello rispetto alle 6 ore previste per il Gruppo A, il corso mantiene un equilibrio efficace tra rapidità di esecuzione e solidità dei contenuti. Include obbligatoriamente una parte pratica con esercitazioni su manichino che non può essere sostituita dalla formazione a distanza.
+    descrizione: `Il corso di aggiornamento primo soccorso Gruppo B e C è il percorso obbligatorio per i lavoratori designati come addetti al primo soccorso nelle aziende dei Gruppi B e C che devono rinnovare la propria abilitazione entro i termini previsti dalla normativa. Il corso proposto da Alètheia per i Gruppi B e C dura 4 ore (6 ore per il Gruppo A), con un equilibrio efficace tra rapidità di esecuzione e solidità dei contenuti. Include una parte pratica con esercitazioni su manichino, richiesta dal D.M. 388/2003 almeno per la capacità di intervento pratico, che non può essere sostituita dalla formazione a distanza.
 
 Il D.M. 388/2003 stabilisce che la scadenza dell'attestato di primo soccorso è fissata a 3 anni dalla data del corso base o dell'ultimo aggiornamento. Superata questa scadenza senza aver effettuato il rinnovo, il lavoratore decade dalla designazione e deve ripetere l'intero corso base da 12 ore.
 
@@ -94,7 +94,7 @@ Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttame
 
     faq: [
       { domanda: 'Cosa succede se è scaduto da tempo?', risposta: 'Se scaduto da meno di 3 anni si può fare l\'aggiornamento da 4 ore. Se scaduto da oltre 3 anni, serve il corso base da 12 ore.' },
-      { domanda: 'Qual è la differenza con l\'aggiornamento Gruppo A?', risposta: 'La durata: 6 ore per il Gruppo A, 4 ore per B/C. RCP, DAE ed emergenze base sono in comune.' },
+      { domanda: 'Qual è la differenza con l\'aggiornamento Gruppo A?', risposta: 'La durata del corso proposto da Alètheia: 6 ore per il Gruppo A, 4 ore per B/C. RCP, DAE ed emergenze base sono in comune.' },
       { domanda: 'Ogni quanto va rinnovato?', risposta: 'Ogni 3 anni.' },
       { domanda: 'Vale anche per aziende molto piccole?', risposta: 'Sì, l\'obbligo vale anche con un solo dipendente (Gruppo C).' },
       { domanda: 'L\'attestato è valido in tutta Italia?', risposta: 'Sì.' }

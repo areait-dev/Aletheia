@@ -44,7 +44,7 @@ Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttame
 
       faq: [
         { domanda: 'Cos\'è il Gruppo A?', risposta: 'Sono le aziende ad alto rischio (costruzioni, chimica, industria estrattiva) o con oltre 5 dipendenti dei gruppi B/C.' },
-        { domanda: 'Ogni quanto va rinnovato?', risposta: 'È obbligatorio un aggiornamento ogni 3 anni, della durata di 6 ore.' },
+        { domanda: 'Ogni quanto va rinnovato?', risposta: 'È obbligatorio un aggiornamento ogni 3 anni (D.M. 388/2003, art. 3, comma 5), almeno per la capacità di intervento pratico.' },
         { domanda: 'L\'attestato è valido in tutta Italia?', risposta: 'Sì.' },
         { domanda: 'Il corso si può fare in FAD o in aula virtuale?', risposta: 'La FAD non è prevista. Si può svolgere in aula oppure in aula virtuale limitatamente alla parte teorica: la parte pratica (RCP, DAE, emorragie) richiede la presenza. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' },
         { domanda: 'È possibile organizzarlo in azienda?', risposta: 'Sì. Di norma si considera un gruppo di circa 8 dipendenti, con valutazione caso per caso in base alle esigenze dell\'azienda.' }
@@ -72,7 +72,7 @@ Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttame
 
 Il D.M. 388/2003 stabilisce i contenuti minimi dei corsi e distingue tre gruppi aziendali in base al profilo di rischio. Per i Gruppi B e C il percorso prevede 12 ore di formazione, con moduli teorici e ampie esercitazioni pratiche su manichino e scenari simulati. Rientrano nel Gruppo B le aziende o unità produttive con tre o più lavoratori che non appartengono al Gruppo A. Rientrano nel Gruppo C le aziende o unità produttive con meno di tre lavoratori che non appartengono al Gruppo A. Entrambi i gruppi seguono lo stesso percorso formativo da 12 ore, a differenza del Gruppo A che prevede 16 ore per le attività ad alto rischio infortunistico.
 
-Al termine del corso viene rilasciato un attestato di primo soccorso aziendale valido in tutta Italia. L'aggiornamento è obbligatorio ogni 3 anni, con un corso di 4 ore, diversamente dagli altri corsi di sicurezza che prevedono aggiornamento quinquennale.
+Al termine del corso viene rilasciato un attestato di primo soccorso aziendale valido in tutta Italia. L'aggiornamento è obbligatorio ogni 3 anni, diversamente dagli altri corsi di sicurezza che prevedono aggiornamento quinquennale.
 
 Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttamente in azienda (di norma per gruppi di circa 8 dipendenti, con valutazione caso per caso); l'aula virtuale è ammessa solo per la parte teorica, mentre la FAD non è prevista. La parte pratica deve essere svolta obbligatoriamente in presenza.`,
 
@@ -98,7 +98,7 @@ Il corso si svolge in aula presso la sede Alètheia di Vittoria (RG) o direttame
       faq: [
         { domanda: 'Qual è la differenza con il Gruppo A?', risposta: 'Durata e approfondimento (16h contro 12h). RCP, DAE e traumi base sono identici.' },
         { domanda: 'Come si determina se sono Gruppo B o C?', risposta: 'Gruppo B con 3 o più lavoratori non appartenenti al Gruppo A, Gruppo C con meno di 3 lavoratori. Il corso da 12 ore è identico per entrambi.' },
-        { domanda: 'Ogni quanto va rinnovato?', risposta: 'È obbligatorio un aggiornamento ogni 3 anni, della durata di 4 ore.' },
+        { domanda: 'Ogni quanto va rinnovato?', risposta: 'È obbligatorio un aggiornamento ogni 3 anni (D.M. 388/2003, art. 3, comma 5), almeno per la capacità di intervento pratico.' },
         { domanda: 'L\'attestato è valido in tutta Italia?', risposta: 'Sì.' },
         { domanda: 'È possibile organizzarlo in azienda?', risposta: 'Sì. Di norma si considera un gruppo di circa 8 dipendenti, con valutazione caso per caso in base alle esigenze dell\'azienda.' }
       ],
