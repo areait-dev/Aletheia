@@ -144,6 +144,9 @@ const SLUG_FAMIGLIE = {
   'formazione-per-formatore': 'formazione-per-formatore',
   'formazione-dirigente': 'formazione-dirigente',
   'coordinatori-cantieri-cse-csp': 'coordinatori-cantieri-cse-csp',
+  // Due chiavi, stesso slug: la variante da 16 ore si chiama «PES/PAV/PEI lavori elettrici sotto tensione» (famiglia: «PES/PAV/PEI lavori elettrici»),
+  // quella da 12 ore in prossimità resta «PES/PAV lavori elettrici in prossimità» (senza PEI) e dà la chiave storica. Lo slug non cambia.
+  'pes-pav-pei-lavori-elettrici': 'pes-pav-lavori-elettrici',
   'pes-pav-lavori-elettrici': 'pes-pav-lavori-elettrici',
   'lavori-in-quota': 'lavori-in-quota',
   'dpi-3-categoria': 'dpi-3-categoria',
