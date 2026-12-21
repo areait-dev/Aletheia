@@ -16,6 +16,7 @@ import { getCalendario, prossimaEdizione as trovaProssimaEdizione, soloFuture, o
 import { dataEstesa, riconosciVariante } from '../../lib/parametri-scheda';
 import { descrizioneScheda, titoloScheda } from '../../lib/seo-schede';
 import { OG_IMAGE_DEFAULT, urlAssoluto } from '../../lib/seo';
+import { SEO_SCHEDE_MANUALI } from '../../data/seo-schede-manuali';
 import Link from 'next/link';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { getCoursesRaw } from '../../lib/wp-corsi';
@@ -1340,7 +1341,8 @@ function seoScheda(famiglia, edizioni, testiWp = {}) {
     cta: famiglia.enrollOnly ? 'iscrizione' : /Finanziato|Gratuito/i.test(prezzoLabel) ? 'informazioni' : 'preventivo',
     nomeBreve: NOME_BREVE_SEO[famiglia.slug],
   };
-  const descrizione = descrizioneScheda(dati);
+  const manuale = SEO_SCHEDE_MANUALI[famiglia.slug]; // title/description scritti a mano (data/seo-schede-manuali.js): hanno la precedenza
+  const descrizione = manuale?.description || descrizioneScheda(dati);
   const percorso = `/corsi/${famiglia.slug}`;
   const immagine = famiglia.image ? urlAssoluto(famiglia.image) : OG_IMAGE_DEFAULT;
   const corso = {
@@ -1373,7 +1375,7 @@ function seoScheda(famiglia, edizioni, testiWp = {}) {
         }
       : {}),
   };
-  return { title: titoloScheda(famiglia.titolo), description: descrizione, image: immagine, jsonLd: [corso] };
+  return { title: manuale?.title || titoloScheda(famiglia.titolo), description: descrizione, image: immagine, jsonLd: [corso] };
 }
 
 /* Catalogo: WordPress se WP_URL è impostato, altrimenti dati locali (vedi lib/wp-corsi.ts). */

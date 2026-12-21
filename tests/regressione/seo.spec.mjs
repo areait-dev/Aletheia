@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 import * as cheerio from 'cheerio';
 import { urls } from './util.mjs';
 import { ALL_NEWS } from '../../lib/newsData.js';
+import { SEO_SCHEDE_MANUALI as MANUALI } from '../../data/seo-schede-manuali.js';
 
 const BASE = 'https://www.aletheiasrl.it';
 const PAGINE = urls.map((u) => u.url).filter((u) => !u.includes('?') && u !== '/url-inesistente-404');
@@ -32,7 +33,10 @@ test('ogni pagina ha canonical assoluto verso sé stessa, og:url uguale e metada
     const titolo = $('title').first().text();
     // eccezione voluta: le news con `titoloSeo` hanno il titolo breve (sotto i 60 caratteri) senza suffisso
     const conTitoloSeo = TITOLI_SEO[url];
-    if (conTitoloSeo ? titolo !== conTitoloSeo || titolo.length >= 60 : !/ - Alètheia Srl$/.test(titolo)) errori.push(`${url}: titolo "${titolo}"`);
+    // eccezione voluta: le schede con title scritto a mano (data/seo-schede-manuali.js) hanno "| Alètheia" e restano sotto i 60 caratteri
+    const manuale = MANUALI[url.replace('/corsi/', '')];
+    if (manuale) { if (titolo !== manuale.title || titolo.length >= 60 || desc !== manuale.description) errori.push(`${url}: scheda manuale diversa: "${titolo}"`); }
+    else if (conTitoloSeo ? titolo !== conTitoloSeo || titolo.length >= 60 : !/ - Alètheia Srl$/.test(titolo)) errori.push(`${url}: titolo "${titolo}"`);
     if ($('title').length !== 1) errori.push(`${url}: ${$('title').length} tag title`);
     if ($('meta[property="og:title"]').attr('content') !== titolo) errori.push(`${url}: og:title diverso dal title`);
     if ($('meta[property="og:description"]').attr('content') !== desc) errori.push(`${url}: og:description diversa`);
@@ -79,6 +83,12 @@ test('schede corso: titolo "Corso ... a Vittoria (RG) - Alètheia Srl" se resta 
   for (const url of schede) {
     const $ = await leggi(request, url);
     const titolo = $('title').first().text();
+    const manuale = MANUALI[url.replace('/corsi/', '')];
+    if (manuale) {
+      const c = jsonLd($).find((d) => tipo(d, 'Course'));
+      if (titolo !== manuale.title || c?.description !== manuale.description) errori.push(`${url}: scheda manuale non coerente con il Course: ${titolo}`);
+      continue;
+    }
     const base = titolo.replace(/ a Vittoria \(RG\)(?= - Alètheia Srl$)/, '').replace(/ - Alètheia Srl$/, '');
     if (!/^Corso /.test(titolo)) errori.push(`${url}: titolo senza "Corso": ${titolo}`);
     const conLuogo = `${base} a Vittoria (RG) - Alètheia Srl`;

@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso PES/PAV lavori elettrici a Vittoria (RG) - Alètheia Srl",
+  "title": "Corso PES PAV PEI a Vittoria (RG) | Alètheia",
   "description": [
-    "Corso PES/PAV lavori elettrici a Vittoria (RG): da 12 a 16 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+    "Corso PES, PAV, PEI per lavori elettrici (CEI 11-27) a Vittoria (RG): 16 ore, 4 di teoria e 12 di pratica, in aula. Richiedi quota e date senza impegno."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso PES/PAV lavori elettrici a Vittoria (RG) - Alètheia Srl"
+      "Corso PES PAV PEI a Vittoria (RG) | Alètheia"
     ],
     "og:description": [
-      "Corso PES/PAV lavori elettrici a Vittoria (RG): da 12 a 16 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso PES, PAV, PEI per lavori elettrici (CEI 11-27) a Vittoria (RG): 16 ore, 4 di teoria e 12 di pratica, in aula. Richiedi quota e date senza impegno."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/pes-pav.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso PES/PAV lavori elettrici a Vittoria (RG) - Alètheia Srl"
+      "Corso PES PAV PEI a Vittoria (RG) | Alètheia"
     ],
     "twitter:description": [
-      "Corso PES/PAV lavori elettrici a Vittoria (RG): da 12 a 16 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso PES, PAV, PEI per lavori elettrici (CEI 11-27) a Vittoria (RG): 16 ore, 4 di teoria e 12 di pratica, in aula. Richiedi quota e date senza impegno."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/pes-pav.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/pes-pav-lavori-elettrici#corso",
       "name": "PES/PAV lavori elettrici",
-      "description": "Corso PES/PAV lavori elettrici a Vittoria (RG): da 12 a 16 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno.",
+      "description": "Corso PES, PAV, PEI per lavori elettrici (CEI 11-27) a Vittoria (RG): 16 ore, 4 di teoria e 12 di pratica, in aula. Richiedi quota e date senza impegno.",
       "url": "https://www.aletheiasrl.it/corsi/pes-pav-lavori-elettrici",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/pes-pav.jpg",

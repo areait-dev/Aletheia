@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso Coordinatori cantieri CSE/CSP - Alètheia Srl",
+  "title": "Corso coordinatori sicurezza cantieri CSE CSP | Alètheia",
   "description": [
-    "Corso Coordinatori cantieri CSE/CSP a Vittoria (RG): 120 ore, in aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+    "Corso per coordinatori della sicurezza in progettazione ed esecuzione (CSP/CSE): 120 ore in aula virtuale, aggiornamento da 40 ore. Richiedi quota e date."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso Coordinatori cantieri CSE/CSP - Alètheia Srl"
+      "Corso coordinatori sicurezza cantieri CSE CSP | Alètheia"
     ],
     "og:description": [
-      "Corso Coordinatori cantieri CSE/CSP a Vittoria (RG): 120 ore, in aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso per coordinatori della sicurezza in progettazione ed esecuzione (CSP/CSE): 120 ore in aula virtuale, aggiornamento da 40 ore. Richiedi quota e date."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/coordinatori-cantieri.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso Coordinatori cantieri CSE/CSP - Alètheia Srl"
+      "Corso coordinatori sicurezza cantieri CSE CSP | Alètheia"
     ],
     "twitter:description": [
-      "Corso Coordinatori cantieri CSE/CSP a Vittoria (RG): 120 ore, in aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso per coordinatori della sicurezza in progettazione ed esecuzione (CSP/CSE): 120 ore in aula virtuale, aggiornamento da 40 ore. Richiedi quota e date."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/coordinatori-cantieri.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/coordinatori-cantieri-cse-csp#corso",
       "name": "Coordinatori cantieri CSE/CSP",
-      "description": "Corso Coordinatori cantieri CSE/CSP a Vittoria (RG): 120 ore, in aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno.",
+      "description": "Corso per coordinatori della sicurezza in progettazione ed esecuzione (CSP/CSE): 120 ore in aula virtuale, aggiornamento da 40 ore. Richiedi quota e date.",
       "url": "https://www.aletheiasrl.it/corsi/coordinatori-cantieri-cse-csp",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/coordinatori-cantieri.jpg",

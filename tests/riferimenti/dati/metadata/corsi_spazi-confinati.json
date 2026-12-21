@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso Spazi confinati a Vittoria (RG) - Alètheia Srl",
+  "title": "Corso spazi confinati a Vittoria (RG) | Alètheia",
   "description": [
-    "Corso Spazi confinati a Vittoria (RG): 12 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+    "Corso per lavoratori in ambienti sospetti di inquinamento o confinati (D.P.R. 177/2011): 12 ore in aula, aggiornamento da 4 ore ogni 5 anni. Richiedi quota."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso Spazi confinati a Vittoria (RG) - Alètheia Srl"
+      "Corso spazi confinati a Vittoria (RG) | Alètheia"
     ],
     "og:description": [
-      "Corso Spazi confinati a Vittoria (RG): 12 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+      "Corso per lavoratori in ambienti sospetti di inquinamento o confinati (D.P.R. 177/2011): 12 ore in aula, aggiornamento da 4 ore ogni 5 anni. Richiedi quota."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/spazi-confinati.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso Spazi confinati a Vittoria (RG) - Alètheia Srl"
+      "Corso spazi confinati a Vittoria (RG) | Alètheia"
     ],
     "twitter:description": [
-      "Corso Spazi confinati a Vittoria (RG): 12 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+      "Corso per lavoratori in ambienti sospetti di inquinamento o confinati (D.P.R. 177/2011): 12 ore in aula, aggiornamento da 4 ore ogni 5 anni. Richiedi quota."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/spazi-confinati.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/spazi-confinati#corso",
       "name": "Spazi confinati",
-      "description": "Corso Spazi confinati a Vittoria (RG): 12 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato.",
+      "description": "Corso per lavoratori in ambienti sospetti di inquinamento o confinati (D.P.R. 177/2011): 12 ore in aula, aggiornamento da 4 ore ogni 5 anni. Richiedi quota.",
       "url": "https://www.aletheiasrl.it/corsi/spazi-confinati",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/spazi-confinati.jpg",
