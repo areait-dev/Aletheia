@@ -621,7 +621,7 @@ Pagine temporanee `/diagnostica`, `/diagnostica-b` (meta viewport senza `initial
 ### 1. E-learning
 - La piattaforma è su `https://corsi.aletheiasrl.it/elearning2/` (verificato il 16/12: pagina e login rispondono 200). L'indirizzo è in un solo punto, `ELEARNING_URL` in `data/site-options.js`; i vecchi `/elearning2/...` fanno 301 allo stesso percorso (`next.config.js`). Test: `elearning.spec.mjs`. Il ramo `elearning-sottodominio` è superato.
 - Con `WP_URL` attivo il campo `header_elearning` di WordPress prevale sul valore locale.
-- **Aperto:** `/elearning3/` (corso ICDL, linkato dal vecchio sito) non è stata trovata su `corsi.aletheiasrl.it` (403 sulla cartella, 404 sul login): chiedere al tecnico. Il sito nuovo non la linka e non la reindirizza.
+- **Chiuso (21/12/2026):** `/elearning3/` (corso ICDL del vecchio sito) non esiste più e non ha un sostituto: risponde 410 Gone, in un solo passaggio e con qualunque sottopercorso o parametro (`proxy.ts`). Nessun redirect né alla home né a `/elearning2/`. Nessun link interno la usa. Test: `gone-410.spec.mjs`.
 
 ### 2. Record DNS attuali da conservare TUTTI nella nuova configurazione
 Rilevati il 13/11 con una query al DNS pubblico (resolver 8.8.8.8). **Non è l'elenco completo:** da fuori non si vedono i nomi sconosciuti, i selettori DKIM non provati, i record di verifica (Google, Microsoft, ecc.) e le voci SRV. **L'elenco autoritativo è l'esportazione della zona dal pannello DNS** (name server `dns.technorail.com`, `dns2.technorail.com`, `dns3.arubadns.net`, `dns4.arubadns.cz`): chiederla al tecnico PRIMA di cambiare qualunque cosa e confrontarla con questa tabella.
