@@ -15,7 +15,7 @@ module.exports = {
     'livello-1': {
       titolo: "Corso Addetti alla Conduzione di Carriponte Pensile/Cabina",
       durataOre: 11,
-      modalita: ["Aula","Aula virtuale (solo parte teorica)"],
+      modalita: ["Aula"],
       validita: "Aggiornamento ogni 5 anni",
       attestato: "Attestato valido in tutta Italia",
       partecipantiMax: 25, partecipantiPraticaMax: 6, // Decreto Attrezzature: 25 teoria in aula, 6 pratica
@@ -31,7 +31,7 @@ Il corso forma gli operatori a condurre in sicurezza il carroponte con comando p
 
 Il percorso formativo include tecniche operative per la movimentazione carichi in sicurezza, con particolare attenzione alla valutazione della portata, alla scelta delle imbracature e alla gestione delle manovre in spazi ristretti.
 
-Il corso è erogabile in aula presso la sede Alètheia di Vittoria (RG) o direttamente in azienda (di norma per gruppi di circa 8 dipendenti, con valutazione caso per caso). La parte teorica è disponibile anche in aula virtuale. La prova pratica deve essere svolta obbligatoriamente in presenza.`,
+Il corso è erogabile in aula presso la sede Alètheia di Vittoria (RG) o direttamente in azienda (di norma per gruppi di circa 8 dipendenti, con valutazione caso per caso). Il corso si svolge interamente in presenza, teoria e prova pratica: per i corsi sulle attrezzature di cui all'art. 73, comma 5, del D.Lgs. 81/2008 l'Accordo Stato-Regioni del 17 aprile 2025 non consente né la videoconferenza né l'e-learning.`,
 
       aChiERivolto: [
         "Lavoratori che utilizzano carriponte e gru a cavalletto con comando pensile o radiocomando",

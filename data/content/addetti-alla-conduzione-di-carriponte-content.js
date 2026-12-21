@@ -8,7 +8,7 @@ module.exports = {
     'livello-1': {
       titolo: 'Corso Addetti alla Conduzione di Carriponte',
       durataOre: 10,
-      modalita: ['Aula', 'Aula virtuale (solo parte teorica)'],
+      modalita: ['Aula'],
       validita: 'Aggiornamento ogni 5 anni',
       attestato: 'Attestato valido in tutta Italia',
       partecipantiMax: 25, partecipantiPraticaMax: 6, // Decreto Attrezzature: 25 teoria in aula, 6 pratica
