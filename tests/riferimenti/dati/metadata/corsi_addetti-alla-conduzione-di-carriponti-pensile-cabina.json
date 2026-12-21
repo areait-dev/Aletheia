@@ -5,7 +5,7 @@
   "classeBody": null,
   "title": "Corso Addetti alla conduzione di carriponte pensile/cabina - Alètheia Srl",
   "description": [
-    "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula e aula virtuale. Richiedi quota e date. Ente accreditato."
+    "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date."
   ],
   "robots": [],
   "googleVerification": [
@@ -31,7 +31,7 @@
       "Corso Addetti alla conduzione di carriponte pensile/cabina - Alètheia Srl"
     ],
     "og:description": [
-      "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula e aula virtuale. Richiedi quota e date. Ente accreditato."
+      "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/carroponte.jpg"
@@ -51,7 +51,7 @@
       "Corso Addetti alla conduzione di carriponte pensile/cabina - Alètheia Srl"
     ],
     "twitter:description": [
-      "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula e aula virtuale. Richiedi quota e date. Ente accreditato."
+      "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/carroponte.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/addetti-alla-conduzione-di-carriponti-pensile-cabina#corso",
       "name": "Addetti alla conduzione di carriponte pensile/cabina",
-      "description": "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula e aula virtuale. Richiedi quota e date. Ente accreditato.",
+      "description": "Corso Addetti alla conduzione di carriponte pensile/cabina a Vittoria (RG): 11 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date.",
       "url": "https://www.aletheiasrl.it/corsi/addetti-alla-conduzione-di-carriponti-pensile-cabina",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/carroponte.jpg",
@@ -212,8 +212,8 @@
     "Addetti alla conduzione di carriponte pensile/cabina"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 5039,
-  "testoSha1": "4a6eccb6437cee7bfac2c580fd973c1b85f468b2",
+  "testoLunghezza": 5085,
+  "testoSha1": "af2850eb87afa22339b5c809128bcc3a31189d8e",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",

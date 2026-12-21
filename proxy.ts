@@ -23,7 +23,7 @@ const GONE = /^\/(elearning3(\/.*)?|images\/corsi\/eserciziario\.pdf)$/i;
  * Le pagine valide senza quella query non sono toccate. NON si bloccano in robots.txt: Google deve poter leggere il 410.
  * Le regole 301 di lib/redirect-vecchio-sito.js saltano queste richieste (missing/esclusione), così il 410 è un solo passaggio.
  */
-const MAILTO = /^\/(index\.php\/)?component\/mailto(\/.*)?$/i;
+const MAILTO = /^\/index\.php\/component\/mailto(\/.*)?$/i;
 
 const gone = () => new NextResponse('410 Gone: questa risorsa non esiste più.', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
 
@@ -54,7 +54,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/corsi', '/all-courses', '/elearning3/:path*', '/images/corsi/Eserciziario.pdf',
-    '/component/mailto', '/component/mailto/:path*', '/index.php/component/mailto', '/index.php/component/mailto/:path*',
+    '/index.php/component/mailto', '/index.php/component/mailto/:path*',
     { source: '/:path*', has: [{ type: 'query', key: 'format', value: 'feed' }] },
   ],
 };

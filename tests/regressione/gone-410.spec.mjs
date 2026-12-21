@@ -25,7 +25,7 @@ test('/elearning2/ non cambia: 301 alla piattaforma @rapido', async ({ request }
 const joomlaResidui = [
   '/index.php/component/mailto/?tmpl=component&template=iteach&link=abc123',
   '/index.php/component/mailto/?tmpl=component&template=protostar&link=abc',
-  '/index.php/component/mailto', '/component/mailto/?tmpl=component',
+  '/index.php/component/mailto',
   '/index.php/chi-siamo?format=feed', '/index.php/chi-siamo?format=feed&type=rss', '/index.php/chi-siamo?format=feed&type=atom',
   '/index.php/itemlist/category/12-news?format=feed&type=rss', '/itemlist/category/12-news?format=feed&type=atom',
   '/index.php?page=corsi1a&format=feed&type=rss', '/?format=feed&type=rss', '/corsi?format=feed', '/news/?format=feed',

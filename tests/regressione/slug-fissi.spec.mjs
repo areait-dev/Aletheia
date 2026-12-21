@@ -17,8 +17,11 @@ test('slug fissi: ogni famiglia ha uno slug nella mappa e ogni voce della mappa 
   const blocco = sorgente.match(/const SLUG_FAMIGLIE = \{([\s\S]*?)\n\};/)[1];
   const valoriMappa = [...blocco.matchAll(/^\s*'[^']+': '([^']+)',/gm)].map((m) => m[1]).sort();
   const slugFamiglie = famiglie().map((f) => f.slug).sort();
-  expect(valoriMappa).toEqual(slugFamiglie);
-  expect(new Set(valoriMappa).size).toBe(valoriMappa.length); // nessuno slug assegnato a due famiglie
+  // Due chiavi possono dare lo stesso slug solo se un titolo di variante è stato ritoccato (PES/PAV/PEI sotto tensione e PES/PAV in prossimità):
+  // la famiglia è una sola, quindi l'elenco degli slug distinti deve coincidere con quello delle famiglie.
+  expect([...new Set(valoriMappa)].sort()).toEqual(slugFamiglie);
+  const doppi = valoriMappa.filter((v, i) => valoriMappa.indexOf(v) !== i);
+  expect(doppi).toEqual(['pes-pav-lavori-elettrici']); // l'unico slug con due chiavi, per scelta documentata in courseFamilies.js
 });
 
 test('slug fissi: ritoccare il titolo di una famiglia non cambia il suo URL, la build fallisce con un errore chiaro @rapido', () => {

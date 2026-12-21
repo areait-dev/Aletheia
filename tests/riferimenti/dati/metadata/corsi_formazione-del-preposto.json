@@ -5,7 +5,7 @@
   "classeBody": null,
   "title": "Corso preposto 12 ore art. 19 D.Lgs. 81/08 | Alètheia",
   "description": [
-    "Corso di formazione per preposti a Vittoria (RG): 12 ore, aggiornamento biennale di 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
+    "Corso preposti a Vittoria (RG): 12 ore, aggiornamento biennale, minimo 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
   ],
   "robots": [],
   "googleVerification": [
@@ -31,7 +31,7 @@
       "Corso preposto 12 ore art. 19 D.Lgs. 81/08 | Alètheia"
     ],
     "og:description": [
-      "Corso di formazione per preposti a Vittoria (RG): 12 ore, aggiornamento biennale di 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
+      "Corso preposti a Vittoria (RG): 12 ore, aggiornamento biennale, minimo 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/preposto.jpg"
@@ -51,7 +51,7 @@
       "Corso preposto 12 ore art. 19 D.Lgs. 81/08 | Alètheia"
     ],
     "twitter:description": [
-      "Corso di formazione per preposti a Vittoria (RG): 12 ore, aggiornamento biennale di 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
+      "Corso preposti a Vittoria (RG): 12 ore, aggiornamento biennale, minimo 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/preposto.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/formazione-del-preposto#corso",
       "name": "Formazione del preposto",
-      "description": "Corso di formazione per preposti a Vittoria (RG): 12 ore, aggiornamento biennale di 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date.",
+      "description": "Corso preposti a Vittoria (RG): 12 ore, aggiornamento biennale, minimo 6 ore (Accordo Stato-Regioni del 17 aprile 2025). Richiedi quota e date.",
       "url": "https://www.aletheiasrl.it/corsi/formazione-del-preposto",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/preposto.jpg",
@@ -265,8 +265,8 @@
     "Formazione del preposto"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 5222,
-  "testoSha1": "f305a8338df2164dcff6fd484e008a0ad726a72b",
+  "testoLunghezza": 5303,
+  "testoSha1": "c22a89783c89ceaf4fb19c95f4ee6a453a515cbe",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",

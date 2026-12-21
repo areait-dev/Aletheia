@@ -189,7 +189,7 @@
       "@context": "https://schema.org",
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/pes-pav-lavori-elettrici#corso",
-      "name": "PES/PAV lavori elettrici",
+      "name": "PES/PAV/PEI lavori elettrici",
       "description": "Corso PES, PAV, PEI per lavori elettrici (CEI 11-27) a Vittoria (RG): 16 ore, 4 di teoria e 12 di pratica, in aula. Richiedi quota e date senza impegno.",
       "url": "https://www.aletheiasrl.it/corsi/pes-pav-lavori-elettrici",
       "inLanguage": "it",
@@ -209,11 +209,11 @@
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
   ],
   "h1": [
-    "PES/PAV lavori elettrici"
+    "PES/PAV/PEI lavori elettrici"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 4494,
-  "testoSha1": "3ae38c8dd5b7b7759e85b5be7cae182a693cf5e7",
+  "testoLunghezza": 4502,
+  "testoSha1": "13612fc6b367e3e792c58c48c45131deabf6ff69",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
@@ -247,7 +247,7 @@
     "/news",
     "/privacy-cookie",
     "/reclami-proposte",
-    "/richiedi-preventivo?corso=PES%2FPAV%20lavori%20elettrici%20-%20Sotto%20tensione%20(16%20ore)",
+    "/richiedi-preventivo?corso=PES%2FPAV%2FPEI%20lavori%20elettrici%20-%20Sotto%20tensione%20(16%20ore)",
     "https://corsi.aletheiasrl.it/elearning2/",
     "https://www.facebook.com/aletheiasrl.it/?locale=it_IT",
     "https://www.instagram.com/aletheiasrl/",
