@@ -445,6 +445,8 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                     src={article.image}
                     alt={article.title}
                     fill
+                    // È l'elemento LCP dell'articolo (misurato): caricamento immediato, fetchpriority alta e preload nel <head>, solo per questa immagine.
+                    preload
                     sizes="(max-width: 1024px) 100vw, 700px"
                     style={{ objectFit: 'cover' }}
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
