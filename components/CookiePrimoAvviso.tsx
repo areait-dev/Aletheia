@@ -80,7 +80,7 @@ export function PulsantiPrimoAvviso({ onAccetta, onRifiuta, onPersonalizza }: Ge
  */
 export function PrimoAvvisoServer({ modale }: { modale: boolean }): ReactNode {
   return (
-    <div id="cookie-ssr">
+    <div id="cookie-ssr" data-nosnippet>
       <div className={classiContenitoreCookie(modale)}>
         <div
           role="dialog"
