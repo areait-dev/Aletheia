@@ -17,7 +17,9 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     // Default: light mode al primo accesso. L'utente può poi scegliere dark,
     // e la scelta viene ricordata tramite localStorage.
-    const stored = localStorage.getItem('theme');
+    // localStorage può lanciare un'eccezione (archiviazione bloccata dal browser): senza try/catch l'idratazione si fermava e tutto il sito restava inerte.
+    let stored = null;
+    try { stored = localStorage.getItem('theme'); } catch { /* si resta sul tema chiaro */ }
     const initial = stored === 'dark' ? 'dark' : 'light';
 
     setTheme(initial);
@@ -27,7 +29,7 @@ export function ThemeProvider({ children }) {
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+    try { localStorage.setItem('theme', newTheme); } catch { /* la scelta vale solo per questa visita */ }
     applyTheme(newTheme);
   };
 
