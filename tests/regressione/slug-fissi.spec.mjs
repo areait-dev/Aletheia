@@ -61,3 +61,22 @@ test('slug fissi: titolo ritoccato + chiave spostata nella mappa = stesso URL, s
   expect(dopo.id).toBe('lavori-in-quota');
   expect(dopo.varianti.map((v) => v.slug)).toEqual(prima.varianti.map((v) => v.slug));
 });
+
+// Compatibilità con WordPress durante la pubblicazione: il titolo del corso elettrico in WordPress cambia DOPO il deploy del codice. Il sito deve
+// compilare (e dare lo stesso indirizzo e le stesse due varianti) con il titolo VECCHIO e con quello NUOVO, e lo stesso vale se si torna indietro.
+test('slug fissi: corso elettrico con titolo WordPress vecchio e nuovo = stesso URL, stesse varianti @rapido', () => {
+  const con = (titolo) => {
+    const copia = JSON.parse(JSON.stringify(coursesData));
+    for (const c of copia) if (c.slug === 'pes-pav-lavori-elettrici-sotto-tensione') c.title = titolo;
+    const fam = buildCourseFamilies(copia, {}, { quiet: true }).find((f) => f.slug === 'pes-pav-lavori-elettrici');
+    return { slug: fam.slug, titolo: fam.titolo, varianti: fam.varianti.map((v) => v.slug) };
+  };
+  const vecchio = con('PES/PAV lavori elettrici sotto tensione');
+  const nuovo = con('PES/PAV/PEI lavori elettrici sotto tensione');
+  expect(vecchio.titolo).toBe('PES/PAV lavori elettrici');
+  expect(nuovo.titolo).toBe('PES/PAV/PEI lavori elettrici');
+  expect(vecchio.slug).toBe('pes-pav-lavori-elettrici');
+  expect(nuovo.slug).toBe(vecchio.slug);
+  expect(nuovo.varianti).toEqual(vecchio.varianti);
+  expect(nuovo.varianti).toEqual(['pes-pav-lavori-elettrici-sotto-tensione', 'pes-pav-lavori-elettrici-in-prossimita']);
+});

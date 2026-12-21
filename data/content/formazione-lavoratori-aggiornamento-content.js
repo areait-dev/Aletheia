@@ -4,8 +4,6 @@
 // 'livello-5' - vedi editorialLivelloKey in pages/corsi/[slug].js e il commento in
 // formazione-lavoratori-content.js.
 
-const FAQ_ART_36_37 = require('./faq-art-36-37');
-
 module.exports = {
   'livello-5': {
     titolo: 'Aggiornamento Formazione Generale e Specifica dei Lavoratori',
@@ -49,7 +47,7 @@ Il corso è disponibile in aula presso la sede Alètheia di Vittoria (RG), in au
       { domanda: 'Vale per tutti i livelli di rischio?', risposta: 'Sì, è generico e valido per tutti indipendentemente dal corso base seguito.' },
       { domanda: 'Posso farlo senza il corso base?', risposta: 'No, serve l\'attestato base: senza di esso va frequentato il percorso completo di formazione generale e specifica.' },
       { domanda: 'Si può fare in aula virtuale?', risposta: 'Sì, l\'aggiornamento è disponibile in aula, in aula virtuale e in e-learning. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' }
-    ].concat(FAQ_ART_36_37),
+    ],
 
     moduli: [
       {

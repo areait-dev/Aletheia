@@ -22,6 +22,7 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { getCoursesRaw } from '../../lib/wp-corsi';
 import { getTestiCorsi } from '../../lib/wp-testi-corso';
 import { testiDaAcf, unisciTesti } from '../../lib/testi-scheda';
+import { conFaqComuni } from '../../lib/faq-comuni';
 import { useLivePayload } from '../../lib/live-preview';
 import { isrOptions } from '../../lib/wp';
 import { buildCourseFamilies, resolveRelatedCourse } from '../../data/courseFamilies';
@@ -1549,7 +1550,8 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
   const testiDi = (tipo) => {
     const wp = testiWp[variantiLivello.find((v) => v.tipo === tipo)?.slug];
     const testi = live?.postType === 'corso' && wp?.id === live.postId ? testiDaAcf(live.acf) : wp?.testi;
-    const unito = unisciTesti(EDITORIAL_CONTENT[family.id]?.[tipo]?.[editorialLivelloKey], testi);
+    // Le FAQ comuni del codice (lib/faq-comuni.ts) si aggiungono dopo l'unione con WordPress: i testi di WordPress non le cancellano.
+    const unito = conFaqComuni(family.id, unisciTesti(EDITORIAL_CONTENT[family.id]?.[tipo]?.[editorialLivelloKey], testi));
     return unito && { descrizione: '', ...unito };
   };
   const contenutoDiretto = testiDi(varianteCorrente.tipo);

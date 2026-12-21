@@ -10,8 +10,6 @@
 // (stesso ordine delle 5 voci raw in data/coursesRaw.js), non semantiche - vedi editorialLivelloKey
 // in pages/corsi/[slug].js. Stesso pattern di trattori-agricoli-content.js.
 
-const FAQ_ART_36_37 = require('./faq-art-36-37');
-
 module.exports = {
   'formazione-dei-lavoratori': {
     'livello-1': {
@@ -51,7 +49,7 @@ La formazione generale può essere svolta in aula, in aula virtuale (videoconfer
         { domanda: 'Quanto dura?', risposta: '4 ore, suddivise in 2 moduli da 2 ore ciascuno.' },
         { domanda: 'Si può fare in e-learning o in aula virtuale?', risposta: 'Sì, la formazione generale è disponibile in aula, in aula virtuale e in e-learning. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' },
         { domanda: 'Ha una scadenza?', risposta: 'No, la parte generale non ha scadenza.' }
-      ].concat(FAQ_ART_36_37),
+      ],
 
       moduli: [
         { titolo: 'MODULO 1 - CONCETTI DI BASE', durataOre: 2, argomenti: ['Concetto di rischio', 'Concetto di danno', 'Prevenzione', 'Protezione'] },
@@ -102,7 +100,7 @@ Il corso è disponibile in tre modalità: in aula, in aula virtuale sincrona con
         { domanda: 'È disponibile in e-learning o aula virtuale?', risposta: 'Sì, è disponibile in tutte e tre le modalità: aula, aula virtuale ed e-learning. L\'e-learning non può essere usato da chi svolge mansioni a rischio medio o alto, anche se l\'azienda è a rischio basso. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' },
         { domanda: 'Serve l\'aggiornamento?', risposta: 'Sì, la parte specifica va aggiornata periodicamente con un corso di aggiornamento di 6 ore.' },
         { domanda: 'Che differenza c\'è tra i livelli di rischio?', risposta: 'La classificazione ATECO dell\'azienda determina la durata della formazione specifica: 4 ore per il rischio basso, 8 ore per il medio, 12 ore per l\'alto.' }
-      ].concat(FAQ_ART_36_37),
+      ],
 
       moduli: [
         { titolo: 'MODULO GENERALE', durataOre: 4, argomenti: ['Concetto di rischio, danno, prevenzione e protezione', 'Organizzazione della prevenzione aziendale'] },
@@ -153,7 +151,7 @@ Il corso è disponibile in aula e in aula virtuale sincrona con il docente; l'e-
         { domanda: 'Si può fare in e-learning?', risposta: 'No: per il rischio medio la formazione specifica si svolge solo in aula o in aula virtuale. Vale anche per chi lavora in un\'azienda a rischio basso ma svolge mansioni a rischio medio. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' },
         { domanda: 'Che differenza c\'è con il rischio basso?', risposta: 'Richiede il doppio delle ore di formazione specifica (8 ore contro 4) per la maggiore esposizione a macchine e movimentazione carichi.' },
         { domanda: 'Serve l\'aggiornamento?', risposta: 'Sì, è previsto un rinnovo periodico con un corso di aggiornamento di 6 ore.' }
-      ].concat(FAQ_ART_36_37),
+      ],
 
       moduli: [
         { titolo: 'MODULO GENERALE', durataOre: 4, argomenti: ['Concetto di rischio, danno, prevenzione e protezione', 'Organizzazione della prevenzione aziendale'] },
@@ -202,7 +200,7 @@ Il corso è disponibile in aula e in aula virtuale sincrona con il docente; l'e-
         { domanda: 'Si può fare in e-learning?', risposta: 'No: per il rischio alto la formazione specifica si svolge solo in aula o in aula virtuale. Vale anche per chi lavora in un\'azienda a rischio basso ma svolge mansioni a rischio alto. Le modalità indicate sono quelle che proponiamo attualmente: altre modalità sono possibili se consentite dalla normativa, contattaci per valutarle.' },
         { domanda: 'Che differenza c\'è con il rischio medio?', risposta: 'Richiede 12 ore di formazione specifica (contro le 8 del rischio medio) e affronta rischi complessi come cancerogeni e amianto.' },
         { domanda: 'Serve l\'aggiornamento?', risposta: 'Sì, è previsto un rinnovo periodico con un corso di aggiornamento di 6 ore.' }
-      ].concat(FAQ_ART_36_37),
+      ],
 
       moduli: [
         { titolo: 'MODULO GENERALE', durataOre: 4, argomenti: ['Concetto di rischio, danno, prevenzione e protezione', 'Organizzazione della prevenzione aziendale'] },
