@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/router';
 import CookiePreferenze from './CookiePreferenze';
+import { BottoneChiudiCookie, ETICHETTA_CHIUDI_PRIMO, PulsantiPrimoAvviso, TestoPrimoAvviso, classiContenitoreCookie, classiScatolaCookie } from './CookiePrimoAvviso';
 import { EVENTO_APRI_PREFERENZE, leggiConsenso, salvaConsenso } from '../lib/cookie-consenso';
 
 type Stato = 'chiuso' | 'banner' | 'preferenze';
@@ -29,10 +30,27 @@ export default function CookieConsent() {
   // Modale = il resto della pagina è inerte. Fa eccezione il solo primo avviso su /privacy-cookie.
   const modale = stato === 'preferenze' || (stato === 'banner' && pathname !== '/privacy-cookie');
 
-  useEffect(() => {
+  // useLayoutEffect (non useEffect): la finestra reale sostituisce la copia scritta dal server (#cookie-ssr, vedi pages/_document.js)
+  // nello stesso frame, senza lampeggi. Se prima dell'idratazione l'utente ha già cliccato (lo script iniziale ne ricorda il pulsante in
+  // window.__cookieClic), il clic si applica ora e non va perso. Il valore non si azzera: in sviluppo (Strict Mode) l'effetto gira due volte.
+  useLayoutEffect(() => {
     setMontato(true);
-    if (!leggiConsenso()) setStato('banner');
+    if (leggiConsenso()) return;
+    const clic = (window as unknown as { __cookieClic?: string }).__cookieClic;
+    if (clic === 'accetta' || clic === 'rifiuta' || clic === 'chiudi') {
+      // Rinviato di un tick: chi ascolta il consenso (Google Analytics, mappa) ha già registrato il proprio gestore.
+      const accetta = clic === 'accetta';
+      window.setTimeout(() => { if (!leggiConsenso()) salvaConsenso({ stats: accetta, embeds: accetta }); }, 0);
+      return;
+    }
+    if (clic === 'personalizza') { setHaScelta(false); setStats(false); setEmbeds(false); setStato('preferenze'); return; }
+    setStato('banner');
   }, []);
+
+  // Tolta la copia del server appena la finestra reale è nel DOM (o se non serve più perché il consenso c'è).
+  useLayoutEffect(() => {
+    if (montato) document.getElementById('cookie-ssr')?.remove();
+  }, [montato, stato]);
 
   // Apertura del pannello da «Gestisci preferenze cookie»: parte dai valori salvati (o da tutto spento).
   useEffect(() => {
@@ -107,10 +125,8 @@ export default function CookieConsent() {
   const inPreferenze = stato === 'preferenze';
   const titoloId = inPreferenze ? 'cookie-titolo-pref' : 'cookie-titolo';
 
-  const contenitore = modale
-    ? 'fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 bg-black/60'
-    : 'fixed inset-x-0 bottom-0 z-[10000] p-3 sm:p-4';
-  const scatola = 'relative w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark-card text-gray-900 dark:text-gray-50 shadow-2xl p-5 sm:p-8 outline-none';
+  const contenitore = classiContenitoreCookie(modale);
+  const scatola = classiScatolaCookie;
 
   return createPortal(
     <div className={contenitore}>
@@ -123,34 +139,13 @@ export default function CookieConsent() {
         tabIndex={-1}
         className={`${scatola} ${modale ? '' : 'mx-auto'}`}
       >
-        <button
-          type="button"
+        <BottoneChiudiCookie
           onClick={rifiuta}
-          aria-label={haScelta ? 'Chiudi senza modificare le preferenze' : 'Chiudi e continua con i soli cookie tecnici'}
-          className="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full text-gray-700 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10"
-        >
-          <i className="fas fa-xmark text-lg" aria-hidden="true" />
-        </button>
+          etichetta={haScelta ? 'Chiudi senza modificare le preferenze' : ETICHETTA_CHIUDI_PRIMO}
+        />
 
         {!inPreferenze ? (
-          <>
-            <h2 id="cookie-titolo" className="pr-12 text-xl font-bold">Cookie e privacy</h2>
-            <div id="cookie-testo" className="mt-3 space-y-3 text-sm text-gray-600 dark:text-gray-300">
-              <p>
-                Questo sito usa cookie tecnici, necessari al suo funzionamento. Con il tuo consenso usa anche Google Analytics
-                (statistiche di visita) e mostra contenuti di terze parti, come la mappa di Google Maps.
-              </p>
-              <p>
-                Puoi accettare tutto, rifiutare o scegliere categoria per categoria. Se chiudi con la X, o rifiuti, continui a
-                navigare con le sole impostazioni predefinite, cioè senza cookie diversi da quelli tecnici: il sito resta
-                interamente accessibile.
-              </p>
-              <p>
-                Puoi cambiare idea in ogni momento da «Gestisci preferenze cookie» nel piè di pagina. Tutti i dettagli sono nella{' '}
-                <a href="/privacy-cookie" className="font-bold underline text-primary-text dark:text-primary-on-dark">Privacy e Cookie Policy</a>.
-              </p>
-            </div>
-          </>
+          <TestoPrimoAvviso />
         ) : (
           <>
             <h2 id="cookie-titolo-pref" className="pr-12 text-xl font-bold">Preferenze cookie</h2>
@@ -162,20 +157,13 @@ export default function CookieConsent() {
           </>
         )}
 
-        {/* Tre pulsanti con la stessa evidenza (stesso stile, dimensione e peso): nessuna scelta è spinta più delle altre. */}
         <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
           {!inPreferenze ? (
-            <>
-              <button type="button" className="btn btn-outline btn-md sm:flex-1" onClick={() => scegli({ stats: true, embeds: true })}>Accetta tutti</button>
-              <button type="button" className="btn btn-outline btn-md sm:flex-1" onClick={rifiuta}>Rifiuta</button>
-              <button
-                type="button"
-                className="btn btn-outline btn-md sm:flex-1"
-                onClick={() => { setHaScelta(false); setStats(false); setEmbeds(false); setStato('preferenze'); }}
-              >
-                Personalizza
-              </button>
-            </>
+            <PulsantiPrimoAvviso
+              onAccetta={() => scegli({ stats: true, embeds: true })}
+              onRifiuta={rifiuta}
+              onPersonalizza={() => { setHaScelta(false); setStats(false); setEmbeds(false); setStato('preferenze'); }}
+            />
           ) : (
             <>
               <button type="button" className="btn btn-outline btn-md sm:flex-1" onClick={() => scegli({ stats: true, embeds: true })}>Accetta tutti</button>
