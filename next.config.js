@@ -155,7 +155,7 @@ const nextConfig = {
       ...buildAiutiDiStatoRedirects(),
       ...buildArchivioSpostatiRedirects(),
       // Stesso comportamento di prima per lo slash finale, escluso /index.php (gestito sopra) ed /elearning3 (410 in proxy.ts, senza salti). Identico alla regola interna di Next.
-      { source: '/:path((?!index\\.php|elearning3(?:/|$)).+)/', destination: '/:path', statusCode: 308 },
+      { source: '/:path((?!index\\.php|elearning3(?:/|$)).+)/', destination: '/:path', statusCode: 308, missing: [{ type: 'query', key: 'format', value: 'feed' }] },
     ];
   },
 };

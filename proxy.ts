@@ -16,9 +16,23 @@ import { DESTINAZIONE_CATEGORIA } from './data/categorie-corsi';
  */
 const GONE = /^\/(elearning3(\/.*)?|images\/corsi\/eserciziario\.pdf)$/i;
 
+/**
+ * Residui di Joomla che Search Console continua a mostrare, senza equivalente nel sito nuovo: 410 Gone.
+ * - /index.php/component/mailto/... (modulo «invia a un amico», con ?tmpl=component&template=...&link=...);
+ * - qualunque indirizzo con ?format=feed (feed RSS/Atom di Joomla/K2, anche &type=rss|atom, anche sotto /itemlist/category/...).
+ * Le pagine valide senza quella query non sono toccate. NON si bloccano in robots.txt: Google deve poter leggere il 410.
+ * Le regole 301 di lib/redirect-vecchio-sito.js saltano queste richieste (missing/esclusione), così il 410 è un solo passaggio.
+ */
+const MAILTO = /^\/(index\.php\/)?component\/mailto(\/.*)?$/i;
+
+const gone = () => new NextResponse('410 Gone: questa risorsa non esiste più.', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+
 export function proxy(request: NextRequest) {
   if (GONE.test(request.nextUrl.pathname)) {
-    return new NextResponse('410 Gone: questa risorsa non esiste più.', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+    return gone();
+  }
+  if (MAILTO.test(request.nextUrl.pathname) || request.nextUrl.searchParams.get('format') === 'feed') {
+    return gone();
   }
   const chiave = request.nextUrl.searchParams.get('categoria');
   const destinazione = chiave ? (DESTINAZIONE_CATEGORIA as Record<string, string>)[chiave] : undefined;
@@ -37,4 +51,10 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ['/corsi', '/all-courses', '/elearning3/:path*', '/images/corsi/Eserciziario.pdf'] };
+export const config = {
+  matcher: [
+    '/corsi', '/all-courses', '/elearning3/:path*', '/images/corsi/Eserciziario.pdf',
+    '/component/mailto', '/component/mailto/:path*', '/index.php/component/mailto', '/index.php/component/mailto/:path*',
+    { source: '/:path*', has: [{ type: 'query', key: 'format', value: 'feed' }] },
+  ],
+};
