@@ -4,14 +4,14 @@
 // corsi decreto attrezzature, 5 novembre 2026). Testi copiati SENZA modifiche.
 // ABBINAMENTO (da confermare): il documento si intitola "Carroponte" e cita "comando pensile, radiocomando e/o comando in cabina", e il
 // corso base abbinato dura 11 ore come "Addetti Alla Conduzione Di Carriponte Pensile/Cabina" (il corso "Carriponte" da 10 ore ha già i suoi testi).
-// MODALITA': ["In presenza"] ricavata dal testo ("si svolge esclusivamente in presenza presso la sede Alètheia di Vittoria (RG)").
+// MODALITA': ["Aula"] (come le altre schede in aula; il testo dice "si svolge esclusivamente in presenza presso la sede Alètheia di Vittoria (RG)").
 // DA CONFERMARE (non presenti nel documento, quindi non inseriti): validità del nuovo attestato, dicitura dell'attestato, partecipanti max.
 
 module.exports = {
   'livello-1': {
     titolo: "Aggiornamento Addetti alla Conduzione di Carriponte Pensile/Cabina",
     durataOre: 4,
-    modalita: ["In presenza"],
+    modalita: ["Aula"],
     prezzo: null,
 
     descrizione: `Il corso di aggiornamento per lavoratori addetti alla conduzione di carriponte, della durata di 4 ore, è rivolto agli operatori già in possesso dell'abilitazione e ha l'obiettivo di mantenere aggiornate le competenze necessarie per utilizzare l'attrezzatura in sicurezza, in conformità con l'art. 73 del D.Lgs. 81/2008 e con il nuovo Accordo Stato-Regioni del 17 aprile 2025.

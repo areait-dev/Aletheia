@@ -24,6 +24,8 @@ const SCHEDE = [
   ['/corsi/primo-soccorso-aziendale?livello=2', 'Primo soccorso aziendale', '12 ore', 'Aula · Aula virtuale (solo teoria)', ['obbligatorio ogni 3 anni'], ['della durata di 4 ore', 'della durata di 6 ore']],
   ['/corsi/addetti-alla-conduzione-di-carriponte', 'Addetti alla conduzione di carriponte', '10 ore', 'Aula', [], ['Aula virtuale']],
   ['/corsi/addetti-alla-conduzione-di-carriponti-pensile-cabina', 'Addetti alla conduzione di carriponte pensile/cabina', '11 ore', 'Aula', ['Il corso si svolge interamente in presenza'], ['Aula virtuale (solo parte teorica)', 'La parte teorica è disponibile anche in aula virtuale']],
+  // L'aggiornamento da 4 ore: modalità «Aula» come le altre schede in aula (prima «In presenza»; su WordPress cambia con lo script, 22 dic 2026).
+  ['/corsi/addetti-alla-conduzione-di-carriponti-pensile-cabina?tipo=aggiornamento', 'Addetti alla conduzione di carriponte pensile/cabina', '4 ore', 'Aula', [], ['In presenza ·', 'Aula virtuale']],
 ];
 
 for (const [url, h1, ore, modalita, presenti, assenti] of SCHEDE) {

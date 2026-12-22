@@ -15,6 +15,11 @@ import { buildCourseFamilies } from '../../data/courseFamilies';
 
 const MAX_PATHS = 300;
 const CONCURRENCY = 5;
+/** Attese (ms) prima di ogni nuovo tentativo su un percorso che non si è rigenerato; REVALIDATE_ATTESE_MS="0,0" nei test. */
+const attese = () => (process.env.REVALIDATE_ATTESE_MS ?? '1000,3000').split(',').filter((n) => n.trim() !== '').map((n) => Math.max(0, Number(n) || 0));
+
+/** Su Vercel la funzione ha il tempo per rigenerare decine di pagine e riprovare (il predefinito, 10 s, può interromperla a metà). */
+export const config = { maxDuration: 60 };
 const PATH_RE = /^\/[A-Za-z0-9\-._~/]*$/;
 /** Percorso interno ammesso: solo caratteri sicuri, niente "//" (protocol-relative) né segmenti "..". */
 const isValidPath = (p) => typeof p === 'string' && p.length <= 200 && PATH_RE.test(p) && !p.includes('//') && !p.includes('..');
@@ -22,11 +27,38 @@ const isValidPath = (p) => typeof p === 'string' && p.length <= 200 && PATH_RE.t
 /** WordPress segnala /corsi/<variante>, ma la pagina è quella del corso (famiglia): si rigenera quella. */
 async function paginaDelCorso(percorsi) {
   if (!percorsi.some((p) => String(p).startsWith('/corsi/'))) return percorsi;
-  const famiglie = buildCourseFamilies(await getCoursesRaw(), {}, { quiet: true });
+  let famiglie;
+  try {
+    famiglie = buildCourseFamilies(await getCoursesRaw(), {}, { quiet: true });
+  } catch (err) {
+    // Catalogo non leggibile (WordPress irraggiungibile, titolo senza slug fissato): si rigenerano i percorsi come sono arrivati e si segnala.
+    console.warn(`[revalidate] conversione delle varianti nelle schede di famiglia non riuscita: ${err.message}`);
+    return percorsi;
+  }
   return percorsi.map((p) => {
     const fam = famiglie.find((f) => f.varianti.some((v) => `/corsi/${v.slug}` === p));
     return fam ? `/corsi/${fam.slug}` : p;
   });
+}
+
+/** Le schede dei corsi per prime: sono ciò che il salvataggio vuole aggiornare; le pagine di elenco vengono dopo. */
+const schedeAlPrimoPosto = (percorsi) => [...percorsi.filter((p) => p.startsWith('/corsi/')), ...percorsi.filter((p) => !p.startsWith('/corsi/'))];
+
+const attendi = (ms) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
+
+/** Rigenera un gruppo di percorsi, CONCURRENCY alla volta. Restituisce { riusciti, falliti: [{ path, error }] }. */
+async function rigenera(res, percorsi) {
+  const riusciti = [];
+  const falliti = [];
+  for (let i = 0; i < percorsi.length; i += CONCURRENCY) {
+    const chunk = percorsi.slice(i, i + CONCURRENCY);
+    const risultati = await Promise.allSettled(chunk.map((p) => res.revalidate(p)));
+    risultati.forEach((r, j) => {
+      if (r.status === 'fulfilled') riusciti.push(chunk[j]);
+      else falliti.push({ path: chunk[j], error: String(r.reason?.message || r.reason) });
+    });
+  }
+  return { riusciti, falliti };
 }
 
 async function allPaths() {
@@ -62,18 +94,23 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Servono "paths" (array) oppure "scope": "all"' });
   }
 
-  const paths = [...new Set(await paginaDelCorso(requested.filter(isValidPath)))].slice(0, MAX_PATHS);
-  const revalidated = [];
-  const failed = [];
-
-  for (let i = 0; i < paths.length; i += CONCURRENCY) {
-    const chunk = paths.slice(i, i + CONCURRENCY);
-    const results = await Promise.allSettled(chunk.map((p) => res.revalidate(p)));
-    results.forEach((r, j) => {
-      if (r.status === 'fulfilled') revalidated.push(chunk[j]);
-      else failed.push({ path: chunk[j], error: String(r.reason?.message || r.reason) });
-    });
+  const paths = schedeAlPrimoPosto([...new Set(await paginaDelCorso(requested.filter(isValidPath)))]).slice(0, MAX_PATHS);
+  const inizio = Date.now();
+  const tentativi = {}; // percorso → numero di tentativi, solo per quelli che ne hanno avuti più di uno
+  const { riusciti, falliti: primiFalliti } = await rigenera(res, paths);
+  const revalidated = [...riusciti];
+  let failed = primiFalliti;
+  // Nuovi tentativi: un percorso che non si è rigenerato (pagina occupata, WordPress lento) si riprova dopo una breve attesa.
+  const pause = attese();
+  for (let giro = 0; giro < pause.length && failed.length > 0; giro++) {
+    await attendi(pause[giro]);
+    const ancora = await rigenera(res, failed.map((f) => f.path));
+    for (const f of failed) tentativi[f.path] = giro + 2;
+    revalidated.push(...ancora.riusciti);
+    failed = ancora.falliti;
   }
+  // Una riga nei log di Vercel per ogni chiamata: cosa è stato chiesto, cosa si è rigenerato, cosa no.
+  console.log('[revalidate]', JSON.stringify({ richiesti: paths.length, prima: paths[0], rigenerati: revalidated.length, falliti: failed, ripetuti: tentativi, ms: Date.now() - inizio }));
 
-  return res.status(200).json({ revalidated, failed });
+  return res.status(200).json({ revalidated, failed, ...(Object.keys(tentativi).length ? { retried: tentativi } : {}) });
 }

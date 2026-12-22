@@ -26,3 +26,7 @@ Quindi i riferimenti delle pagine **news** e dei corsi vengono da WordPress (sna
 3. Controllare il file prima di committarlo: nessun segreto, e-mail o telefono che non siano quelli pubblici del sito, nessuna bozza (`"status":"publish"` ovunque).
 4. Quando le correzioni dei corsi sono state pubblicate su WordPress, si rifà lo snapshot e si cancella `wp-correzioni-corsi.json` (e `--piano` in `tests/regressione/wp-snapshot.mjs`).
 5. Se cambiano i riferimenti, si rigenerano con `AGGIORNA_RIFERIMENTI=1` solo dopo l'ok.
+
+### Titoli doppi nello snapshot
+
+`node scripts/verifica-sitemap.mjs --snapshot` cerca, senza rete, i titoli uguali tra i contenuti con pagina propria dello snapshot (archivio, corsi, news, pagine, offerte). Esce con codice 1 se ne trova. Non fa parte della suite: finché su WordPress i post 231 e 232 dell'archivio hanno lo stesso titolo lo snapshot lo segnala, ed è corretto. Dopo averlo sistemato su WordPress si rifà lo snapshot e il controllo torna pulito.

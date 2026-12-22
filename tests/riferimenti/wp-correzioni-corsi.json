@@ -7,6 +7,9 @@
    "campi": {
     "testo_faq": {
      "nuovo": "D: Come rinnovare il patentino del carroponte?\nR: Per rinnovare il patentino del carroponte è necessario frequentare un corso di aggiornamento della durata minima di 4 ore, ogni 5 anni. Il percorso prevede attività pratiche e si conclude con una prova pratica e un colloquio, secondo quanto stabilito dall'Accordo Stato-Regioni del 17 aprile 2025.\n\nD: Cosa succede se il patentino del carroponte è scaduto?\nR: Se è trascorso il periodo previsto per l'aggiornamento, l'abilitazione non può essere considerata regolarmente mantenuta. Prima di riprendere a utilizzare l'attrezzatura, è necessario verificare la propria posizione formativa e completare l'aggiornamento richiesto.\n\nD: Il corso di aggiornamento carroponte si può fare online?\nR: No. L'aggiornamento per addetti alla conduzione di carriponte prevede un modulo pratico di 4 ore da svolgere in presenza. Non è possibile frequentarlo in aula virtuale né in e-learning: per le attrezzature di cui all'art. 73, comma 5, del D.Lgs. 81/2008 l'Accordo Stato-Regioni del 17 aprile 2025 consente solo la presenza.\n\nD: Come si svolge la prova pratica del corso di aggiornamento carroponte?\nR: La prova pratica verifica la capacità dell'operatore di utilizzare correttamente l'attrezzatura e applicare le procedure di sicurezza. Le esercitazioni riguardano, tra gli altri aspetti, i controlli pre-utilizzo, le manovre di movimentazione, la gestione dei carichi e l'impiego dei dispositivi di sicurezza. Il percorso si conclude anche con un colloquio."
+    },
+    "testo_modalita": {
+     "nuovo": "Aula"
     }
    }
   },

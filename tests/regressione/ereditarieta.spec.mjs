@@ -59,7 +59,7 @@ test('Carriponte Pensile/Cabina: l\'aggiornamento eredita attestato, validità e
   await page.goto('/corsi/addetti-alla-conduzione-di-carriponti-pensile-cabina', { waitUntil: 'networkidle' });
   await page.getByRole('tab', { name: /^Aggiornamento/ }).click();
   const scheda = page.locator('.cp-scheda-area');
-  for (const v of ['4 ore', 'In presenza', 'Attestato valido in tutta Italia', 'Aggiornamento ogni 5 anni', 'Max 25 per la teoria in aula · Max 6 per la pratica']) await expect(scheda).toContainText(v);
+  for (const v of ['4 ore', 'Aula', 'Attestato valido in tutta Italia', 'Aggiornamento ogni 5 anni', 'Max 25 per la teoria in aula · Max 6 per la pratica']) await expect(scheda).toContainText(v);
   await expect(scheda).not.toContainText('Aula virtuale (solo parte teorica)'); // quella del base: l'aggiornamento ha la sua modalità
 });
 
