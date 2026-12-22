@@ -4,7 +4,7 @@
 export const CHATBOT_FAQ = {
   formazione: [
     { domanda: "Come mi iscrivo a un corso?", risposta: "Puoi iscriverti direttamente dal nostro sito nella sezione 'Tutti i corsi', oppure contattarci al +39 0932 862613 o via email a info@aletheiasrl.it." },
-    { domanda: "I corsi sono in presenza o online?", risposta: "Offriamo entrambe le modalità: corsi in presenza presso la nostra sede di Vittoria (RG) e corsi FAD (Formazione a Distanza) sulla nostra piattaforma e-learning." },
+    { domanda: "I corsi sono in presenza o online?", risposta: "Offriamo corsi in aula, in aula virtuale e, per i corsi in cui la normativa lo consente, in FAD sulla nostra piattaforma e-learning. Le modalità di ogni corso sono indicate nella sua scheda." },
     { domanda: "Ci sono corsi gratuiti disponibili?", risposta: "Sì! Gestiamo corsi finanziati attraverso il Programma G.O.L., l'Avviso FSE+ e altri bandi regionali. Contattaci per scoprire se hai i requisiti per accedere gratuitamente." },
     { domanda: "Rilasciate attestati e certificazioni?", risposta: "Sì, al termine di ogni corso rilasciamo attestati riconosciuti. Per i corsi ECDL/ICDL siamo Test Center AICA accreditato. Per i corsi sulla sicurezza rilasciamo attestati conformi alla normativa vigente." },
     { domanda: "Quanto durano i corsi?", risposta: "La durata varia in base al corso: dai corsi sulla sicurezza di poche ore, ai corsi professionalizzanti di centinaia di ore. Ogni corso ha la durata indicata nella sua scheda." },
