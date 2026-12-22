@@ -206,9 +206,9 @@
   "h1": [
     "Intelligenza artificiale e formazione, la sfida è colmare il divario tra adozione e competenze"
   ],
-  "intestazioni": 7,
-  "testoLunghezza": 8089,
-  "testoSha1": "66c572fc202cefae68077ccb093c34ab4af2ad31",
+  "intestazioni": 6,
+  "testoLunghezza": 7902,
+  "testoSha1": "c50221892608fc31f45ac82d53ad7b66ae217e9f",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
@@ -225,11 +225,6 @@
     "/corsi/certificazioni-informatiche",
     "/corsi/corsi-qualificati",
     "/corsi/decreto-attrezzature",
-    "/corsi/icdl-base",
-    "/corsi/icdl-digcomp-2-2",
-    "/corsi/icdl-full-standard",
-    "/corsi/icdl-standard",
-    "/corsi/icdl-update",
     "/corsi/patentino-fitosanitario",
     "/corsi/personale-alimentarista-osa",
     "/corsi/sicurezza-lavoro",
@@ -253,6 +248,6 @@
     "https://www.instagram.com/aletheiasrl/",
     "mailto:info@aletheiasrl.it"
   ],
-  "immaginiConAlt": 20,
-  "immaginiAlt": "f43d89d608851b58b4ece92cb861387ac9dd4a63"
+  "immaginiConAlt": 14,
+  "immaginiAlt": "0ecf5f344efbd9a14f377829b0f4b09a4076a3c9"
 }

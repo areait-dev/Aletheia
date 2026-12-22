@@ -4,6 +4,8 @@ Dominio: https://www.aletheiasrl.it --- a sinistra il vecchio URL, a
 destra il nuovo URL proposto (da confermare o correggere). Ordinati per
 visite negli ultimi 12 mesi.
 
+> **Eccezioni (21 dicembre 2026).** Non sono 301 ma **410 Gone** (`proxy.ts`): le due righe `/index.php/component/mailto` più sotto (modulo «invia a un amico» di Joomla, con tutti i suoi parametri) e qualunque indirizzo con `?format=feed` (feed RSS/Atom, anche sotto `/itemlist/category/...`). Non vanno bloccati in `robots.txt`: Google deve leggere il 410.
+
 ## Vecchio URL → nuovo URL
 
   ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

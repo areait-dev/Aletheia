@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso Lavori in quota a Vittoria (RG) - Alètheia Srl",
+  "title": "Corso lavori in quota a Vittoria (RG) | Alètheia",
   "description": [
-    "Corso Lavori in quota a Vittoria (RG): 8 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+    "Corso lavori in quota e DPI anticaduta di III categoria a Vittoria (RG): 8 ore in aula, aggiornamento da 4 ore. Richiedi quota e date senza impegno."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso Lavori in quota a Vittoria (RG) - Alètheia Srl"
+      "Corso lavori in quota a Vittoria (RG) | Alètheia"
     ],
     "og:description": [
-      "Corso Lavori in quota a Vittoria (RG): 8 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+      "Corso lavori in quota e DPI anticaduta di III categoria a Vittoria (RG): 8 ore in aula, aggiornamento da 4 ore. Richiedi quota e date senza impegno."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/lavori-in-quota.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso Lavori in quota a Vittoria (RG) - Alètheia Srl"
+      "Corso lavori in quota a Vittoria (RG) | Alètheia"
     ],
     "twitter:description": [
-      "Corso Lavori in quota a Vittoria (RG): 8 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato."
+      "Corso lavori in quota e DPI anticaduta di III categoria a Vittoria (RG): 8 ore in aula, aggiornamento da 4 ore. Richiedi quota e date senza impegno."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/lavori-in-quota.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/lavori-in-quota#corso",
       "name": "Lavori in quota",
-      "description": "Corso Lavori in quota a Vittoria (RG): 8 ore, in aula. Attestato valido in tutta Italia. Richiedi quota e date senza impegno. Ente accreditato.",
+      "description": "Corso lavori in quota e DPI anticaduta di III categoria a Vittoria (RG): 8 ore in aula, aggiornamento da 4 ore. Richiedi quota e date senza impegno.",
       "url": "https://www.aletheiasrl.it/corsi/lavori-in-quota",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/lavori-in-quota.jpg",

@@ -6,6 +6,8 @@ import redirectVecchioSito from '../../lib/redirect-vecchio-sito.js';
 
 const { leggiMappa, OFFERTE, OFFERTE_DESTINAZIONE } = redirectVecchioSito;
 const righe = leggiMappa();
+// Le due righe mailto della mappa sono 410 Gone (proxy.ts), non 301: vedi gone-410.spec.mjs.
+const MAILTO = /\/component\/mailto(\/|$)/;
 const atteso = (r) => (r.da.startsWith(OFFERTE) ? OFFERTE_DESTINAZIONE : r.a); // le offerte hanno UNA regola, la destinazione è quella della mappa
 
 /** Una richiesta SENZA seguire i redirect: stato e Location (risolta rispetto all'host del test). */
@@ -27,6 +29,7 @@ test('i 251 URL della mappa: 301 diretto (un solo salto) alla destinazione della
   for (const r of righe) {
     if (r.da === '/') continue; // "/" -> "/" non è un redirect
     const s = await salto(request, baseURL, r.da);
+    if (MAILTO.test(r.da)) { if (s.stato !== 410) errori.push(`${r.da} -> ${s.stato} (atteso 410)`); continue; }
     if (s.stato !== 301 || s.loc !== comeAtteso(baseURL, atteso(r))) errori.push(`${r.da} -> ${s.stato} ${s.loc} (atteso 301 ${atteso(r)})`);
   }
   expect(errori, errori.join('\n')).toEqual([]);
@@ -38,6 +41,7 @@ test('gli stessi URL con slash finale (o senza, se la mappa lo ha già): 301 dir
     if (r.da === '/') continue;
     const variante = r.da.endsWith('/') ? r.da.replace(/\/+$/, '') : `${r.da}/`;
     const s = await salto(request, baseURL, variante);
+    if (MAILTO.test(r.da)) { if (s.stato !== 410) errori.push(`${variante} -> ${s.stato} (atteso 410)`); continue; }
     if (s.stato !== 301 || s.loc !== comeAtteso(baseURL, atteso(r))) errori.push(`${variante} -> ${s.stato} ${s.loc} (atteso 301 ${atteso(r)})`);
   }
   expect(errori, errori.join('\n')).toEqual([]);

@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso DPI 3° categoria a Vittoria (RG) - Alètheia Srl",
+  "title": "Corso DPI 3ª categoria a Vittoria (RG) | Alètheia",
   "description": [
-    "Corso DPI 3° categoria a Vittoria (RG): 8 ore, in aula. Attestato valido su tutto il territorio nazionale. Richiedi quota e date senza impegno."
+    "Corso DPI di III categoria a Vittoria (RG): 8 ore in aula con addestramento obbligatorio (art. 77 D.Lgs. 81/08), aggiornamento da 4 ore. Richiedi quota."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso DPI 3° categoria a Vittoria (RG) - Alètheia Srl"
+      "Corso DPI 3ª categoria a Vittoria (RG) | Alètheia"
     ],
     "og:description": [
-      "Corso DPI 3° categoria a Vittoria (RG): 8 ore, in aula. Attestato valido su tutto il territorio nazionale. Richiedi quota e date senza impegno."
+      "Corso DPI di III categoria a Vittoria (RG): 8 ore in aula con addestramento obbligatorio (art. 77 D.Lgs. 81/08), aggiornamento da 4 ore. Richiedi quota."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/dpi-3-categoria.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso DPI 3° categoria a Vittoria (RG) - Alètheia Srl"
+      "Corso DPI 3ª categoria a Vittoria (RG) | Alètheia"
     ],
     "twitter:description": [
-      "Corso DPI 3° categoria a Vittoria (RG): 8 ore, in aula. Attestato valido su tutto il territorio nazionale. Richiedi quota e date senza impegno."
+      "Corso DPI di III categoria a Vittoria (RG): 8 ore in aula con addestramento obbligatorio (art. 77 D.Lgs. 81/08), aggiornamento da 4 ore. Richiedi quota."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/dpi-3-categoria.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/dpi-3-categoria#corso",
       "name": "DPI 3° categoria",
-      "description": "Corso DPI 3° categoria a Vittoria (RG): 8 ore, in aula. Attestato valido su tutto il territorio nazionale. Richiedi quota e date senza impegno.",
+      "description": "Corso DPI di III categoria a Vittoria (RG): 8 ore in aula con addestramento obbligatorio (art. 77 D.Lgs. 81/08), aggiornamento da 4 ore. Richiedi quota.",
       "url": "https://www.aletheiasrl.it/corsi/dpi-3-categoria",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/dpi-3-categoria.jpg",
@@ -212,8 +212,8 @@
     "DPI 3° categoria"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 3836,
-  "testoSha1": "e6a3ac651ef8679542a01fa3ea0c79b830719cad",
+  "testoLunghezza": 3840,
+  "testoSha1": "20643fbe5895d28eb7652d1b2d5af720f2e1ae11",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",

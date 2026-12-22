@@ -276,7 +276,9 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                 return (
                   <li key={key}>
                     {href ? (
-                      <Link href={href} className={`${classi} no-underline`} aria-current={attiva ? 'page' : undefined}>{contenuto}</Link>
+                      // prefetch={false}: due categorie (patentino fitosanitario, alimentarista) sono schede di /corsi/[slug], il cui chunk pesa 122 KB
+                      // compressi; senza questo Next lo scaricava comunque da qui. Resta il prefetch al mouse e al tocco.
+                      <Link href={href} prefetch={false} className={`${classi} no-underline`} aria-current={attiva ? 'page' : undefined}>{contenuto}</Link>
                     ) : (
                       <div onClick={() => selectCategory(key)} className={classi}>{contenuto}</div>
                     )}

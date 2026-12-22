@@ -59,7 +59,9 @@ export default function CourseFamilyCard({ family }: { family: Family }) {
   const tags = [...corsoVisibili, ...(tagExtra > 0 ? [`+${tagExtra}`] : []), ...aggTags];
 
   return (
-    <Link href={`/corsi/${family.slug}`} style={{ textDecoration: 'none' }} className="group block h-full">
+    // prefetch={false}: niente scaricamento automatico delle schede per tutte le card in vista (il chunk di /corsi/[slug] pesa 122 KB compressi
+    // e contiene i contenuti di tutti i corsi). Next lo scarica comunque al passaggio del mouse e al primo tocco (onMouseEnter/onTouchStart).
+    <Link href={`/corsi/${family.slug}`} prefetch={false} style={{ textDecoration: 'none' }} className="group block h-full">
       <div className="bg-white dark:bg-dark-card rounded-2xl overflow-hidden border border-slate-100 dark:border-[rgba(255,255,255,0.08)] shadow-sm transition-all duration-300 w-full h-full min-h-[420px] flex flex-col hover:-translate-y-1 hover:shadow-lg">
         <div className="relative h-[180px] overflow-hidden flex-shrink-0">
           {family.image && (

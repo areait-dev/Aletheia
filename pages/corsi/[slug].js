@@ -16,11 +16,13 @@ import { getCalendario, prossimaEdizione as trovaProssimaEdizione, soloFuture, o
 import { dataEstesa, riconosciVariante } from '../../lib/parametri-scheda';
 import { descrizioneScheda, titoloScheda } from '../../lib/seo-schede';
 import { OG_IMAGE_DEFAULT, urlAssoluto } from '../../lib/seo';
+import { SEO_SCHEDE_MANUALI } from '../../data/seo-schede-manuali';
 import Link from 'next/link';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { getCoursesRaw } from '../../lib/wp-corsi';
 import { getTestiCorsi } from '../../lib/wp-testi-corso';
 import { testiDaAcf, unisciTesti } from '../../lib/testi-scheda';
+import { conFaqComuni } from '../../lib/faq-comuni';
 import { useLivePayload } from '../../lib/live-preview';
 import { isrOptions } from '../../lib/wp';
 import { buildCourseFamilies, resolveRelatedCourse } from '../../data/courseFamilies';
@@ -1340,7 +1342,8 @@ function seoScheda(famiglia, edizioni, testiWp = {}) {
     cta: famiglia.enrollOnly ? 'iscrizione' : /Finanziato|Gratuito/i.test(prezzoLabel) ? 'informazioni' : 'preventivo',
     nomeBreve: NOME_BREVE_SEO[famiglia.slug],
   };
-  const descrizione = descrizioneScheda(dati);
+  const manuale = SEO_SCHEDE_MANUALI[famiglia.slug]; // title/description scritti a mano (data/seo-schede-manuali.js): hanno la precedenza
+  const descrizione = manuale?.description || descrizioneScheda(dati);
   const percorso = `/corsi/${famiglia.slug}`;
   const immagine = famiglia.image ? urlAssoluto(famiglia.image) : OG_IMAGE_DEFAULT;
   const corso = {
@@ -1373,7 +1376,7 @@ function seoScheda(famiglia, edizioni, testiWp = {}) {
         }
       : {}),
   };
-  return { title: titoloScheda(famiglia.titolo), description: descrizione, image: immagine, jsonLd: [corso] };
+  return { title: manuale?.title || titoloScheda(famiglia.titolo), description: descrizione, image: immagine, jsonLd: [corso] };
 }
 
 /* Catalogo: WordPress se WP_URL è impostato, altrimenti dati locali (vedi lib/wp-corsi.ts). */
@@ -1547,7 +1550,8 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
   const testiDi = (tipo) => {
     const wp = testiWp[variantiLivello.find((v) => v.tipo === tipo)?.slug];
     const testi = live?.postType === 'corso' && wp?.id === live.postId ? testiDaAcf(live.acf) : wp?.testi;
-    const unito = unisciTesti(EDITORIAL_CONTENT[family.id]?.[tipo]?.[editorialLivelloKey], testi);
+    // Le FAQ comuni del codice (lib/faq-comuni.ts) si aggiungono dopo l'unione con WordPress: i testi di WordPress non le cancellano.
+    const unito = conFaqComuni(family.id, unisciTesti(EDITORIAL_CONTENT[family.id]?.[tipo]?.[editorialLivelloKey], testi));
     return unito && { descrizione: '', ...unito };
   };
   const contenutoDiretto = testiDi(varianteCorrente.tipo);
@@ -1606,7 +1610,8 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
   return (
     <>
       <Head>
-        <title>{`${course.title} - Alètheia Srl`}</title>
+        {/* Niente <title> qui: title, description, canonical e Open Graph di una scheda li mette SOLO SeoCentrale (seoPagina). Un secondo <title> nella
+            pagina vinceva sul browser dopo l'idratazione (next/head tiene l'ultimo registrato) e il title cambiava da quello del server. */}
         <link rel="icon" type="image/png" href="/favicon.png" />
       </Head>
 

@@ -3,9 +3,9 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "Corso Primo soccorso aziendale a Vittoria (RG) - Alètheia Srl",
+  "title": "Corso primo soccorso aziendale a Vittoria (RG) | Alètheia",
   "description": [
-    "Corso Primo soccorso aziendale a Vittoria (RG): da 12 a 16 ore, in aula e aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+    "Corso di primo soccorso aziendale a Vittoria (RG), D.M. 388/2003: 16 ore gruppo A, 12 ore gruppi B e C. Aggiornamento triennale. Richiedi quota e date."
   ],
   "robots": [],
   "googleVerification": [
@@ -28,10 +28,10 @@
       "website"
     ],
     "og:title": [
-      "Corso Primo soccorso aziendale a Vittoria (RG) - Alètheia Srl"
+      "Corso primo soccorso aziendale a Vittoria (RG) | Alètheia"
     ],
     "og:description": [
-      "Corso Primo soccorso aziendale a Vittoria (RG): da 12 a 16 ore, in aula e aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso di primo soccorso aziendale a Vittoria (RG), D.M. 388/2003: 16 ore gruppo A, 12 ore gruppi B e C. Aggiornamento triennale. Richiedi quota e date."
     ],
     "og:image": [
       "https://www.aletheiasrl.it/images/corsi/primo-soccorso.jpg"
@@ -48,10 +48,10 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "Corso Primo soccorso aziendale a Vittoria (RG) - Alètheia Srl"
+      "Corso primo soccorso aziendale a Vittoria (RG) | Alètheia"
     ],
     "twitter:description": [
-      "Corso Primo soccorso aziendale a Vittoria (RG): da 12 a 16 ore, in aula e aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno."
+      "Corso di primo soccorso aziendale a Vittoria (RG), D.M. 388/2003: 16 ore gruppo A, 12 ore gruppi B e C. Aggiornamento triennale. Richiedi quota e date."
     ],
     "twitter:image": [
       "https://www.aletheiasrl.it/images/corsi/primo-soccorso.jpg"
@@ -190,7 +190,7 @@
       "@type": "Course",
       "@id": "https://www.aletheiasrl.it/corsi/primo-soccorso-aziendale#corso",
       "name": "Primo soccorso aziendale",
-      "description": "Corso Primo soccorso aziendale a Vittoria (RG): da 12 a 16 ore, in aula e aula virtuale. Attestato valido in tutta Italia. Richiedi quota e date senza impegno.",
+      "description": "Corso di primo soccorso aziendale a Vittoria (RG), D.M. 388/2003: 16 ore gruppo A, 12 ore gruppi B e C. Aggiornamento triennale. Richiedi quota e date.",
       "url": "https://www.aletheiasrl.it/corsi/primo-soccorso-aziendale",
       "inLanguage": "it",
       "image": "https://www.aletheiasrl.it/images/corsi/primo-soccorso.jpg",
@@ -248,8 +248,8 @@
     "Primo soccorso aziendale"
   ],
   "intestazioni": 6,
-  "testoLunghezza": 4517,
-  "testoSha1": "a9b60228f1a5345da2895230059d34bcaebab655",
+  "testoLunghezza": 4578,
+  "testoSha1": "f12912b7a6cdd85c4f0073e2a18b6bb926e2fe0a",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",

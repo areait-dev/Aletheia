@@ -17,8 +17,11 @@ test('slug fissi: ogni famiglia ha uno slug nella mappa e ogni voce della mappa 
   const blocco = sorgente.match(/const SLUG_FAMIGLIE = \{([\s\S]*?)\n\};/)[1];
   const valoriMappa = [...blocco.matchAll(/^\s*'[^']+': '([^']+)',/gm)].map((m) => m[1]).sort();
   const slugFamiglie = famiglie().map((f) => f.slug).sort();
-  expect(valoriMappa).toEqual(slugFamiglie);
-  expect(new Set(valoriMappa).size).toBe(valoriMappa.length); // nessuno slug assegnato a due famiglie
+  // Due chiavi possono dare lo stesso slug solo se un titolo di variante è stato ritoccato (PES/PAV/PEI sotto tensione e PES/PAV in prossimità):
+  // la famiglia è una sola, quindi l'elenco degli slug distinti deve coincidere con quello delle famiglie.
+  expect([...new Set(valoriMappa)].sort()).toEqual(slugFamiglie);
+  const doppi = valoriMappa.filter((v, i) => valoriMappa.indexOf(v) !== i);
+  expect(doppi).toEqual(['pes-pav-lavori-elettrici']); // l'unico slug con due chiavi, per scelta documentata in courseFamilies.js
 });
 
 test('slug fissi: ritoccare il titolo di una famiglia non cambia il suo URL, la build fallisce con un errore chiaro @rapido', () => {
@@ -57,4 +60,23 @@ test('slug fissi: titolo ritoccato + chiave spostata nella mappa = stesso URL, s
   expect(dopo.slug).toBe('lavori-in-quota');
   expect(dopo.id).toBe('lavori-in-quota');
   expect(dopo.varianti.map((v) => v.slug)).toEqual(prima.varianti.map((v) => v.slug));
+});
+
+// Compatibilità con WordPress durante la pubblicazione: il titolo del corso elettrico in WordPress cambia DOPO il deploy del codice. Il sito deve
+// compilare (e dare lo stesso indirizzo e le stesse due varianti) con il titolo VECCHIO e con quello NUOVO, e lo stesso vale se si torna indietro.
+test('slug fissi: corso elettrico con titolo WordPress vecchio e nuovo = stesso URL, stesse varianti @rapido', () => {
+  const con = (titolo) => {
+    const copia = JSON.parse(JSON.stringify(coursesData));
+    for (const c of copia) if (c.slug === 'pes-pav-lavori-elettrici-sotto-tensione') c.title = titolo;
+    const fam = buildCourseFamilies(copia, {}, { quiet: true }).find((f) => f.slug === 'pes-pav-lavori-elettrici');
+    return { slug: fam.slug, titolo: fam.titolo, varianti: fam.varianti.map((v) => v.slug) };
+  };
+  const vecchio = con('PES/PAV lavori elettrici sotto tensione');
+  const nuovo = con('PES/PAV/PEI lavori elettrici sotto tensione');
+  expect(vecchio.titolo).toBe('PES/PAV lavori elettrici');
+  expect(nuovo.titolo).toBe('PES/PAV/PEI lavori elettrici');
+  expect(vecchio.slug).toBe('pes-pav-lavori-elettrici');
+  expect(nuovo.slug).toBe(vecchio.slug);
+  expect(nuovo.varianti).toEqual(vecchio.varianti);
+  expect(nuovo.varianti).toEqual(['pes-pav-lavori-elettrici-sotto-tensione', 'pes-pav-lavori-elettrici-in-prossimita']);
 });

@@ -1,5 +1,23 @@
 # Aggiornamento di Next (Pages Router) – ex "Migrazione ad App Router"
 
+## Core Web Vitals (21 dicembre 2026) – branch `seo-redirect-cwv` (Fase 4 del brief SEO)
+
+**Fatto** (un commit per intervento, tutti annullabili con `git revert`):
+- **Banner cookie scritto nell'HTML del server** (`pages/_document.js`, `components/CookiePrimoAvviso.tsx`, `lib/cookie-script-iniziale.ts`): era l'elemento LCP delle pagine interne e compariva solo dopo l'idratazione. Uno script nell'`<head>` lo mostra prima del primo disegno solo se manca un consenso valido (stesse regole di `leggiConsenso`, costanti condivise); i clic prima dell'idratazione sono ricordati e applicati da `CookieConsent`. Nessuno script di tracciamento prima del consenso. Test: `cookie-prima-idratazione.spec.mjs`. LCP mobile (throttling del browser, mediana di 5): `/corsi` 4748 → 2622 ms, pagina lavoratori 5754 → 2306, `/contatti` 4234 → 2329.
+- **Immagine di testata delle news con `preload`** (non più lazy): LCP dell'articolo 3,9 → 2,4 s, Performance 78–81 → 91.
+- **Prefetch automatico delle schede corso tolto** (card e sidebar di `/corsi`; resta al mouse e al tocco): 0 richieste al chunk `[slug]` senza interazione (prima 2), chunk JS caricati 22 → 13, navigazione al clic invariata (~100 ms mobile, ~66 desktop).
+- **`ThemeContext`**: `localStorage` bloccato dal browser fermava l'idratazione di tutto il sito (SecurityError non gestito); ora `try/catch`.
+
+**Misurato e NON adottato:** Font Awesome self-hosted (con e senza preload). Con il banner sistemato non è migliore di cdnjs sull'LCP (media delle 5 pagine: cdnjs 2666 ms, locale 2734/2724; sulle news il preload è peggiore, 4166 contro 3817) e i dati sono in `scripts/tmp/confronto-fa2.json`. Se si riprova: servire solo `fa-solid-900` e `fa-brands-400`, nomi versionati, cache lunga, e aggiornare `data/privacy.js` (cita cdnjs/Cloudflare).
+
+**CLS:** 240 caricamenti (20 passate × home, `/corsi`, pagina lavoratori × mobile e desktop × prima visita e ritorno, con scorrimento fino in fondo) più 10+10 passate della home a 1440 e 1920 px: massimo 0,002, nessuna passata sopra 0,1. Picchi isolati (0,06–0,24, una passata su 25) visti una volta nelle prove con proxy non si sono riprodotti: causa non trovata. Search Console riporta CLS 0,11 su desktop per il gruppo della home: **non spiegato** da quello che si misura in laboratorio (può riguardare il vecchio sito o condizioni di rete reali); da ricontrollare in Search Console 28 giorni dopo il deploy.
+
+**Rimandato a dopo la pubblicazione (nessuna modifica fatta):**
+- **framer-motion**: 40 KB compressi (121 KB raw) caricati su `/corsi` e sulla pagina lavoratori; si può sostituire con CSS o caricare dopo l'idratazione. TBT di `/corsi` ≈ 800 ms con CPU 4x.
+- **Chatbot**: 9 KB compressi caricati subito dopo l'idratazione (`dynamic`, `ssr: false`); si può rimandare all'inattività o al primo tocco.
+- **Suddivisione dei contenuti dei corsi**: `pages/corsi/[slug]` pesa 513 KB raw / 122 KB compressi perché contiene i contenuti di tutti i corsi; si possono caricare per famiglia.
+- ESLint: nel progetto non c'è `eslint.config.*`, quindi non gira. Non aggiunto.
+
 ## Stato finale (17 novembre 2026) – pulizia finale, branch `pulizia-finale`
 
 **Cosa è online.** Il sito è in produzione su Vercel (`aletheiasrl.vercel.app`, build di `master`). Il dominio `aletheiasrl.it` non punta ancora a Vercel. Next 16 (Pages Router, build con webpack), dati locali con WordPress headless opzionale (`WP_URL`), moduli via Resend, chatbot Gemini, redirect 301 dal vecchio sito (`docs/mappa-redirect-301.md`). **Esito dei test su questo branch (17 novembre 2026):** `npm run build:test` riuscita; suite completa `npm run test:regressione`: 391 passati su 393 al primo giro; i 2 falliti erano i test del calendario (`calendario-foglio-pagine.spec.mjs`), che costruiscono due build proprie e a volte si fermano per un controllo di sicurezza di Next che interroga il registro npm (fallimento intermittente della build, non del codice). Rilanciato il solo file: 7 su 7 passati (1 con ripetizione). Nessun test rosso. Se capita di nuovo, rilanciare il comando; non è un difetto del sito.
@@ -621,7 +639,7 @@ Pagine temporanee `/diagnostica`, `/diagnostica-b` (meta viewport senza `initial
 ### 1. E-learning
 - La piattaforma è su `https://corsi.aletheiasrl.it/elearning2/` (verificato il 16/12: pagina e login rispondono 200). L'indirizzo è in un solo punto, `ELEARNING_URL` in `data/site-options.js`; i vecchi `/elearning2/...` fanno 301 allo stesso percorso (`next.config.js`). Test: `elearning.spec.mjs`. Il ramo `elearning-sottodominio` è superato.
 - Con `WP_URL` attivo il campo `header_elearning` di WordPress prevale sul valore locale.
-- **Aperto:** `/elearning3/` (corso ICDL, linkato dal vecchio sito) non è stata trovata su `corsi.aletheiasrl.it` (403 sulla cartella, 404 sul login): chiedere al tecnico. Il sito nuovo non la linka e non la reindirizza.
+- **Chiuso (21/12/2026):** `/elearning3/` (corso ICDL del vecchio sito) non esiste più e non ha un sostituto: risponde 410 Gone, in un solo passaggio e con qualunque sottopercorso o parametro (`proxy.ts`). Nessun redirect né alla home né a `/elearning2/`. Nessun link interno la usa. Test: `gone-410.spec.mjs`.
 
 ### 2. Record DNS attuali da conservare TUTTI nella nuova configurazione
 Rilevati il 13/11 con una query al DNS pubblico (resolver 8.8.8.8). **Non è l'elenco completo:** da fuori non si vedono i nomi sconosciuti, i selettori DKIM non provati, i record di verifica (Google, Microsoft, ecc.) e le voci SRV. **L'elenco autoritativo è l'esportazione della zona dal pannello DNS** (name server `dns.technorail.com`, `dns2.technorail.com`, `dns3.arubadns.net`, `dns4.arubadns.cz`): chiederla al tecnico PRIMA di cambiare qualunque cosa e confrontarla con questa tabella.

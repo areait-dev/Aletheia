@@ -46,6 +46,9 @@ export function estraiMetadata(html, status) {
   // Testo visibile pre-renderizzato: senza script/stile (la data "di oggi" è congelata dalla build di test).
   const $t = cheerio.load(html);
   $t('script, style, noscript, template').remove();
+  // Copia del primo avviso cookie scritta dal server (nascosta di base, vedi pages/_document.js): testo standard uguale su ogni pagina, coperto da
+  // cookie-prima-idratazione.spec.mjs. Non conta nel testo né nelle intestazioni della pagina, così i riferimenti restano validi.
+  $t('#cookie-ssr').remove();
   const testo = $t('body').text().replace(/\s+/g, ' ').trim();
   const links = Array.from(new Set($('a[href]').map((_, e) => $(e).attr('href')).get().filter((h) => h.startsWith('/') || h.includes('aletheiasrl')))).sort();
   const immagini = $('img').map((_, e) => $(e).attr('alt') ?? '').get();

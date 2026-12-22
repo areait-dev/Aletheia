@@ -3,7 +3,7 @@
   "lang": "it",
   "classeHtml": "__variable_9302a3 __variable_37b1ed",
   "classeBody": null,
-  "title": "WORKSHOP | Agricoltura, multifunzionalità e diversificazione (8 ore) - Alètheia Srl",
+  "title": "WORKSHOP | Conduttore d'impresa agricola (8 ore) - Alètheia Srl",
   "description": [
     "WORKSHOP | Conduttore d'impresa agricola – 8 ore. Il Conduttore d’Impresa Agricola gestisce i processi aziendali gestionali e produttivi in riferimento al…"
   ],
@@ -28,7 +28,7 @@
       "website"
     ],
     "og:title": [
-      "WORKSHOP | Agricoltura, multifunzionalità e diversificazione (8 ore) - Alètheia Srl"
+      "WORKSHOP | Conduttore d'impresa agricola (8 ore) - Alètheia Srl"
     ],
     "og:description": [
       "WORKSHOP | Conduttore d'impresa agricola – 8 ore. Il Conduttore d’Impresa Agricola gestisce i processi aziendali gestionali e produttivi in riferimento al…"
@@ -48,7 +48,7 @@
       "summary_large_image"
     ],
     "twitter:title": [
-      "WORKSHOP | Agricoltura, multifunzionalità e diversificazione (8 ore) - Alètheia Srl"
+      "WORKSHOP | Conduttore d'impresa agricola (8 ore) - Alètheia Srl"
     ],
     "twitter:description": [
       "WORKSHOP | Conduttore d'impresa agricola – 8 ore. Il Conduttore d’Impresa Agricola gestisce i processi aziendali gestionali e produttivi in riferimento al…"
@@ -83,7 +83,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "WORKSHOP | Agricoltura, multifunzionalità e diversificazione (8 ore)",
+          "name": "WORKSHOP | Conduttore d'impresa agricola (8 ore)",
           "item": "https://www.aletheiasrl.it/archivio/misura-psr-1-1/workshop-conduttore-impresa-agricola"
         }
       ]
@@ -206,11 +206,11 @@
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
   ],
   "h1": [
-    "WORKSHOP | Agricoltura, multifunzionalità e diversificazione (8 ore)"
+    "WORKSHOP | Conduttore d'impresa agricola (8 ore)"
   ],
   "intestazioni": 4,
-  "testoLunghezza": 2465,
-  "testoSha1": "85e14490c0930ea1b8d6acaebe5489bc872cd437",
+  "testoLunghezza": 2425,
+  "testoSha1": "ae0292356d4a0d8a5c9af11d18e5b751fb43d14f",
   "testoInizio": "Salta al contenutoHomeChi SiamoFormazioneAgenzia per il LavoroNewsContattiSei un docente? Candidati Torna al menuScopri tutti i corsi Formazione FinanziataForma",
   "link": [
     "/",
