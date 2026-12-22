@@ -27,10 +27,20 @@ WordPress è lo stesso per anteprima e produzione: **ogni scrittura è subito pu
 3. **Anteprima dello script**, senza scrivere:
    `node scripts/aggiorna-testi-wp.mjs` → 16 corsi, 31 campi, 1 titolo; controllare a occhio i valori «attuale → nuovo».
    Se lo script si ferma con `STOP`, qualcuno ha modificato WordPress dopo il backup: non si forza, si guarda cosa è cambiato.
-4. **Scrittura**: `node scripts/aggiorna-testi-wp.mjs --applica`. Per ogni corso: rilettura, scrittura, rilettura e confronto; al primo scarto si ferma. È ripetibile: i corsi già aggiornati vengono saltati.
-5. **Verifica**: attendere la rigenerazione (il plugin la chiede a ogni salvataggio; al più 1 ora per l'ISR) e lanciare
+4. **Ok esplicito del committente prima di `--applica`.** Da qui ogni scrittura è subito pubblica: dopo l'anteprima del punto 3 si mostra al committente l'elenco «attuale → nuovo» (`docs/elenco-campi-testi-wordpress.md`) e **non si scrive finché non risponde di sì**. Un ok dato per un altro passaggio (merge, deploy) non vale per questo.
+5. **Scrittura**: `node scripts/aggiorna-testi-wp.mjs --applica`. Per ogni corso: rilettura, scrittura, rilettura e confronto; al primo scarto si ferma. È ripetibile: i corsi già aggiornati vengono saltati.
+6. **Verifica**: attendere la rigenerazione (il plugin la chiede a ogni salvataggio; al più 1 ora per l'ISR) e lanciare
    `URL_BASE=https://www.aletheiasrl.it npx playwright test schede-contenuti-attesi` → 13 su 13 verdi.
    Poi `node scripts/verifica-sitemap.mjs https://www.aletheiasrl.it`.
+
+### Se il webhook di rigenerazione non risponde
+
+Sintomo: dopo la scrittura le schede in produzione mostrano ancora i testi vecchi e `schede-contenuti-attesi` sul sito vero resta rosso. Il testo su WordPress è già giusto (lo script lo ha riletto): manca solo la rigenerazione del sito.
+1. Non riscrivere su WordPress e non rilanciare `--applica` a vuoto: i corsi già aggiornati verrebbero comunque saltati.
+2. Controllare in Vercel (Logs, funzione `/api/revalidate`) se le chiamate del plugin sono arrivate e con quale risposta: 401 = segreto diverso tra WordPress e Vercel; nessuna chiamata = plugin o indirizzo del sito sbagliati.
+3. Rigenerare a mano: si chiama `/api/revalidate` di produzione con il segreto condiviso (lo stesso del plugin, impostato nell'ambiente di Vercel; non va scritto in chat né in Git), oppure si fa «Redeploy» dell'ultimo deploy di produzione da Vercel, che ricostruisce tutte le pagine da WordPress.
+4. In ultima istanza basta aspettare: l'ISR rigenera le pagine al più dopo 1 ora (`WP_REVALIDATE_SECONDS`).
+5. Ripetere la verifica del punto 6.
 
 ## Ritorno indietro
 
