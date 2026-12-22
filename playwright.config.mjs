@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { OFFERTE_DI_PROVA } from './tests/regressione/offerte-di-prova.mjs';
+import { usaSnapshot, comandoWpFinto, URL_WP_FINTO, URL_PRONTO } from './tests/regressione/wp-snapshot.mjs';
 
 const PORTA = process.env.PORTA_TEST || '3101';
 // URL_BASE: esegue i test contro un indirizzo già online (anteprima o produzione di Vercel) invece della build locale: senza
@@ -57,13 +58,13 @@ export default defineConfig({
     storageState: { cookies: [], origins: [{ origin: URL_BASE ? new URL(URL_BASE).origin : `http://127.0.0.1:${PORTA}`, localStorage: [{ name: 'cookie-consent', value: 'rejected' }] }] },
     launchOptions: { executablePath: trovaChromium() },
   },
-  webServer: URL_BASE ? undefined : {
+  webServer: URL_BASE ? undefined : [...(usaSnapshot() ? [{ command: comandoWpFinto(), url: URL_PRONTO, reuseExistingServer: false, timeout: 30_000 }] : []), {
     command: `node node_modules/next/dist/bin/next start -p ${PORTA} -H 127.0.0.1 --keepAliveTimeout 120000`, // keepAliveTimeout: con Next 16.4.6 le connessioni inattive si chiudono presto e il client dei test ne riusa una appena chiusa ("socket hang up")
     // JOBS_API_URL: lo stesso elenco fisso di offerte della build (offerte-di-prova.mjs); la pagina si rigenera ogni 5 minuti (ISR)
-    env: { NEXT_DIST_DIR: process.env.NEXT_DIST_DIR || '.next-test', CALENDARIO_FONTE: 'locale', // dati locali: i test non leggono mai il foglio Google vero (.env.local)
+    env: { ...(usaSnapshot() ? { WP_URL: URL_WP_FINTO } : {}), NEXT_DIST_DIR: process.env.NEXT_DIST_DIR || '.next-test', CALENDARIO_FONTE: 'locale', // dati locali: i test non leggono mai il foglio Google vero (.env.local)
        JOBS_API_URL: process.env.JOBS_API_URL || OFFERTE_DI_PROVA },
     url: `http://127.0.0.1:${PORTA}/`,
     reuseExistingServer: false,
     timeout: 120_000,
-  },
+  }],
 });
