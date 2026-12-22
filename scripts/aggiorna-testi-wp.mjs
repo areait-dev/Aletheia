@@ -11,7 +11,7 @@
 //  - PRIMA di scrivere rilegge TUTTI i corsi del piano: se un valore è diverso dal backup si ferma senza scrivere niente;
 //  - prima di ogni singola scrittura rilegge il corso, dopo la scrittura lo rilegge e confronta: al primo scarto si ferma;
 //  - --ripristina riporta i valori del backup, ma solo dove WordPress ha ancora i valori nuovi del piano (altrimenti si ferma: qualcuno ha modificato).
-// Opzioni: --piano <file>  --backup <file>  --url <https://…>  (vedi sotto). Il backup sta FUORI dal repository e dalla cartella temporanea.
+// Opzioni: --piano <file>  --backup <file>  --url <https://…>  --pausa <secondi> (attesa tra una scrittura e la successiva, predefinita 8; vedi sotto). Il backup sta FUORI dal repository e dalla cartella temporanea.
 // Credenziali: SOLO in .env.local → WP_SCRITTURA_URL (indirizzo di WordPress), WP_USER, WP_APP_PASSWORD. Non vengono mai stampate.
 // Nota: la variabile si chiama WP_SCRITTURA_URL e non WP_URL apposta: con WP_URL in .env.local anche `npm run dev` e i test leggerebbero WordPress.
 import fs from 'node:fs';
@@ -41,6 +41,9 @@ const FILE_BACKUP = valore('--backup') || path.join(CARTELLA, 'corsi-backup.json
 const FILE_PIANO = valore('--piano') || path.join(CARTELLA, 'piano.json');
 const APPLICA = ha('--applica');
 const RIPRISTINA = ha('--ripristina');
+/** Attesa tra una scrittura e la successiva. Ogni salvataggio fa rigenerare al sito le pagine del corso e gli elenchi che lo mostrano, leggendo WordPress
+ *  (con una copia in memoria di 5 secondi): scrivere i corsi a raffica sovrappone le rigenerazioni e può lasciare una scheda con i dati vecchi (22 dic 2026). */
+const PAUSA_MS = Math.max(0, Number(valore('--pausa') ?? 8)) * 1000;
 
 /** Unico titolo da cambiare (slug del corso su WordPress → titolo nuovo). Lo slug del post non si tocca. */
 const TITOLI = { 'pes-pav-lavori-elettrici-sotto-tensione': 'PES/PAV/PEI lavori elettrici sotto tensione' };
@@ -159,6 +162,7 @@ async function esegui() {
     correnti.set(v.slug, { p, gia });
   }
   // 2. anteprima o scrittura
+  let scritti = 0;
   for (const v of piano.voci) {
     const { p, gia } = correnti.get(v.slug);
     const nomi = [...Object.keys(v.campi), ...(v.titolo ? ['titolo'] : [])];
@@ -169,6 +173,7 @@ async function esegui() {
       if (v.titolo) console.log(`    titolo: ${JSON.stringify(v.titolo[da])}  →  ${JSON.stringify(v.titolo[verso])}`);
       continue;
     }
+    if (scritti > 0 && PAUSA_MS > 0) await new Promise((r) => setTimeout(r, PAUSA_MS)); // lascia finire la rigenerazione del sito prima della scrittura successiva
     const prima = await leggi(v.slug);                                    // rilettura subito prima di scrivere
     if (differenze(prima, v, da).length) stop(`${v.slug}: cambiato mentre lavoravo, mi fermo`);
     const atteso = valoriAttesi(v, verso);
@@ -177,6 +182,7 @@ async function esegui() {
     const male = [...differenze(dopo, v, verso), ...altroInvariato(prima, dopo, v)];
     if (male.length) stop(`${v.slug}: dopo la scrittura non coincide (${male.join(', ')}). Mi fermo; il ritorno indietro è --ripristina.`);
     console.log('    verificato');
+    scritti++;
   }
   console.log(APPLICA ? '\nFatto. Tutto riletto e confrontato.' : '\nAnteprima finita: nulla è stato scritto.');
 }
