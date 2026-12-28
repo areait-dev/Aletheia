@@ -212,8 +212,8 @@ function RelatedCardSmall({ article }) {
         )}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', minWidth: 0 }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)' }}>{formatDate(article.date)}</span>
-        <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.8rem', fontWeight: 700, color: hovered ? 'var(--primary)' : undefined, lineHeight: 1.35, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary-text)' }}>{formatDate(article.date)}</span>
+        <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.8rem', fontWeight: 700, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.35, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
         </span>
       </div>
@@ -239,8 +239,8 @@ function RelatedCardLarge({ article }) {
         )}
       </div>
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
-        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)' }}>{formatDate(article.date)}</span>
-        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary-text)' }}>{formatDate(article.date)}</span>
+        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
         </h4>
         <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, fontSize: '0.8rem', lineHeight: 1.6, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', flex: 1 }}>
@@ -535,7 +535,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                     ))}
                   </div>
                   <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid' }}>
-                    <Link href="/news" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)', textDecoration: 'none' }}>
+                    <Link href="/news" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none' }}>
                       Vedi tutte le notizie →
                     </Link>
                   </div>
@@ -595,7 +595,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                 Potrebbe interessarti
               </h2>
             </div>
-            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', fontWeight: 700, color: 'var(--primary)', textDecoration: 'none' }}>
+            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none' }}>
               Tutte le notizie →
             </Link>
           </div>

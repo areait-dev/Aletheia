@@ -171,7 +171,7 @@ export default function FormazioneFinanziataSicilia({ percorsi, pagina }) {
               <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.92rem', lineHeight: 1.7, margin: '0 0 1.5rem' }}>
                 Controlla le prossime aperture e prenota il tuo posto.
               </p>
-              <a href="/calendario-corsi" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--primary)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              <a href="/calendario-corsi" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 Scopri di più <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
               </a>
             </div>

@@ -49,7 +49,7 @@ function AvvisoCard({ badge, logo, title, text, durata, modalita, href, external
         </span>
       </div>
       <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.85rem', flex: 1 }}>
-        <span className="text-slate-600 dark:text-gray-500" style={{ fontSize: '0.68rem', fontWeight: 700 }}>
+        <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.68rem', fontWeight: 700 }}>
           {logo}
         </span>
 
@@ -71,11 +71,11 @@ function AvvisoCard({ badge, logo, title, text, durata, modalita, href, external
 
         <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingTop: '0.75rem', borderTop: '1px solid' }}>
           {clickable ? (
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary-text)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               Scopri {durata ? 'il corso' : 'i corsi'}
             </span>
           ) : (
-            <span className="text-slate-600 dark:text-gray-500" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+            <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
               Prossimamente
             </span>
           )}
@@ -193,7 +193,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
             <h2 className="text-slate-900 dark:text-white md:whitespace-nowrap" style={{ fontSize: 'clamp(1.35rem, 2.6vw, 2.1rem)', fontWeight: 900, margin: 0, lineHeight: 1.25 }}>
               Scegli il programma di finanziamento più adatto a te
             </h2>
-            <p className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.95rem', marginTop: '0.75rem', lineHeight: 1.75 }}>
+            <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.95rem', marginTop: '0.75rem', lineHeight: 1.75 }}>
               Ogni avviso pubblico finanzia specifici percorsi di formazione destinati a categorie differenti di partecipanti. Seleziona il programma che ti interessa e consulta corsi disponibili, requisiti di accesso e modalità di iscrizione.
             </p>
           </div>
@@ -304,7 +304,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
         <div className="container">
           <div style={{ marginBottom: '2.5rem' }}>
             <span className="section-badge">Domande frequenti sulla formazione regionale in Sicilia</span>
-            <p className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.95rem', margin: 0, lineHeight: 1.7 }}>
+            <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.95rem', margin: 0, lineHeight: 1.7 }}>
               Hai dubbi? Leggi le risposte alle domande che riceviamo più spesso.
             </p>
           </div>

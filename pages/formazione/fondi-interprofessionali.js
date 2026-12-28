@@ -165,7 +165,7 @@ export default function FondiInterprofessionali({ faqs, vantaggi, pagina }) {
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', fontWeight: 900, margin: '0 0 0.5rem', lineHeight: 1.25 }}>
               Domande frequenti
             </h2>
-            <p className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.95rem', margin: 0, lineHeight: 1.7 }}>
+            <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.95rem', margin: 0, lineHeight: 1.7 }}>
               FAQ sui Fondi Interprofessionali per le aziende
             </p>
           </div>

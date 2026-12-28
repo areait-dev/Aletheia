@@ -383,7 +383,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                         <i
                           className="fas fa-map-marker-alt"
-                          style={{ fontSize: '0.8rem', color: activeSede === i ? 'var(--primary)' : '#94a3b8', flexShrink: 0, transition: 'color 0.2s' }}
+                          style={{ fontSize: '0.8rem', color: activeSede === i ? 'var(--primary-text)' : '#94a3b8', flexShrink: 0, transition: 'color 0.2s' }}
                         ></i>
                         <span
                           className={activeSede === i ? 'text-primary-text dark:text-primary-on-dark' : 'text-slate-900 dark:text-white'}

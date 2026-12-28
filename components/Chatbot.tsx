@@ -448,7 +448,7 @@ export default function Chatbot() {
                 borderRadius: '1rem 1rem 1rem 0.25rem',
                 padding: '0.75rem 1rem',
                 fontSize: '0.82rem',
-                color: theme === 'dark' ? '#9CA3AF' : '#64748B',
+                color: theme === 'dark' ? '#CBD5E1' : '#64748B',
                 maxWidth: '90%',
               }}>
                 <i className="fas fa-circle-notch fa-spin" style={{ marginRight: '0.4rem' }}></i>
@@ -480,7 +480,7 @@ export default function Chatbot() {
                 onClick={() => setAiAnswer(null)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
@@ -535,7 +535,7 @@ export default function Chatbot() {
 
               {faqs.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.74rem', fontWeight: 600, color: theme === 'dark' ? '#9CA3AF' : '#64748B' }}>
+                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.74rem', fontWeight: 600, color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
                     Forse ti interessa anche:
                   </p>
                   {faqs.slice(0, 3).map((faq, i) => (
@@ -574,7 +574,7 @@ export default function Chatbot() {
                 onClick={() => setNotPertinent(false)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
@@ -584,7 +584,7 @@ export default function Chatbot() {
             </>
           ) : selected === null ? (
             <>
-              <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: theme === 'dark' ? '#9CA3AF' : '#64748B', textAlign: 'center' }}>
+              <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: theme === 'dark' ? '#CBD5E1' : '#64748B', textAlign: 'center' }}>
                 Scrivi una domanda qui sotto o scegline una per ricevere una risposta immediata
               </p>
               {faqs.map((faq, i) => (
@@ -658,7 +658,7 @@ export default function Chatbot() {
                 onClick={() => setSelected(null)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}

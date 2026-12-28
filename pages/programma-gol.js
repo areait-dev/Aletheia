@@ -46,7 +46,7 @@ function CourseCard({ title, icon, description, misura, target }) {
           </div>
           <span style={{
             fontSize: '0.63rem', fontWeight: 800, letterSpacing: '0.09em',
-            textTransform: 'uppercase', color: 'var(--primary-text)',
+            textTransform: 'uppercase', color: 'var(--primary-on-tint)',
             background: 'rgba(1,136,145,0.1)', padding: '0.22rem 0.6rem',
             borderRadius: '999px',
           }}>
@@ -63,11 +63,11 @@ function CourseCard({ title, icon, description, misura, target }) {
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          <span className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <i className="fas fa-tag" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
             {misura}
           </span>
-          <span className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <i className="fas fa-users" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
             {target}
           </span>
@@ -82,7 +82,7 @@ function CourseCard({ title, icon, description, misura, target }) {
           <a
             href="/contatti"
             style={{
-              fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)',
+              fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary-text)',
               textDecoration: 'none',
               
             }}
@@ -201,7 +201,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
         <div className="container">
           <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
             <div style={{ flex: 1, minWidth: '280px' }}>
-              <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-text)', marginBottom: '0.5rem' }}>
+              <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-on-tint)', marginBottom: '0.5rem' }}>
                 Il programma
               </span>
               <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', fontWeight: 900, marginBottom: '1rem', lineHeight: 1.25 }}>
@@ -244,7 +244,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
       <section id="percorsi" className="bg-slate-50 dark:bg-dark-bg" style={{ padding: '5rem 0' }}>
         <div className="container">
           <div style={{ marginBottom: '3rem', textAlign: 'center' }}>
-            <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-text)', marginBottom: '0.6rem' }}>
+            <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-on-tint)', marginBottom: '0.6rem' }}>
               Le 5 misure
             </span>
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', fontWeight: 900, margin: '0 0 0.75rem', lineHeight: 1.25 }}>
@@ -282,7 +282,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
       <section className="bg-white dark:bg-dark-card" style={{ padding: '5rem 0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-text)', marginBottom: '0.6rem' }}>
+            <span style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--primary-on-tint)', marginBottom: '0.6rem' }}>
               Il processo
             </span>
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)', fontWeight: 900, margin: 0, lineHeight: 1.25 }}>

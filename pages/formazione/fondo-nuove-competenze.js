@@ -112,7 +112,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           align-items: center;
           justify-content: center;
           background: rgba(0, 140, 149, 0.1);
-          color: var(--primary);
+          color: var(--primary-text);
           flex-shrink: 0;
         }
         .vantaggio-icon svg {
@@ -206,7 +206,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           align-items: center;
           justify-content: center;
           background: rgba(1,136,145, 0.1);
-          color: var(--primary);
+          color: var(--primary-text);
           flex-shrink: 0;
         }
         .bento-card .bento-icon svg {
@@ -379,7 +379,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           </div>
 
           <div style={{ marginTop: '2.5rem' }}>
-            <span className="page-hero-badge" style={{ color: '#04767D', background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.25)' }}>Servizi</span>
+            <span className="page-hero-badge" style={{ color: 'var(--primary-on-tint)', background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.25)' }}>Servizi</span>
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', fontWeight: 900, margin: 0 }}>
               Ci occupiamo di
             </h2>

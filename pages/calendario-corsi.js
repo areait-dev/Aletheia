@@ -131,14 +131,14 @@ export default function CalendarioCorsi({ calendario, oggi }) {
 
               {/* Filtro categoria */}
               <div className="mb-5">
-                <label className="block text-xs font-bold text-slate-600 dark:text-gray-400 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-600 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Categoria
                 </label>
                 <div className="flex flex-col gap-1">
                   <button
                     onClick={() => setCategoriaFiltro('')}
                     className={`text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      categoriaFiltro === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                      categoriaFiltro === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                     }`}
                   >
                     Tutte le categorie
@@ -148,7 +148,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                       key={cat.key}
                       onClick={() => setCategoriaFiltro(cat.key)}
                       className={`flex items-center gap-2 text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        categoriaFiltro === cat.key ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                        categoriaFiltro === cat.key ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                       }`}
                     >
                       <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: categoryColor[cat.key], flexShrink: 0 }} />
@@ -188,7 +188,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
               <div className="flex flex-col items-center justify-center py-20 text-center">
                 <i className="far fa-calendar-xmark text-4xl text-slate-300 dark:text-gray-600 mb-3" />
                 <p className="text-slate-600 dark:text-gray-300 text-lg font-medium">Nessun corso trovato</p>
-                <p className="text-slate-600 dark:text-gray-500 text-sm mt-1">Prova a modificare i filtri di ricerca</p>
+                <p className="text-slate-600 dark:text-gray-400 text-sm mt-1">Prova a modificare i filtri di ricerca</p>
               </div>
             ) : (
               <div className="flex flex-col gap-4">
@@ -217,7 +217,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                           >
                             <i
                               className="fas fa-calendar-days"
-                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : 'var(--primary)' }}
+                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : 'var(--primary-text)' }}
                             />
                           </div>
                           <div>
@@ -231,7 +231,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                         </div>
                         {corsi.length > 0 && (
                           <i
-                            className="fas fa-chevron-down text-slate-600 dark:text-gray-500 transition-transform flex-shrink-0"
+                            className="fas fa-chevron-down text-slate-600 dark:text-gray-300 transition-transform flex-shrink-0"
                             style={{ transform: aperto ? 'rotate(180deg)' : 'rotate(0deg)' }}
                           />
                         )}
@@ -243,7 +243,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                           {gruppiPerMese(corsi).map(([data, corsiDelGiorno]) => (
                             <div key={data} className="mt-6">
                               {/* Intestazione data gruppo */}
-                              <h4 className="text-sm font-bold text-slate-600 dark:text-gray-500 uppercase tracking-wider mb-3 pl-1">
+                              <h4 className="text-sm font-bold text-slate-600 dark:text-gray-300 uppercase tracking-wider mb-3 pl-1">
                                 {formatLongDate(data)}
                               </h4>
 
@@ -260,7 +260,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                     >
                                       {/* Data in evidenza */}
                                       <div className="flex sm:flex-col items-center justify-center sm:justify-start flex-shrink-0 sm:w-20 gap-2 sm:gap-0">
-                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--primary)', lineHeight: 1 }}>
+                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--primary-text)', lineHeight: 1 }}>
                                           {String(d).padStart(2, '0')}
                                         </span>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-text)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>

@@ -351,7 +351,7 @@ export default function ServiziAllaPersona({ servizi: SERVICES, pagina }) {
               }}
             >
               I nostri{' '}
-              <span style={{ color: 'var(--primary)' }}>servizi</span>
+              <span style={{ color: 'var(--primary-text)' }}>servizi</span>
             </h2>
             <p
               className="text-slate-600 dark:text-gray-300"

@@ -132,7 +132,7 @@ function ConsulenzaPAForm({ isDark }) {
   if (submitted) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '3rem 1rem', textAlign: 'center' }}>
-        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary)' }}>
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary-text)' }}>
           <i className="fas fa-check"></i>
         </div>
         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0 }}>Richiesta inviata!</h3>
@@ -141,7 +141,7 @@ function ConsulenzaPAForm({ isDark }) {
         </p>
         <button
           onClick={() => { azzera(); setFields(EMPTY_FORM); setErrors({}); }}
-          style={{ marginTop: '0.5rem', padding: '0.6rem 1.5rem', borderRadius: '999px', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ marginTop: '0.5rem', padding: '0.6rem 1.5rem', borderRadius: '999px', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary-text)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
         >
           Invia una nuova richiesta
         </button>
@@ -319,7 +319,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
         .pa-mepa-item .pa-mepa-icon {
           width: 32px; height: 32px; min-width: 32px; border-radius: 9px;
           display: flex; align-items: center; justify-content: center;
-          background: rgba(0,140,149,0.08); color: var(--primary);
+          background: rgba(0,140,149,0.08); color: var(--primary-text);
         }
         .dark .pa-mepa-item .pa-mepa-icon { background: rgba(1,136,145,0.12); color: #5FC2C8; }
         .pa-mepa-item span { font-size: 0.87rem; line-height: 1.6; color: #334155; padding-top: 0.4rem; }

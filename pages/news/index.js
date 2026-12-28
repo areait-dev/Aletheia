@@ -426,7 +426,7 @@ export default function NewsPage({ news: allNews, pagina }) {
                 width: '72px', height: '72px', borderRadius: '50%',
                 background: '#F0FDFA', border: '1px solid #CCFBF1',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.75rem', color: 'var(--primary)',
+                fontSize: '1.75rem', color: 'var(--primary-text)',
               }}>
               </div>
               <h3 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800 }}>

@@ -1764,7 +1764,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                   aria-selected={selectedTipo === tipo}
                   onClick={() => selectTipo(tipo)}
                   title={`${tipo === 'corso' ? 'Corso base' : 'Aggiornamento'}${durataTipo ? ` · ${durataTipo}` : ''}`}
-                  className={`switch-opt ${selectedTipo === tipo ? '' : 'text-slate-700 dark:text-[#9aa8a6]'}`}
+                  className={`switch-opt ${selectedTipo === tipo ? '' : 'text-slate-700 dark:text-[#b4c0be]'}`}
                 >
                   <span>{tipo === 'corso' ? 'Corso base' : 'Aggiornamento'}{durataTipo ? ` · ${durataTipo}` : ''}</span>
                 </button>
@@ -1795,7 +1795,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                     aria-selected={activeLivelloKey === key}
                     onClick={() => selectLivello(key)}
                     title={displayLabel}
-                    className={`switch-opt ${activeLivelloKey === key ? '' : 'text-slate-700 dark:text-[#9aa8a6]'}`}
+                    className={`switch-opt ${activeLivelloKey === key ? '' : 'text-slate-700 dark:text-[#b4c0be]'}`}
                   >
                     <span>{displayLabel}</span>
                   </button>
@@ -1946,7 +1946,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                   {contenutoLivello.moduli.map((modulo, i) => (
                     <tr key={i} className="border-t border-slate-200 dark:border-[rgba(255,255,255,0.08)]">
                       <td data-label="Modulo" className="text-slate-900 dark:text-white" style={{ padding: '1rem 1.25rem', fontWeight: 700, fontSize: '0.9rem', verticalAlign: 'top' }}>{modulo.titolo}</td>
-                      <td data-label="Durata" style={{ padding: '1rem 1.25rem', color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
+                      <td data-label="Durata" style={{ padding: '1rem 1.25rem', color: 'var(--primary-text)', fontWeight: 600, fontSize: '0.9rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
                         {modulo.durataOreTeoria != null
                           ? `Teoria: ${modulo.durataOreTeoria}h · Pratica: ${modulo.durataOrePratica}h`
                           : modulo.durataOre != null ? `${modulo.durataOre} ore` : '—'}
@@ -2011,7 +2011,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                         </div>
                       }
                     />
-                    <p className="text-slate-600 dark:text-gray-500" style={{ fontSize: '0.75rem', margin: '0.75rem 0 0', textAlign: 'center' }}>
+                    <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.75rem', margin: '0.75rem 0 0', textAlign: 'center' }}>
                       Riceverai una conferma entro 24-48 ore lavorative
                     </p>
                   </>

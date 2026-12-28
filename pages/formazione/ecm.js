@@ -59,9 +59,9 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
           color: var(--muted-text); border-bottom: 2px solid transparent; margin-bottom: -1px;
           transition: color 0.2s ease, border-color 0.2s ease;
         }
-        :global(.dark) .modalita-tab { color: rgba(255,255,255,0.4); }
-        .modalita-tab.active { color: var(--primary); border-color: #008C95; }
-        :global(.dark) .modalita-tab.active { color: var(--primary); border-color: #018891; }
+        :global(.dark) .modalita-tab { color: rgba(255,255,255,0.65); }
+        .modalita-tab.active { color: var(--primary-text); border-color: #008C95; }
+        :global(.dark) .modalita-tab.active { color: var(--primary-text); border-color: #018891; }
 
         .faq-grid-ecm { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; align-items: start; }
         @media (max-width: 800px) { .faq-grid-ecm { grid-template-columns: 1fr; } }
@@ -176,7 +176,7 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
                 <h3 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.75rem)', fontWeight: 900, marginBottom: '0.75rem', lineHeight: 1.3 }}>
                   Vuoi saperne di più sui corsi ECM?
                 </h3>
-                <p className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.95rem', lineHeight: 1.75, margin: '0 0 1.75rem' }}>
+                <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.95rem', lineHeight: 1.75, margin: '0 0 1.75rem' }}>
                   Il nostro team è a disposizione per fornirti tutte le informazioni sui corsi ECM disponibili e sui crediti formativi acquisibili.
                 </p>
 

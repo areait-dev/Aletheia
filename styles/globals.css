@@ -9,6 +9,7 @@
      nel tema scuro resta #008C95 (vedi html.dark). --primary-rgb serve al token Tailwind "primary" con le trasparenze. */
   --primary: #007780;
   --primary-rgb: 0 119 128;
+  --primary-on-tint: #006970; /* testo verde su tinta verde; nello scuro #99D1D5 (5,2:1 su #005358) */
   --primary-fill: #007780;   /* sfondi pieni con testo bianco, in entrambi i temi: 5,32:1 */
   --primary-strong: #006970; /* testo verde su sfondi tinti di verde: 5,7:1 sulla tinta al 10% */
   --primary-dark: #004D52;   /* Green 600 - primario scuro */
@@ -88,6 +89,7 @@ html.dark {
   color-scheme: dark;
   --primary: #008C95;
   --primary-rgb: 0 140 149;
+  --primary-on-tint: #99D1D5;
   --primary-text: #5FC2C8; /* = --primary-on-dark */
   --muted-text: #9CA3AF; /* 6,99:1 su #111827 */
   --placeholder: #B0B7C3; /* WCAG AA: 5,11:1 su input #374151, 7,67:1 su #1c2423 (#9CA3AF faceva 4,06:1) */
@@ -3099,7 +3101,7 @@ html.dark .mega-col-info h3 {
 }
 
 html.dark .mega-col-info p {
-  color: #9CA3AF !important;
+  color: #CBD5E1 !important;
 }
 
 .mega-calendar-btn {

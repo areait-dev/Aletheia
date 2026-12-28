@@ -306,7 +306,7 @@ function ConsulenzaForm({ isDark }) {
   if (submitted) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '3rem 1rem', textAlign: 'center' }}>
-        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary)' }}>
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary-text)' }}>
           <i className="fas fa-check"></i>
         </div>
         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0 }}>Richiesta inviata!</h3>
@@ -315,7 +315,7 @@ function ConsulenzaForm({ isDark }) {
         </p>
         <button
           onClick={() => { azzera(); setFields(EMPTY_FORM); setErrors({}); }}
-          style={{ marginTop: '0.5rem', padding: '0 1.5rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ marginTop: '0.5rem', padding: '0 1.5rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary-text)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
         >
           Invia una nuova richiesta
         </button>
@@ -402,8 +402,8 @@ function ConsulenzaForm({ isDark }) {
         />
         <label htmlFor="obb-privacy" style={{ fontSize: '0.8rem', lineHeight: 1.6, cursor: 'pointer', color: isDark ? 'rgba(255,255,255,0.65)' : '#475569' }}>
           Ho letto e accetto la{' '}
-          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
-          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: 'var(--primary)' }}>*</span>
+          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
+          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: 'var(--primary-text)' }}>*</span>
         </label>
       </div>
       {errors.privacy && <p style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
@@ -496,7 +496,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           font-size: 0.85rem;
           font-weight: 700;
           letter-spacing: 0.04em;
-          color: var(--primary);
+          color: var(--primary-text);
         }
         :global(.dark) .stream-numbers span {
           color: #6EE7B7;
@@ -541,7 +541,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
             display: block;
             font-size: 0.85rem;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--primary-text);
             margin-bottom: 0.5rem;
           }
           :global(.dark) .stream-col .stream-n-mobile {

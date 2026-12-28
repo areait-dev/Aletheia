@@ -61,7 +61,7 @@ function NewsCard({ news }) {
 
       {/* Contenuto */}
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', flex: 1 }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-text)' }}>
           {formatDate(news.date)}
         </span>
 
@@ -100,7 +100,7 @@ function NewsCard({ news }) {
             marginTop: '0.25rem',
             fontSize: '0.82rem',
             fontWeight: 700,
-            color: 'var(--primary)',
+            color: 'var(--primary-text)',
             textDecoration: 'none',
           }}
         >
@@ -685,7 +685,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.45rem',
                   fontSize: '0.875rem', fontWeight: 700,
-                  color: 'var(--primary)', textDecoration: 'none',
+                  color: 'var(--primary-text)', textDecoration: 'none',
                 }}
               >
                 Tutte le news
