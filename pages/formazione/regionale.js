@@ -223,19 +223,21 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
             {/* Colonna sinistra - elenco testuale, 7/12 */}
             <ul className="lg:col-span-7" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {requisiti.map((r, i) => (
-                <Reveal key={r.text} delay={i * 45}>
-                  <li
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '1.1rem',
-                      padding: '0.9rem 0',
-                    }}
-                  >
-                    <i className={r.icon} style={{ color: 'var(--primary)', fontSize: '1.05rem', width: '1.4rem', textAlign: 'center', marginTop: '0.1rem', flexShrink: 0 }}></i>
-                    <span className="text-slate-800 dark:text-gray-200" style={{ fontSize: '1rem', fontWeight: 500, lineHeight: 1.6 }}>{r.text}</span>
-                  </li>
-                </Reveal>
+                <li key={r.text}>
+                  <Reveal delay={i * 45}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '1.1rem',
+                        padding: '0.9rem 0',
+                      }}
+                    >
+                      <i className={r.icon} style={{ color: 'var(--primary)', fontSize: '1.05rem', width: '1.4rem', textAlign: 'center', marginTop: '0.1rem', flexShrink: 0 }}></i>
+                      <span className="text-slate-800 dark:text-gray-200" style={{ fontSize: '1rem', fontWeight: 500, lineHeight: 1.6 }}>{r.text}</span>
+                    </div>
+                  </Reveal>
+                </li>
               ))}
             </ul>
 

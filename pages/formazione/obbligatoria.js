@@ -5,6 +5,7 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { getCalendario, daysByCategory, oggiItalia } from '../../lib/wp-calendario';
 import NuoveDateInArrivo from '../../components/NuoveDateInArrivo';
+import { useCampoAccessibile } from '../../lib/campo-accessibile';
 import { isrOptions } from '../../lib/wp';
 import { getFaqs } from '../../lib/wp-faq';
 import { getSchede } from '../../lib/wp-schede';
@@ -240,14 +241,16 @@ function CorsiObbligatoriTabs({ giorni, isDark }) {
 }
 
 function FormField({ label, required, children, isDark, error }) {
+  // collega etichetta, campo e messaggio d'errore (lib/campo-accessibile.tsx)
+  const { campo, htmlFor, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <label style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
+      <label htmlFor={htmlFor} style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
         {label}{required && <span style={{ color: 'var(--primary-text)', marginLeft: '2px' }}>*</span>}
       </label>
-      {children}
+      {campo}
       {error && (
-        <span role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
+        <span id={erroreId} role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
           <i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{error}
         </span>
       )}
