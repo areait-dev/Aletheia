@@ -1180,7 +1180,7 @@ html.dark .section-badge {
   white-space: nowrap;
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  color: #04767D; /* WCAG AA su bianco (6.4:1) */
+  color: var(--primary-strong); /* 5,7:1 sulla tinta verde; resta leggibile anche durante la dissolvenza delle card */
   background: rgba(0,140,149,0.1);
 }
 html.dark .badge-chip {

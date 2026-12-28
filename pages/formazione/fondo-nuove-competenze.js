@@ -134,7 +134,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
         .vantaggio-item p {
           font-size: 0.9rem;
           font-weight: 400;
-          color: #64748b;
+          color: #475569; /* su #f4f6f9 7:1; #64748b faceva 4,39:1 */
           margin: 0;
           line-height: 1.75;
         }

@@ -179,9 +179,9 @@ function ShareBar() {
       </button>
 
       <button onClick={shareFacebook} title="Condividi su Facebook" aria-label="Condividi su Facebook"
-        style={{ ...btnBase, background: '#fff', color: '#1877F2', borderColor: '#BFDBFE' }}
-        onMouseEnter={(e) => Object.assign(e.currentTarget.style, { background: '#1877F2', color: '#fff', borderColor: '#1877F2' })}
-        onMouseLeave={(e) => Object.assign(e.currentTarget.style, { background: '#fff', color: '#1877F2', borderColor: '#BFDBFE' })}>
+        style={{ ...btnBase, background: '#fff', color: '#0E65D9', borderColor: '#BFDBFE' }}
+        onMouseEnter={(e) => Object.assign(e.currentTarget.style, { background: '#0E65D9', color: '#fff', borderColor: '#0E65D9' })}
+        onMouseLeave={(e) => Object.assign(e.currentTarget.style, { background: '#fff', color: '#0E65D9', borderColor: '#BFDBFE' })}>
         <i className="fab fa-facebook-f" style={{ fontSize: '0.85rem' }} /> Facebook
       </button>
 
