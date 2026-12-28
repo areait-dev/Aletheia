@@ -22,7 +22,7 @@ export default function ArchivioTesto({ testo, className = '' }: ArchivioTestoPr
             <ul key={i} className="space-y-2 mb-4 last:mb-0">
               {righe.map((riga, j) => (
                 <li key={j} className="flex items-start gap-2.5">
-                  <span className="mt-2 w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: '#008C95' }} />
+                  <span className="mt-2 w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: 'var(--primary-fill)' }} />
                   <span>{riga.replace(/^-\s*/, '')}</span>
                 </li>
               ))}

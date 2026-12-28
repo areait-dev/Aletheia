@@ -59,19 +59,19 @@ function AvvisoCard({ badge, logo, title, text, durata, modalita, href, external
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           {durata && (
             <span className="text-slate-600 dark:text-gray-300" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem' }}>
-              <i className="fas fa-clock" style={{ color: '#008C95', fontSize: '0.7rem' }}></i>
+              <i className="fas fa-clock" style={{ color: 'var(--primary)', fontSize: '0.7rem' }}></i>
               {durata}
             </span>
           )}
           <span className="text-slate-600 dark:text-gray-300" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem' }}>
-            <i className="fas fa-laptop" style={{ color: '#008C95', fontSize: '0.7rem' }}></i>
+            <i className="fas fa-laptop" style={{ color: 'var(--primary)', fontSize: '0.7rem' }}></i>
             {modalita}
           </span>
         </div>
 
         <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingTop: '0.75rem', borderTop: '1px solid' }}>
           {clickable ? (
-            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#008C95', display: 'flex', alignItems: 'center', gap: '0.3rem', opacity: hovered ? 1 : 0.6, transition: 'opacity 0.2s' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
               Scopri {durata ? 'il corso' : 'i corsi'}
             </span>
           ) : (
@@ -232,7 +232,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
                       padding: '0.9rem 0',
                     }}
                   >
-                    <i className={r.icon} style={{ color: '#008C95', fontSize: '1.05rem', width: '1.4rem', textAlign: 'center', marginTop: '0.1rem', flexShrink: 0 }}></i>
+                    <i className={r.icon} style={{ color: 'var(--primary)', fontSize: '1.05rem', width: '1.4rem', textAlign: 'center', marginTop: '0.1rem', flexShrink: 0 }}></i>
                     <span className="text-slate-800 dark:text-gray-200" style={{ fontSize: '1rem', fontWeight: 500, lineHeight: 1.6 }}>{r.text}</span>
                   </li>
                 </Reveal>
@@ -273,7 +273,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
                   fontSize: '0.92rem',
                   fontWeight: 700,
                   color: '#fff',
-                  background: '#008C95',
+                  background: 'var(--primary-fill)',
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -320,7 +320,7 @@ export default function FormazioneRegionale({ faqs, avvisi, requisiti, puntiDiFo
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: '#008C95', flexShrink: 0 }}></i>
+                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   {isOpen && (
                     <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.4rem 1.4rem', lineHeight: 1.75, fontSize: '0.9rem' }}>

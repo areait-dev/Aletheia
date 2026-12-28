@@ -15,7 +15,7 @@ const MESI = [
 const MESI_ABBR = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
 
 const categoryColor = {
-  'regionale-fse': '#018891',
+  'regionale-fse': '#006970',
   'obbligatoria': '#F59E0B',
   'professionale': '#6366F1',
 };
@@ -98,7 +98,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
 
       {/* HERO - stesso gradiente della pagina news */}
       <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#004D52] min-h-[320px] flex items-center pt-28 pb-12 px-5 sm:px-6 md:pt-32 md:pb-16">
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: '#008C95' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'var(--primary-fill)' }} />
         <div className="max-w-6xl mx-auto w-full">
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
@@ -213,11 +213,11 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                         <div className="flex items-center gap-4">
                           <div
                             className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
-                            style={{ background: aperto ? '#008C95' : 'rgba(0,140,149,0.1)' }}
+                            style={{ background: aperto ? 'var(--primary-fill)' : 'rgba(0,140,149,0.1)' }}
                           >
                             <i
                               className="fas fa-calendar-days"
-                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : '#008C95' }}
+                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : 'var(--primary)' }}
                             />
                           </div>
                           <div>
@@ -260,7 +260,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                     >
                                       {/* Data in evidenza */}
                                       <div className="flex sm:flex-col items-center justify-center sm:justify-start flex-shrink-0 sm:w-20 gap-2 sm:gap-0">
-                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: '#008C95', lineHeight: 1 }}>
+                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--primary)', lineHeight: 1 }}>
                                           {String(d).padStart(2, '0')}
                                         </span>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-text)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
@@ -280,7 +280,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                             background: `${categoryColor[corso.categoria]}1f`,
                                             border: `1px solid ${categoryColor[corso.categoria]}55`,
                                             fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
-                                            color: categoryColor[corso.categoria],
+                                            color: corso.categoria === 'regionale-fse' ? 'var(--primary-text)' : categoryColor[corso.categoria],
                                           }}>
                                             {categoryLabel[corso.categoria]}
                                           </span>
@@ -350,9 +350,9 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                           <a
                                             href={corso.href || `/corsi/${corso.slug}`}
                                             className="inline-flex items-center justify-center text-white font-bold text-sm px-6 min-h-[44px] rounded-full no-underline transition-colors whitespace-nowrap"
-                                            style={{ background: '#008C95' }}
+                                            style={{ background: 'var(--primary-fill)' }}
                                             onMouseEnter={(e) => (e.currentTarget.style.background = '#006B73')}
-                                            onMouseLeave={(e) => (e.currentTarget.style.background = '#008C95')}
+                                            onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--primary-fill)')}
                                           >
                                             Prenota il tuo posto
                                           </a>

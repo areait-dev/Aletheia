@@ -214,7 +214,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                     width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0,
                     background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.2)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.9rem', color: '#018891',
+                    fontSize: '0.9rem', color: 'var(--primary-on-dark)',
                   }}>
                     <i className={item.icon}></i>
                   </div>
@@ -255,7 +255,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                 }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = 'rgba(1,136,145,0.15)';
-                    e.currentTarget.style.color = '#018891';
+                    e.currentTarget.style.color = 'var(--primary-on-dark)';
                     e.currentTarget.style.borderColor = 'rgba(1,136,145,0.3)';
                   }}
                   onMouseLeave={(e) => {
@@ -286,7 +286,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                   width: '72px', height: '72px', borderRadius: '50%',
                   background: 'rgba(1,136,145,0.15)', border: '2px solid #018891',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '2rem', color: '#018891',
+                  fontSize: '2rem', color: 'var(--primary-on-dark)',
                 }}>
                   <i className="fas fa-check"></i>
                 </div>
@@ -463,7 +463,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                       <div style={{
                         width: '18px', height: '18px', borderRadius: '5px',
                         border: `2px solid ${errors.privacy ? '#F87171' : fields.privacy ? '#018891' : 'rgba(255,255,255,0.2)'}`,
-                        background: fields.privacy ? '#018891' : 'transparent',
+                        background: fields.privacy ? 'var(--primary-fill)' : 'transparent',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'all 0.2s ease',
                       }}>

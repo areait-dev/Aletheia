@@ -50,13 +50,13 @@ async function getPageStaticProps({ params, preview = false, previewData }) {
 function getCategory(slug) {
   if (/sicurezza|accordo-stato|obbligatori/.test(slug)) return { label: 'Sicurezza sul lavoro', color: '#F59E0B' };
   if (/intelligenza|ai|digitale/.test(slug)) return { label: 'Innovazione', color: '#6366F1' };
-  if (/formazione|corsi|gol|fse/.test(slug)) return { label: 'Formazione', color: '#018891' };
-  if (/lavoro|lavoratori|imprese|assumere/.test(slug)) return { label: 'Mercato del lavoro', color: '#008C95' };
+  if (/formazione|corsi|gol|fse/.test(slug)) return { label: 'Formazione', color: '#5FC2C8' };
+  if (/lavoro|lavoratori|imprese|assumere/.test(slug)) return { label: 'Mercato del lavoro', color: '#5FC2C8' };
   if (/sicilia|microchip/.test(slug)) return { label: 'Sicilia', color: '#EC4899' };
   if (/smart-working/.test(slug)) return { label: 'Smart Working', color: '#8B5CF6' };
   if (/empowerment|femminile/.test(slug)) return { label: 'Parità di genere', color: '#F43F5E' };
   if (/credito|imposta|bonus/.test(slug)) return { label: 'Agevolazioni', color: '#F97316' };
-  return { label: 'News', color: '#008C95' };
+  return { label: 'News', color: '#5FC2C8' };
 }
 
 function getTags(slug) {
@@ -186,7 +186,7 @@ function ShareBar() {
       </button>
 
       <button onClick={copyLink} title={copied ? 'Link copiato!' : 'Copia link'} aria-label="Copia link"
-        style={{ ...btnBase, background: copied ? '#008C95' : '#fff', color: copied ? '#fff' : '#64748B', borderColor: copied ? '#008C95' : '#E2E8F0', marginLeft: 'auto' }}>
+        style={{ ...btnBase, background: copied ? 'var(--primary-fill)' : '#fff', color: copied ? '#fff' : '#64748B', borderColor: copied ? '#008C95' : '#E2E8F0', marginLeft: 'auto' }}>
         <i className={copied ? 'fas fa-check' : 'fas fa-link'} style={{ fontSize: '0.8rem' }} />
         {copied ? 'Copiato!' : 'Copia link'}
       </button>
@@ -212,8 +212,8 @@ function RelatedCardSmall({ article }) {
         )}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', minWidth: 0 }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#008C95' }}>{formatDate(article.date)}</span>
-        <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.8rem', fontWeight: 700, color: hovered ? '#008C95' : undefined, lineHeight: 1.35, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--primary)' }}>{formatDate(article.date)}</span>
+        <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.8rem', fontWeight: 700, color: hovered ? 'var(--primary)' : undefined, lineHeight: 1.35, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
         </span>
       </div>
@@ -239,8 +239,8 @@ function RelatedCardLarge({ article }) {
         )}
       </div>
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
-        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#008C95' }}>{formatDate(article.date)}</span>
-        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? '#008C95' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary)' }}>{formatDate(article.date)}</span>
+        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
         </h4>
         <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, fontSize: '0.8rem', lineHeight: 1.6, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', flex: 1 }}>
@@ -387,7 +387,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
       <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#004D52] min-h-[320px] flex items-center pt-28 pb-12 md:pt-32 md:pb-16">
 
         {/* Linea accent turchese in cima */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: '#008C95' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'var(--primary-fill)' }} />
 
         {/* Contenuto hero: stesso contenitore (.container) del corpo dell'articolo, così badge, titolo e data partono dallo stesso bordo sinistro del testo
             (prima era max-w-5xl centrato: a 1440px il titolo partiva a 208px e il testo a 120px). */}
@@ -511,7 +511,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                 <Link href="/news" className="bg-white dark:bg-dark-card border border-slate-200 dark:border-[rgba(255,255,255,0.08)] text-slate-700 dark:text-gray-200" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.4rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', transition: 'all 0.2s' }}>
                   ← Torna alle notizie
                 </Link>
-                <a href="/contatti" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.5rem', borderRadius: '999px', background: '#008C95', color: '#fff', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,140,149,0.28)', transition: 'all 0.2s' }}
+                <a href="/contatti" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.5rem', borderRadius: '999px', background: 'var(--primary-fill)', color: '#fff', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,140,149,0.28)', transition: 'all 0.2s' }}
                   onMouseEnter={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(0,140,149,0.45)' })}
                   onMouseLeave={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(0)', boxShadow: '0 4px 16px rgba(0,140,149,0.28)' })}>
                   Contattaci
@@ -535,7 +535,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                     ))}
                   </div>
                   <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid' }}>
-                    <Link href="/news" style={{ fontSize: '0.8rem', fontWeight: 700, color: '#008C95', textDecoration: 'none' }}>
+                    <Link href="/news" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary)', textDecoration: 'none' }}>
                       Vedi tutte le notizie →
                     </Link>
                   </div>
@@ -571,7 +571,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                   <p style={{ margin: '0 0 1.25rem', fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.55 }}>
                     Il nostro team è a tua disposizione per rispondere a qualsiasi domanda.
                   </p>
-                  <a href="/contatti" style={{ display: 'block', padding: '0.7rem 1rem', borderRadius: '999px', background: '#008C95', color: '#fff', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,140,149,0.4)', transition: 'all 0.2s' }}
+                  <a href="/contatti" style={{ display: 'block', padding: '0.7rem 1rem', borderRadius: '999px', background: 'var(--primary-fill)', color: '#fff', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,140,149,0.4)', transition: 'all 0.2s' }}
                     onMouseEnter={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(0,140,149,0.55)' })}
                     onMouseLeave={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(0)', boxShadow: '0 4px 16px rgba(0,140,149,0.4)' })}>
                     Contattaci ora
@@ -595,7 +595,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                 Potrebbe interessarti
               </h2>
             </div>
-            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', fontWeight: 700, color: '#008C95', textDecoration: 'none' }}>
+            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', fontWeight: 700, color: 'var(--primary)', textDecoration: 'none' }}>
               Tutte le notizie →
             </Link>
           </div>
@@ -608,7 +608,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
 
           {/* Bottone "Torna alle notizie" ben visibile */}
           <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
-            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem', padding: '0.875rem 2.25rem', borderRadius: '999px', background: '#008C95', color: '#fff', fontWeight: 700, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 4px 20px rgba(0,140,149,0.3)', transition: 'all 0.2s' }}
+            <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem', padding: '0.875rem 2.25rem', borderRadius: '999px', background: 'var(--primary-fill)', color: '#fff', fontWeight: 700, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 4px 20px rgba(0,140,149,0.3)', transition: 'all 0.2s' }}
               onMouseEnter={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(-3px)', boxShadow: '0 10px 30px rgba(0,140,149,0.45)' })}
               onMouseLeave={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(0)', boxShadow: '0 4px 20px rgba(0,140,149,0.3)' })}>
               ← Torna alle notizie

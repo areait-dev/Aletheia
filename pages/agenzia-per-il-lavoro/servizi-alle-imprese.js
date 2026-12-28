@@ -414,7 +414,7 @@ export default function ServiziAlleImprese({ servizi: SERVICES, perche: WHY_US, 
             }}>
               Perché{' '}
               <span style={{
-                background: 'linear-gradient(90deg, #008C95, #10B981)',
+                background: 'linear-gradient(90deg, var(--primary), var(--primary-text))',
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
               }}>
                 sceglierci

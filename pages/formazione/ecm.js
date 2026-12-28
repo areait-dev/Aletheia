@@ -60,8 +60,8 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
           transition: color 0.2s ease, border-color 0.2s ease;
         }
         :global(.dark) .modalita-tab { color: rgba(255,255,255,0.4); }
-        .modalita-tab.active { color: #008C95; border-color: #008C95; }
-        :global(.dark) .modalita-tab.active { color: #018891; border-color: #018891; }
+        .modalita-tab.active { color: var(--primary); border-color: #008C95; }
+        :global(.dark) .modalita-tab.active { color: var(--primary); border-color: #018891; }
 
         .faq-grid-ecm { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; align-items: start; }
         @media (max-width: 800px) { .faq-grid-ecm { grid-template-columns: 1fr; } }
@@ -149,7 +149,7 @@ export default function FormazioneECM({ faqs, modalita, pagina }) {
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: isDark ? '#5FC2C8' : '#008C95', flexShrink: 0 }}></i>
+                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   {isOpen && (
                     <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.4rem 1.4rem', lineHeight: 1.75, fontSize: '0.9rem' }}>

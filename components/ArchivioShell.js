@@ -34,7 +34,7 @@ export function DocumentiLista({ documenti }) {
             target="_blank"
             rel="noopener noreferrer"
             className="text-white"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.55rem 1.1rem', borderRadius: '999px', background: '#008C95', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.55rem 1.1rem', borderRadius: '999px', background: 'var(--primary-fill)', fontWeight: 700, fontSize: '0.82rem', textDecoration: 'none' }}
           >
             <i className="fas fa-download"></i> Scarica PDF
           </a>

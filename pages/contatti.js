@@ -383,7 +383,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                         <i
                           className="fas fa-map-marker-alt"
-                          style={{ fontSize: '0.8rem', color: activeSede === i ? '#008C95' : '#94a3b8', flexShrink: 0, transition: 'color 0.2s' }}
+                          style={{ fontSize: '0.8rem', color: activeSede === i ? 'var(--primary)' : '#94a3b8', flexShrink: 0, transition: 'color 0.2s' }}
                         ></i>
                         <span
                           className={activeSede === i ? 'text-primary-text dark:text-primary-on-dark' : 'text-slate-900 dark:text-white'}
@@ -432,7 +432,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                     className="bg-slate-50 dark:bg-[#1c2423] text-slate-600 dark:text-gray-300"
                     style={{ width: '100%', height: '100%', minHeight: '200px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', padding: '1.5rem', textAlign: 'center' }}
                   >
-                    <i className="fas fa-map-location-dot" style={{ fontSize: '1.5rem', color: '#008C95' }}></i>
+                    <i className="fas fa-map-location-dot" style={{ fontSize: '1.5rem', color: 'var(--primary)' }}></i>
                     <p style={{ margin: 0, fontSize: '0.85rem', maxWidth: '280px' }}>
                       La mappa è un contenuto di Google Maps e usa cookie di terze parti: la mostriamo solo se lo vuoi.
                     </p>

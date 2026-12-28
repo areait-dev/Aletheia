@@ -73,7 +73,7 @@ export default function CoursePricingSidebar({
         {whatsappHref && (
           <a
             href={whatsappHref} target="_blank" rel="noopener noreferrer"
-            className="w-full text-center !mt-0 py-2 font-medium text-xs no-underline text-slate-600 dark:text-[#9aa8a6] hover:text-[#018891] dark:hover:text-primary-on-dark bg-transparent flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full text-center !mt-0 py-2 font-medium text-xs no-underline text-slate-600 dark:text-[#9aa8a6] hover:text-primary-text dark:hover:text-primary-on-dark bg-transparent flex items-center justify-center gap-1.5 transition-colors"
           >
             <i className="fab fa-whatsapp text-sm text-[#018891]"></i> Parla con un consulente su WhatsApp
           </a>

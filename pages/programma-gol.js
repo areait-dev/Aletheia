@@ -38,11 +38,11 @@ function CourseCard({ title, icon, description, misura, target }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <div style={{
             width: '48px', height: '48px', borderRadius: '12px', flexShrink: 0,
-            background: hovered ? '#018891' : 'rgba(1,136,145,0.1)',
+            background: hovered ? 'var(--primary-fill)' : 'rgba(1,136,145,0.1)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'all 0.25s ease',
           }}>
-            <i className={icon} style={{ fontSize: '1.2rem', color: hovered ? '#fff' : '#018891' }}></i>
+            <i className={icon} style={{ fontSize: '1.2rem', color: hovered ? '#fff' : 'var(--primary)' }}></i>
           </div>
           <span style={{
             fontSize: '0.63rem', fontWeight: 800, letterSpacing: '0.09em',
@@ -64,11 +64,11 @@ function CourseCard({ title, icon, description, misura, target }) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
           <span className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <i className="fas fa-tag" style={{ color: '#018891', fontSize: '0.65rem' }}></i>
+            <i className="fas fa-tag" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
             {misura}
           </span>
           <span className="text-slate-600 dark:text-gray-400" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-            <i className="fas fa-users" style={{ color: '#018891', fontSize: '0.65rem' }}></i>
+            <i className="fas fa-users" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
             {target}
           </span>
         </div>
@@ -76,16 +76,15 @@ function CourseCard({ title, icon, description, misura, target }) {
         <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ paddingTop: '0.75rem', borderTop: '1px solid', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{
             fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary-text)',
-            opacity: hovered ? 1 : 0.55, transition: 'opacity 0.2s',
           }}>
             100% Finanziato
           </span>
           <a
             href="/contatti"
             style={{
-              fontSize: '0.78rem', fontWeight: 700, color: '#008C95',
+              fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)',
               textDecoration: 'none',
-              opacity: hovered ? 1 : 0.55, transition: 'opacity 0.2s',
+              
             }}
           >
             Richiedi info →
@@ -230,7 +229,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
                 ].map((item, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(1,136,145,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <i className={item.icon} style={{ fontSize: '0.85rem', color: '#018891' }}></i>
+                      <i className={item.icon} style={{ fontSize: '0.85rem', color: 'var(--primary)' }}></i>
                     </div>
                     <span className="text-brand-700 dark:text-brand-200" style={{ fontSize: '0.875rem', fontWeight: 600 }}>{item.label}</span>
                   </div>
@@ -271,7 +270,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
             gap: '1.25rem',
             flexWrap: 'wrap',
           }}>
-            <i className="fas fa-info-circle" style={{ color: '#018891', fontSize: '1.25rem', flexShrink: 0 }}></i>
+            <i className="fas fa-info-circle" style={{ color: 'var(--primary)', fontSize: '1.25rem', flexShrink: 0 }}></i>
             <p className="text-brand-700 dark:text-brand-200" style={{ margin: 0, fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.6 }}>
               Tutti i percorsi G.O.L. sono <strong>completamente gratuiti</strong> per i beneficiari. Contattaci per verificare la tua eleggibilità e avviare la presa in carico personalizzata.
             </p>
@@ -301,7 +300,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   <span style={{ fontSize: '0.65rem', fontWeight: 900, color: 'var(--primary-text)', letterSpacing: '0.08em' }}>STEP {item.step}</span>
                   <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(1,136,145,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <i className={item.icon} style={{ fontSize: '1.1rem', color: '#018891' }}></i>
+                    <i className={item.icon} style={{ fontSize: '1.1rem', color: 'var(--primary)' }}></i>
                   </div>
                 </div>
                 <h3 className="text-slate-900 dark:text-white" style={{ fontSize: '1rem', fontWeight: 800, margin: 0 }}>{item.title}</h3>

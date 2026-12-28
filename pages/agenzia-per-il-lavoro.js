@@ -61,7 +61,7 @@ function NewsCard({ news }) {
 
       {/* Contenuto */}
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', flex: 1 }}>
-        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#008C95' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary)' }}>
           {formatDate(news.date)}
         </span>
 
@@ -100,7 +100,7 @@ function NewsCard({ news }) {
             marginTop: '0.25rem',
             fontSize: '0.82rem',
             fontWeight: 700,
-            color: '#008C95',
+            color: 'var(--primary)',
             textDecoration: 'none',
           }}
         >
@@ -342,7 +342,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                       color: 'rgba(255,255,255,0.8)',
                     }}
                   >
-                    <i className="fas fa-check-circle" style={{ color: '#018891', fontSize: '0.75rem' }}></i>
+                    <i className="fas fa-check-circle" style={{ color: 'var(--primary)', fontSize: '0.75rem' }}></i>
                     {item}
                   </li>
                 ))}
@@ -412,7 +412,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                       color: 'rgba(255,255,255,0.8)',
                     }}
                   >
-                    <i className="fas fa-check-circle" style={{ color: '#018891', fontSize: '0.75rem' }}></i>
+                    <i className="fas fa-check-circle" style={{ color: 'var(--primary)', fontSize: '0.75rem' }}></i>
                     {item}
                   </li>
                 ))}
@@ -548,7 +548,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                   <button
                     onClick={() => setLocationFilter(null)}
                     className={locationFilter === null
-                      ? 'bg-[#008C95] text-white'
+                      ? 'bg-[var(--primary-fill)] text-white'
                       : 'bg-white dark:bg-dark-card text-slate-600 dark:text-gray-300 border border-slate-200 dark:border-[rgba(255,255,255,0.08)]'}
                     style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.35rem 0.9rem', borderRadius: '999px', cursor: 'pointer' }}
                   >
@@ -559,7 +559,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                       key={loc}
                       onClick={() => setLocationFilter(loc)}
                       className={locationFilter === loc
-                        ? 'bg-[#008C95] text-white'
+                        ? 'bg-[var(--primary-fill)] text-white'
                         : 'bg-white dark:bg-dark-card text-slate-600 dark:text-gray-300 border border-slate-200 dark:border-[rgba(255,255,255,0.08)]'}
                       style={{ fontSize: '0.75rem', fontWeight: 700, padding: '0.35rem 0.9rem', borderRadius: '999px', cursor: 'pointer' }}
                     >
@@ -575,7 +575,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.55rem',
                   padding: '0.8rem 1.75rem', borderRadius: '999px',
-                  background: '#008C95',
+                  background: 'var(--primary-fill)',
                   color: '#fff', fontWeight: 700, fontSize: '0.9rem',
                   textDecoration: 'none',
                   boxShadow: '0 4px 20px rgba(0,140,149,0.35)',
@@ -623,19 +623,19 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                           {job.location && (
                             <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                              <i className="fas fa-map-marker-alt" style={{ color: '#008C95', fontSize: '0.65rem' }}></i>
+                              <i className="fas fa-map-marker-alt" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
                               {job.location}
                             </span>
                           )}
                           {job.contractType && (
                             <span className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                              <i className="fas fa-clock" style={{ color: '#008C95', fontSize: '0.65rem' }}></i>
+                              <i className="fas fa-clock" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}></i>
                               {job.contractType}
                             </span>
                           )}
                         </div>
                       </div>
-                      <i className="fas fa-arrow-right" style={{ color: '#008C95', fontSize: '0.85rem', flexShrink: 0 }}></i>
+                      <i className="fas fa-arrow-right" style={{ color: 'var(--primary)', fontSize: '0.85rem', flexShrink: 0 }}></i>
                     </motion.a>
                   ))}
                 </AnimatePresence>
@@ -685,7 +685,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '0.45rem',
                   fontSize: '0.875rem', fontWeight: 700,
-                  color: '#008C95', textDecoration: 'none',
+                  color: 'var(--primary)', textDecoration: 'none',
                 }}
               >
                 Tutte le news

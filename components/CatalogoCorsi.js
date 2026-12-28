@@ -291,7 +291,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
           {/* CTA box */}
           <div
             className="rounded-2xl p-5 text-white text-center"
-            style={{ background: 'linear-gradient(135deg, #008C95 0%, #006B73 100%)' }}
+            style={{ background: 'linear-gradient(135deg, var(--primary-fill) 0%, #006B73 100%)' }}
           >
             <p className="text-sm font-semibold mb-1">Hai bisogno di aiuto?</p>
             <p className="text-xs text-white/75 mb-4">Il nostro team è a tua disposizione</p>

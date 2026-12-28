@@ -63,8 +63,8 @@ function AreaCard({ icon, title, text }) {
     >
       <div style={{ height: '3px', background: 'linear-gradient(90deg, #008C95, #10B981)', opacity: hovered ? 1 : 0, transition: 'opacity 0.25s ease' }} />
       <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
-        <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: hovered ? '#008C95' : 'rgba(0,140,149,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.25s ease' }}>
-          <i className={icon} style={{ fontSize: '1.2rem', color: hovered ? '#fff' : '#008C95' }}></i>
+        <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: hovered ? 'var(--primary-fill)' : 'rgba(0,140,149,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.25s ease' }}>
+          <i className={icon} style={{ fontSize: '1.2rem', color: hovered ? '#fff' : 'var(--primary)' }}></i>
         </div>
         <h3 className="text-slate-900 dark:text-white" style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, lineHeight: 1.3 }}>{title}</h3>
         <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.87rem', lineHeight: 1.75, margin: 0, flex: 1 }}>{text}</p>
@@ -132,7 +132,7 @@ function ConsulenzaPAForm({ isDark }) {
   if (submitted) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '3rem 1rem', textAlign: 'center' }}>
-        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: '#008C95' }}>
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary)' }}>
           <i className="fas fa-check"></i>
         </div>
         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0 }}>Richiesta inviata!</h3>
@@ -141,7 +141,7 @@ function ConsulenzaPAForm({ isDark }) {
         </p>
         <button
           onClick={() => { azzera(); setFields(EMPTY_FORM); setErrors({}); }}
-          style={{ marginTop: '0.5rem', padding: '0.6rem 1.5rem', borderRadius: '999px', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: '#008C95', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ marginTop: '0.5rem', padding: '0.6rem 1.5rem', borderRadius: '999px', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
         >
           Invia una nuova richiesta
         </button>
@@ -319,7 +319,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
         .pa-mepa-item .pa-mepa-icon {
           width: 32px; height: 32px; min-width: 32px; border-radius: 9px;
           display: flex; align-items: center; justify-content: center;
-          background: rgba(0,140,149,0.08); color: #008C95;
+          background: rgba(0,140,149,0.08); color: var(--primary);
         }
         .dark .pa-mepa-item .pa-mepa-icon { background: rgba(1,136,145,0.12); color: #5FC2C8; }
         .pa-mepa-item span { font-size: 0.87rem; line-height: 1.6; color: #334155; padding-top: 0.4rem; }
@@ -386,13 +386,13 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
             {/* Blocchi numerici: contatori dominanti */}
             <div className="col-span-1 bg-slate-50 dark:bg-dark-bg border border-slate-200 dark:border-[rgba(255,255,255,0.08)] rounded-3xl p-6 flex flex-col gap-2">
-              <span className="text-4xl lg:text-5xl font-black text-[#008C95] leading-none">20+</span>
+              <span className="text-4xl lg:text-5xl font-black text-primary leading-none">20+</span>
               <span className="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-wide">Anni</span>
               <span className="text-slate-600 dark:text-gray-300 text-xs leading-snug">di esperienza nella formazione</span>
             </div>
 
             <div className="col-span-1 bg-slate-50 dark:bg-dark-bg border border-slate-200 dark:border-[rgba(255,255,255,0.08)] rounded-3xl p-6 flex flex-col gap-2">
-              <span className="text-4xl lg:text-5xl font-black text-[#008C95] leading-none">100+</span>
+              <span className="text-4xl lg:text-5xl font-black text-primary leading-none">100+</span>
               <span className="text-slate-900 dark:text-white text-sm font-bold uppercase tracking-wide">Progetti</span>
               <span className="text-slate-600 dark:text-gray-300 text-xs leading-snug">realizzati per enti e organizzazioni</span>
             </div>
@@ -430,7 +430,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
               <ul style={{ listStyle: 'none', margin: '0 0 1.5rem', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {['Amministrazioni comunali', 'Enti territoriali', 'Aziende pubbliche'].map((voce) => (
                   <li key={voce} className="text-slate-700 dark:text-gray-200" style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.87rem', lineHeight: 1.6 }}>
-                    <i className="fas fa-circle-check" style={{ color: '#008C95', fontSize: '0.85rem', marginTop: '0.2rem', flexShrink: 0 }}></i>
+                    <i className="fas fa-circle-check" style={{ color: 'var(--primary)', fontSize: '0.85rem', marginTop: '0.2rem', flexShrink: 0 }}></i>
                     {voce}
                   </li>
                 ))}
@@ -443,7 +443,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
                   { icon: 'fas fa-sliders', text: 'Modalità di erogazione flessibili' },
                 ].map((item) => (
                   <div key={item.text} className={`pa-strength-card${item.featured ? ' featured' : ''}`}>
-                    <i className={item.icon} style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '1.1rem' }}></i>
+                    <i className={item.icon} style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '1.1rem' }}></i>
                     <span>{item.text}</span>
                   </div>
                 ))}
@@ -545,7 +545,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: isDark ? '#5FC2C8' : '#008C95', flexShrink: 0 }}></i>
+                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   {isOpen && (
                     <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.4rem 1.4rem', lineHeight: 1.75, fontSize: '0.9rem' }}>
@@ -576,7 +576,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '2rem' }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem' }}>
                   <div style={{ width: '38px', height: '38px', minWidth: '38px', borderRadius: '10px', background: isDark ? 'rgba(255,255,255,0.08)' : '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <i className="fas fa-phone" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
+                    <i className="fas fa-phone" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '0.9rem' }}></i>
                   </div>
                   <div>
                     <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.7)' : 'var(--muted-text)' }}>Telefono</span>
@@ -585,7 +585,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem' }}>
                   <div style={{ width: '38px', height: '38px', minWidth: '38px', borderRadius: '10px', background: isDark ? 'rgba(255,255,255,0.08)' : '#F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <i className="fas fa-envelope" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
+                    <i className="fas fa-envelope" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '0.9rem' }}></i>
                   </div>
                   <div>
                     <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: isDark ? 'rgba(255,255,255,0.7)' : 'var(--muted-text)' }}>Email</span>
@@ -595,11 +595,11 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '1.75rem', paddingTop: '1.5rem', borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #E2E8F0' }}>
-                <i className="fas fa-landmark" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
+                <i className="fas fa-landmark" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '0.9rem' }}></i>
                 <span className="text-slate-700 dark:text-gray-300" style={{ fontSize: '0.85rem', fontWeight: 600 }}>Ente accreditato Regione Siciliana</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.75rem' }}>
-                <i className="fas fa-clock" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '0.9rem' }}></i>
+                <i className="fas fa-clock" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '0.9rem' }}></i>
                 <span className="text-slate-700 dark:text-gray-300" style={{ fontSize: '0.85rem', fontWeight: 600 }}>Rispondiamo entro 24 ore lavorative</span>
               </div>
             </div>
@@ -613,7 +613,7 @@ export default function CorsiPA({ faqs, aree, mepaElenco, pagina }) {
               <div style={{ padding: '2.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.75rem' }}>
                   <div style={{ width: '44px', height: '44px', minWidth: '44px', borderRadius: '12px', background: 'rgba(0,140,149,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <i className="fas fa-paper-plane" style={{ color: '#008C95', fontSize: '1.1rem' }}></i>
+                    <i className="fas fa-paper-plane" style={{ color: 'var(--primary)', fontSize: '1.1rem' }}></i>
                   </div>
                   <h3 className="text-slate-900 dark:text-white" style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, lineHeight: 1.3 }}>
                     Richiedi una consulenza dedicata

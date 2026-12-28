@@ -426,7 +426,7 @@ export default function NewsPage({ news: allNews, pagina }) {
                 width: '72px', height: '72px', borderRadius: '50%',
                 background: '#F0FDFA', border: '1px solid #CCFBF1',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.75rem', color: '#008C95',
+                fontSize: '1.75rem', color: 'var(--primary)',
               }}>
               </div>
               <h3 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800 }}>
@@ -441,7 +441,7 @@ export default function NewsPage({ news: allNews, pagina }) {
                   marginTop: '0.5rem',
                   display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                   padding: '0.7rem 1.75rem', borderRadius: '999px',
-                  background: '#008C95',
+                  background: 'var(--primary-fill)',
                   color: '#fff', fontWeight: 700, fontSize: '0.875rem',
                   border: 'none', cursor: 'pointer', fontFamily: 'inherit',
                   boxShadow: '0 4px 16px rgba(0,140,149,0.3)',

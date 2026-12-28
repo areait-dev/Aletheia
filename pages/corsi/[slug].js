@@ -1475,7 +1475,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
           <h1 style={{ marginTop: '1rem' }}>Corso non trovato</h1>
           <p style={{ color: '#6B7280', marginTop: '0.5rem' }}>Il corso che stai cercando non esiste o è stato rimosso.</p>
           <Link href="/corsi">
-            <button style={{ backgroundColor: '#008C95', color: 'white', padding: '0.75rem 2rem', border: 'none', borderRadius: '9999px', marginTop: '1.5rem', cursor: 'pointer' }}>
+            <button style={{ backgroundColor: 'var(--primary-fill)', color: 'white', padding: '0.75rem 2rem', border: 'none', borderRadius: '9999px', marginTop: '1.5rem', cursor: 'pointer' }}>
               Torna ai corsi
             </button>
           </Link>
@@ -1738,13 +1738,13 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1.25rem' }}>
           {durataHeader && (
             <span className="text-slate-600 dark:text-gray-300" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontWeight: 600 }}>
-              <i className="fas fa-clock" style={{ color: '#008C95' }}></i>
+              <i className="fas fa-clock" style={{ color: 'var(--primary)' }}></i>
               {durataHeader}
             </span>
           )}
           {(contenutoLivello?.modalita ?? course.modality) && (
             <span className="text-slate-600 dark:text-gray-300" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontWeight: 600 }}>
-              <i className="fas fa-chalkboard-user" style={{ color: '#008C95' }}></i>
+              <i className="fas fa-chalkboard-user" style={{ color: 'var(--primary)' }}></i>
               {Array.isArray(contenutoLivello?.modalita) ? contenutoLivello.modalita.join(' · ') : (contenutoLivello?.modalita ?? course.modality)}
             </span>
           )}
@@ -1876,7 +1876,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
             <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem' }}>
               {contenutoLivello.aChiERivolto.map((riga, i) => (
                 <li key={i} style={{ padding: '0.4rem 0', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <i className="fas fa-user-check" style={{ color: '#008C95', marginTop: '0.2rem' }}></i>
+                  <i className="fas fa-user-check" style={{ color: 'var(--primary)', marginTop: '0.2rem' }}></i>
                   <span className="text-slate-600 dark:text-gray-300">{riga}</span>
                 </li>
               ))}
@@ -1890,7 +1890,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
             <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem' }}>
               {contenutoLivello.cosaImparerai.map((outcome, i) => (
                 <li key={i} style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <i className="fas fa-check-circle" style={{ color: '#008C95' }}></i>
+                  <i className="fas fa-check-circle" style={{ color: 'var(--primary)' }}></i>
                   <span className="text-slate-600 dark:text-gray-300">{outcome}</span>
                 </li>
               ))}
@@ -1914,7 +1914,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                       style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                     >
                       <span>{item.domanda}</span>
-                      <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: '#008C95', flexShrink: 0 }}></i>
+                      <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                     </button>
                     {isOpen && (
                       <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.25rem 1.25rem', lineHeight: 1.65, fontSize: '0.9rem' }}>
@@ -1946,7 +1946,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                   {contenutoLivello.moduli.map((modulo, i) => (
                     <tr key={i} className="border-t border-slate-200 dark:border-[rgba(255,255,255,0.08)]">
                       <td data-label="Modulo" className="text-slate-900 dark:text-white" style={{ padding: '1rem 1.25rem', fontWeight: 700, fontSize: '0.9rem', verticalAlign: 'top' }}>{modulo.titolo}</td>
-                      <td data-label="Durata" style={{ padding: '1rem 1.25rem', color: '#008C95', fontWeight: 600, fontSize: '0.9rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
+                      <td data-label="Durata" style={{ padding: '1rem 1.25rem', color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem', whiteSpace: 'nowrap', verticalAlign: 'top' }}>
                         {modulo.durataOreTeoria != null
                           ? `Teoria: ${modulo.durataOreTeoria}h · Pratica: ${modulo.durataOrePratica}h`
                           : modulo.durataOre != null ? `${modulo.durataOre} ore` : '—'}

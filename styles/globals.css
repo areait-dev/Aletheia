@@ -5,7 +5,12 @@
 :root {
   /* ── Design System ufficiale Alètheia ───────────────────── */
   /* Primary / brand */
-  --primary: #008C95;        /* Green 400 - primario brand */
+  /* Verde del brand. #008C95 con il bianco fa solo 4,04:1: nel tema chiaro si usa #007780 (5,32:1 su bianco, 4,75:1 su #F2F2F2);
+     nel tema scuro resta #008C95 (vedi html.dark). --primary-rgb serve al token Tailwind "primary" con le trasparenze. */
+  --primary: #007780;
+  --primary-rgb: 0 119 128;
+  --primary-fill: #007780;   /* sfondi pieni con testo bianco, in entrambi i temi: 5,32:1 */
+  --primary-strong: #006970; /* testo verde su sfondi tinti di verde: 5,7:1 sulla tinta al 10% */
   --primary-dark: #004D52;   /* Green 600 - primario scuro */
   --primary-hover: #004D52;  /* hover = primary dark */
   --secondary: #10B981; /* accento verde su hero scure (h1 span): invariato come in origine */
@@ -81,6 +86,8 @@
 
 html.dark {
   color-scheme: dark;
+  --primary: #008C95;
+  --primary-rgb: 0 140 149;
   --primary-text: #5FC2C8; /* = --primary-on-dark */
   --muted-text: #9CA3AF; /* 6,99:1 su #111827 */
   --placeholder: #B0B7C3; /* WCAG AA: 5,11:1 su input #374151, 7,67:1 su #1c2423 (#9CA3AF faceva 4,06:1) */
@@ -300,8 +307,8 @@ html.dark .btn-outline:hover {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 .btn-light:hover {
-  background: #018891; /* verde Alètheia, invariato in light e dark */
-  color: #fff;         /* bianco su #018891 = 4,26:1: ok solo per testo bold grande; per AA pieno usare #04767D (5,38:1) */
+  background: var(--primary-fill);
+  color: #fff;         /* bianco su #007780 = 5,32:1 */
   transform: translateY(-2px);
   box-shadow: 0 14px 36px rgba(1, 136, 145, 0.4);
 }
@@ -453,11 +460,17 @@ html.dark .site-header.scrolled .header-phone {
 }
 
 .site-header.scrolled .navbar a.active {
-  color: #008C95;
+  color: var(--primary);
 }
 
 .site-header.scrolled .navbar a:hover {
-  color: #008C95;
+  color: var(--primary);
+}
+
+/* Sull'header scuro #008C95 fa circa 3,5:1: si usa il verde chiaro (6,9:1 su #003134) */
+html.dark .site-header.scrolled .navbar a.active,
+html.dark .site-header.scrolled .navbar a:hover {
+  color: var(--primary-on-dark);
 }
 
 .site-header.scrolled .header-phone {
@@ -591,7 +604,7 @@ html.dark .site-header.scrolled .header-phone {
 }
 
 .cta-nav-btn {
-  background: #008C95;
+  background: var(--primary-fill);
   color: #ffffff;
   min-height: var(--btn-height-sm);
   padding: 0 1.5rem;
@@ -621,7 +634,7 @@ html.dark .site-header.scrolled .header-phone {
   display: inline-flex;
   align-items: center;
   background: transparent;
-  color: #008C95;
+  color: var(--primary);
   min-height: var(--btn-height-sm);
   padding: 0 1.25rem;
   border-radius: var(--btn-radius);
@@ -635,7 +648,7 @@ html.dark .site-header.scrolled .header-phone {
 }
 
 .cta-nav-btn-outline:hover {
-  background: #008C95;
+  background: var(--primary-fill);
   color: #fff;
 }
 
@@ -791,7 +804,7 @@ html.dark .cta-dropdown-item:hover {
   position: relative;
   overflow: hidden;
   text-align: center;
-  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #008C95 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #007780 100%);
   color: var(--white);
 }
 
@@ -1014,7 +1027,7 @@ html.dark .cta-dropdown-item:hover {
      Sotto 2.5rem (era 5-6rem): la hero non deve dominare la pagina. */
   padding: 8rem 0 2.5rem;
   text-align: center;
-  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #008C95 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #007780 100%);
   color: var(--white);
   position: relative;
   overflow: hidden;
@@ -1155,7 +1168,7 @@ html.dark .section-badge {
   padding: 0.4rem 0.8rem;
   border-radius: 999px;
   color: var(--badge-fg, #FFFFFF);
-  background: var(--badge-bg, #008C95);
+  background: var(--badge-bg, var(--primary-fill));
 }
 
 .badge-chip {
@@ -1259,7 +1272,7 @@ html.dark .about-tab-btn:hover {
 }
 
 .about-tab-btn.is-active {
-  color: #008C95;
+  color: var(--primary);
 }
 
 html.dark .about-tab-btn.is-active {
@@ -1484,7 +1497,7 @@ html.dark .accordion-content p {
   gap: 0.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #008C95;
+  color: var(--primary-text);
   transition: all 0.3s ease;
 }
 
@@ -1633,7 +1646,7 @@ html.dark .service-kind-card p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #008C95;
+  color: var(--primary-text);
   font-weight: 700;
   font-size: 0.9rem;
   transition: all 0.3s ease;
@@ -2216,7 +2229,7 @@ html.dark .category-card p {
 
 /* ===== STATS / NUMBERS ===== */
 .numbers-section {
-  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 50%, #008C95 100%);
+  background: linear-gradient(135deg, #0F172A 0%, #0a4f54 50%, #007780 100%);
   color: var(--white);
   padding: 3rem 0;
   position: relative;
@@ -2877,7 +2890,7 @@ html.dark .elearning p {
     font-size: 0.95rem;
     font-weight: 700;
     color: #fff !important;
-    background: #008C95;
+    background: var(--primary-fill);
     text-decoration: none;
     padding: 0.85rem 1.5rem;
     border-radius: var(--btn-radius);
@@ -3094,7 +3107,7 @@ html.dark .mega-col-info p {
   align-items: center;
   gap: 10px;
   color: #ffffff !important;
-  background-color: #008C95;
+  background-color: var(--primary-fill);
   text-decoration: none;
   font-weight: 600;
   min-height: var(--btn-height-md);
@@ -3105,7 +3118,7 @@ html.dark .mega-col-info p {
 }
 
 .mega-calendar-btn:hover {
-  background-color: #04767D;
+  background-color: var(--primary-strong);
 }
 
 /* Colonne sottomenu */
@@ -3242,7 +3255,7 @@ html.dark .sub-dropdown-menu a:hover {
   position: relative;
   overflow: hidden;
   padding: 5.5rem 0;
-  background: var(--cta-final-bg, linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #008C95 100%)); /* stesso gradiente delle hero (.page-hero / .hero) */
+  background: var(--cta-final-bg, linear-gradient(135deg, #0F172A 0%, #0a4f54 60%, #007780 100%)); /* stesso gradiente delle hero (.page-hero / .hero) */
   border-top: 1px solid rgba(95,194,200, 0.18); /* filo accento, decorativo */
 }
 .cta-final-glow {

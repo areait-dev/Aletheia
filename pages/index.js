@@ -645,7 +645,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
       </Reveal>
 
       {/* ── 3e · PARTE DEL GRUPPO ────────────────────────── */}
-      <section className="pt-20 pb-[4.5rem] bg-[linear-gradient(135deg,#0F172A_0%,#0a4f54_50%,#008C95_100%)]" aria-labelledby="gruppo-heading">
+      <section className="pt-20 pb-[4.5rem] bg-[linear-gradient(135deg,#0F172A_0%,#0a4f54_50%,#007780_100%)]" aria-labelledby="gruppo-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 !mt-0" /* annulla il margin-top 3rem della regola globale .text-center, così il padding sopra e sotto la sezione è simmetrico */>
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-white mb-3">{T.s4_badge}</span>

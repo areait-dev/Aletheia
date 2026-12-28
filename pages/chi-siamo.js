@@ -158,7 +158,7 @@ function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraL
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 w-full h-[44px] bg-primary dark:bg-[#008C95] hover:bg-[#006B73] dark:hover:bg-[#006B73] text-white font-semibold rounded-full transition-all duration-200 text-sm no-underline"
+                className="flex items-center justify-center gap-3 w-full h-[44px] bg-[var(--primary-fill)] hover:bg-[#006B73] dark:hover:bg-[#006B73] text-white font-semibold rounded-full transition-all duration-200 text-sm no-underline"
               >
                 <i className="fas fa-file-pdf"></i> Visualizza Certificato
               </a>
@@ -385,7 +385,7 @@ export default function ChiSiamo({ ecoLoghi, pagina, storia, tabsLista, puntiFor
                 {/* Contrasti (WCAG AA): titolo #004d52 su #E6F4F5 8,5:1 (hover #D6EDEF 7,9:1); dark: titolo bianco su #0F3B3E 12,2:1 (hover #14494D ~11:1).
                     Icona #008C95 su bianco 4,05:1 (non testuale, soglia 3:1); dark #5FC2C8 su #0F3B3E ~7:1. Solo titoli: nessuna descrizione. */}
                 <article className="h-full rounded-2xl p-[22px] sm:p-7 bg-[#E6F4F5] hover:bg-[#D6EDEF] dark:bg-[#0F3B3E] dark:hover:bg-[#14494D] transition-colors duration-200">
-                  <span aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#008C95] dark:bg-white/10 dark:text-primary-on-dark">
+                  <span aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary dark:bg-white/10 dark:text-primary-on-dark">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                       {PF_ICONE[i % PF_ICONE.length]}
                     </svg>

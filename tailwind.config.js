@@ -30,7 +30,8 @@ module.exports = {
       colors: {
         // ── Palette Design System ufficiale ────────────────
         primary: {
-          DEFAULT: '#008C95',
+          // segue il tema: #007780 nel chiaro (AA con il bianco), #008C95 nello scuro (vedi globals.css)
+          DEFAULT: 'rgb(var(--primary-rgb) / <alpha-value>)',
           dark: '#004D52',
         },
         // Green scale ufficiale
