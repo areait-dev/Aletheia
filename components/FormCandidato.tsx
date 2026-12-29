@@ -401,9 +401,11 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
 
                 {/* CV */}
                 <Field label="Allega CV (facoltativo, max 4 MB)" error={errors.allegato}>
-                  <div
+                  <button
+                    type="button"
                     onClick={() => fileRef.current?.click()}
                     style={{
+                      width: '100%', textAlign: 'left', fontFamily: 'inherit',
                       display: 'flex', alignItems: 'center', gap: '0.75rem',
                       padding: '0.7rem 1rem', borderRadius: '10px', cursor: 'pointer',
                       border: `1.5px dashed ${errors.allegato ? '#F87171' : 'rgba(1,136,145,0.35)'}`,
@@ -422,7 +424,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                     <span style={{ fontSize: '0.875rem', color: fileName ? '#fff' : 'rgba(255,255,255,0.4)' }}>
                       {fileName || `Clicca per allegare il CV (${descrizioneAllegato('candidatura')})`}
                     </span>
-                  </div>
+                  </button>
                   <input
                     ref={fileRef} type="file" data-testid="cv"
                     accept=".pdf,.doc,.docx"

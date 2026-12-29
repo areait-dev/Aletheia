@@ -226,6 +226,17 @@ export default function Chatbot() {
     }
   }, [selected, notPertinent, aiAnswer, aiLoading]);
 
+  // Focus: all'apertura va nella finestra; quando il pulsante premuto sparisce (domanda scelta, «Torna alle domande») resta nella
+  // conversazione; alla chiusura torna al pulsante tondo.
+  const finestraRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (open) finestraRef.current?.focus({ preventScroll: true });
+  }, [open]);
+  useEffect(() => {
+    if (open && document.activeElement === document.body) bodyRef.current?.focus({ preventScroll: true });
+  }, [open, selected, notPertinent, aiAnswer]);
+
   const handleOpen = () => {
     setOpen(true);
     setSelected(null);
@@ -244,6 +255,7 @@ export default function Chatbot() {
   };
 
   const handleClose = () => {
+    if (finestraRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
     setOpen(false);
     setSelected(null);
     setAiAnswer(null);
@@ -254,7 +266,10 @@ export default function Chatbot() {
   if (!chatbot.attivo) return null;
 
   return (
-    <div className={`chatbot-root${oltreHero || open ? '' : ' chatbot-root--nascosto'}`}>
+    <div
+      className={`chatbot-root${oltreHero || open ? '' : ' chatbot-root--nascosto'}`}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) handleClose(); }}
+    >
       <style jsx>{`
         .chatbot-root {
           position: fixed;
@@ -389,7 +404,7 @@ export default function Chatbot() {
 
       {/* Finestra chat */}
       {/* Chiusa: `inert` toglie la finestra da Tab e dai lettori di schermo (prima i suoi pulsanti restavano raggiungibili pur essendo invisibili). Aperta: regione con nome. */}
-      <div className="chatbot-window" role="region" aria-label="Assistente virtuale Alètheia" inert={!open} style={{
+      <div ref={finestraRef} tabIndex={-1} className="chatbot-window" role="region" aria-label="Assistente virtuale Alètheia" inert={!open} style={{
         borderRadius: '1.25rem',
         boxShadow: theme === 'dark' ? '0 20px 60px rgba(0,0,0,0.4)' : '0 20px 60px rgba(0,0,0,0.18)',
         overflow: 'hidden',
@@ -432,7 +447,7 @@ export default function Chatbot() {
         </div>
 
         {/* Body */}
-        <div ref={bodyRef} className="chatbot-body" style={{
+        <div ref={bodyRef} tabIndex={-1} className="chatbot-body" style={{
           background: theme === 'dark' ? '#004d52' : '#fff',
           overflowY: 'auto',
           maxHeight: '380px',
@@ -728,6 +743,7 @@ export default function Chatbot() {
           </span>
         )}
         <button
+        ref={toggleRef}
         onClick={open ? handleClose : handleOpen}
         onMouseEnter={() => setBtnHover(true)}
         onMouseLeave={() => setBtnHover(false)}

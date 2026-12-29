@@ -17,6 +17,12 @@ interface HeaderProps {
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
+// Elementi raggiungibili con Tab e davvero visibili dentro un contenitore.
+const visibili = (radice: Element) =>
+  Array.from(radice.querySelectorAll<HTMLElement>('a[href], button')).filter(
+    (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden',
+  );
+
 export default function Header({ active, solid = false }: HeaderProps) {
   const { header } = useSiteOptions();
   const FORMAZIONE_GROUPS = header.formazione;
@@ -69,20 +75,87 @@ export default function Header({ active, solid = false }: HeaderProps) {
     const overflowPrima = html.style.overflow;
     html.style.overflow = 'hidden';
     getLenis()?.stop();
+    // Il resto della pagina è coperto dal menu: non deve ricevere il focus né essere letto.
+    const header = hamburgerRef.current?.closest('header');
+    const coperti = Array.from(document.querySelectorAll('main, footer, .chatbot-root')).filter(
+      (el) => header && !el.contains(header) && !el.hasAttribute('inert'),
+    );
+    coperti.forEach((el) => el.setAttribute('inert', ''));
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setMobileFormazioneScreen(false);
         hamburgerRef.current?.focus();
+        return;
       }
+      // Tab gira tra la X e le voci del menu (nel DOM la X viene dopo il menu).
+      const nav = document.getElementById('mainNav');
+      if (e.key !== 'Tab' || !nav || !hamburgerRef.current) return;
+      const voci = [hamburgerRef.current, ...visibili(nav)];
+      const i = voci.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      voci[(i + (e.shiftKey ? -1 : 1) + voci.length) % voci.length].focus();
     }
+    // Se la finestra diventa larga il menu mobile sparisce: va chiuso, altrimenti la pagina resta inerte.
+    const largo = window.matchMedia('(min-width: 1024px)');
+    const alCambio = () => { if (largo.matches) setMenuOpen(false); };
+    largo.addEventListener('change', alCambio);
     document.addEventListener('keydown', onKey);
     return () => {
+      coperti.forEach((el) => el.removeAttribute('inert'));
+      largo.removeEventListener('change', alCambio);
       html.style.overflow = overflowPrima;
       getLenis()?.start();
       document.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
+
+  // Passando dalla schermata principale a «Formazione» (e ritorno) la voce col focus sparisce: il focus va nella nuova schermata.
+  const triggerRef = useRef<HTMLAnchorElement>(null);
+  const indietroRef = useRef<HTMLButtonElement>(null);
+  const schermataPrima = useRef(false);
+  useEffect(() => {
+    if (schermataPrima.current === mobileFormazioneScreen) return;
+    schermataPrima.current = mobileFormazioneScreen;
+    if (menuOpen) (mobileFormazioneScreen ? indietroRef : triggerRef).current?.focus();
+  }, [mobileFormazioneScreen, menuOpen]);
+
+  // Mega-menu e menu «Piattaforma»: Esc li chiude e riporta il focus al loro pulsante. Il mega-menu nel DOM sta dopo tutta la barra:
+  // Tab dal pulsante «Formazione» vi entra subito e all'ultima voce prosegue con la voce di menu successiva.
+  const megaRef = useRef<HTMLDivElement>(null);
+  const piattaformaRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!formazioneOpen && !dropdownOpen) return;
+    function onKey(e: KeyboardEvent) {
+      const attivo = document.activeElement as HTMLElement | null;
+      if (e.key === 'Escape') {
+        if (formazioneOpen) {
+          if (megaRef.current?.contains(attivo)) triggerRef.current?.focus();
+          setFormazioneOpen(false);
+        }
+        if (dropdownOpen) {
+          if (dropdownRef.current?.contains(attivo)) piattaformaRef.current?.focus();
+          setDropdownOpen(false);
+        }
+        return;
+      }
+      const mega = megaRef.current;
+      const trigger = triggerRef.current;
+      const header = trigger?.closest('header');
+      if (e.key !== 'Tab' || !formazioneOpen || !mega || !trigger || !header) return;
+      const voci = visibili(mega);
+      const barra = visibili(header).filter((el) => !mega.contains(el));
+      const dopo = barra[barra.indexOf(trigger) + 1];
+      let meta: HTMLElement | undefined;
+      if (!e.shiftKey && attivo === trigger) meta = voci[0];
+      else if (e.shiftKey && attivo === voci[0]) meta = trigger;
+      else if (!e.shiftKey && attivo === voci[voci.length - 1]) { meta = dopo; setFormazioneOpen(false); }
+      else if (e.shiftKey && attivo === dopo) meta = voci[voci.length - 1];
+      if (meta) { e.preventDefault(); meta.focus(); }
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [formazioneOpen, dropdownOpen]);
 
   useEffect(() => {
     function handleScroll() { setScrolled(window.scrollY > 60); }
@@ -104,6 +177,10 @@ export default function Header({ active, solid = false }: HeaderProps) {
     <>
     <header
       className={`site-header${isLight ? ' scrolled' : ''}${formazioneOpen ? ' menu-is-open' : ''}${solid ? ' site-header--solid' : ''}${menuOpen ? ' mobile-nav-open' : ''}`}
+      onBlur={(e) => {
+        // Il focus esce dall'header: i menu a tendina si chiudono.
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) { setFormazioneOpen(false); setDropdownOpen(false); }
+      }}
       style={solid ? { background: '#ffffff', backdropFilter: 'none', WebkitBackdropFilter: 'none', boxShadow: '0 2px 20px rgba(0,0,0,0.08)' } : undefined}
     >
       <div className="container">
@@ -138,7 +215,10 @@ export default function Header({ active, solid = false }: HeaderProps) {
                   <a
                     key={link.label}
                     href="/#formazione"
+                    ref={triggerRef}
+                    role="button"
                     className=""
+                    onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }}
                     aria-expanded={formazioneOpen}
                     aria-haspopup="true"
                     onClick={(e) => {
@@ -188,6 +268,7 @@ export default function Header({ active, solid = false }: HeaderProps) {
           <div className="navbar-screen-formazione-panel">
             <button
               type="button"
+              ref={indietroRef}
               className="navbar-back-btn"
               onClick={() => setMobileFormazioneScreen(false)}
             >
@@ -247,6 +328,8 @@ export default function Header({ active, solid = false }: HeaderProps) {
           </a>
           <div className="cta-dropdown" ref={dropdownRef}>
             <button
+              ref={piattaformaRef}
+              aria-expanded={dropdownOpen}
               className="cta-nav-btn-outline"
               style={{ color: iconColor }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#027F87'; e.currentTarget.style.color = '#fff'; }}
@@ -294,7 +377,7 @@ export default function Header({ active, solid = false }: HeaderProps) {
 
       {/* MEGA MENU */}
       {formazioneOpen && (
-        <div className="mega-menu-dropdown">
+        <div className="mega-menu-dropdown" ref={megaRef}>
           <div className="mega-menu-container">
             {FORMAZIONE_GROUPS.map((group) => (
               <div key={group.href} className="mega-col-links">

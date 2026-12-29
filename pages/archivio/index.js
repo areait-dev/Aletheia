@@ -25,6 +25,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
+        aria-expanded={aperta}
         className="w-full flex items-center justify-between text-left hover:text-primary transition-colors" style={{ padding: '0.85rem 1.25rem' }}
       >
         <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.9rem', fontWeight: 600 }}>{famiglia.titolo}</span>

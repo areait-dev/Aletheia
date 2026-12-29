@@ -55,6 +55,8 @@ export default function Reveal({ children, className = '', delay = 0, as = 'div'
       ref={setRef}
       className={className}
       {...rest}
+      // Il focus da tastiera può arrivare prima che l'elemento sia «entrato» nello schermo: si mostra subito.
+      onFocus={() => setVisible(true)}
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translateY(0)' : 'translateY(28px)',

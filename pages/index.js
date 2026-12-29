@@ -270,7 +270,16 @@ function HeroSearch() {
       <div className="hidden sm:block w-px self-center h-6 bg-white/20" aria-hidden="true" />
 
       {/* Dropdown personalizzato - sostituisce il <select> nativo */}
-      <div ref={dropdownRef} className="relative">
+      <div
+        ref={dropdownRef}
+        className="relative"
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !open) return;
+          dropdownRef.current?.querySelector('button')?.focus();
+          setOpen(false);
+        }}
+        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      >
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -289,10 +298,10 @@ function HeroSearch() {
           role="listbox"
           aria-label="Categoria di ricerca"
           style={{ zIndex: 9999 }}
-          className={`absolute left-0 sm:right-0 sm:left-auto top-full mt-3 w-full sm:w-64 bg-white dark:bg-dark-card rounded-2xl shadow-xl p-2 z-[9999] origin-top transition-all duration-200 ease-out ${
+          className={`absolute left-0 sm:right-0 sm:left-auto top-full mt-3 w-full sm:w-64 bg-white dark:bg-dark-card rounded-2xl shadow-xl p-2 z-[9999] origin-top duration-200 ease-out ${
             open
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 -translate-y-2 pointer-events-none'
+              ? 'visible transition-[opacity,transform] opacity-100 translate-y-0 pointer-events-auto'
+              : 'invisible transition-[opacity,transform,visibility] opacity-0 -translate-y-2 pointer-events-none'
           }`}
         >
           {SEARCH_CATEGORIES.map((cat) => (
@@ -308,6 +317,7 @@ function HeroSearch() {
                   }
                   setSelected(cat.value);
                   setOpen(false);
+                  dropdownRef.current?.querySelector('button')?.focus();
                 }}
                 className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   selected === cat.value

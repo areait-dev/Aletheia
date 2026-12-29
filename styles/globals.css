@@ -3188,6 +3188,7 @@ html.dark .sub-dropdown-toggle i {
 /* Liste animate interne */
 .sub-dropdown-menu {
   max-height: 0;
+  visibility: hidden; /* chiuso: le voci non ricevono il focus da tastiera */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -3197,6 +3198,7 @@ html.dark .sub-dropdown-toggle i {
 }
 
 .sub-dropdown-menu.open {
+  visibility: visible;
   max-height: 400px;
   padding-top: 12px;
 }
@@ -3616,3 +3618,20 @@ html.dark .cookie-switch-track::after { background: #161C1A; } /* pallino scuro 
 .torna-su:hover { background: #036067; }
 .torna-su:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
 @media (min-width: 1025px) { .torna-su { left: calc(2rem + env(safe-area-inset-left, 0px)); bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* Focus da tastiera, uno solo per tutto il sito (WCAG 2.4.7 e 1.4.11): doppio anello, verde scuro dentro e bianco fuori, così
+   almeno uno dei due fa più di 3:1 su qualunque fondo (bianco, hero scure, foto). !important: vince sugli outline:none in linea.
+   I contenitori con tabindex="-1" (finestre, <main>) ricevono il focus solo da script e restano senza anello. */
+:is(a, button, input, select, textarea, summary, [tabindex]):not([tabindex="-1"]):focus-visible {
+  outline: 2px solid #003134 !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 4px #FFFFFF !important;
+}
+/* Fisarmoniche e righe a tutta larghezza stanno in riquadri che tagliano ciò che esce: lì l'anello va all'interno. */
+main button[aria-expanded]:not([tabindex="-1"]):focus-visible,
+main button.w-full:not([tabindex="-1"]):focus-visible {
+  outline-offset: -4px !important;
+  box-shadow: inset 0 0 0 4px #FFFFFF !important;
+}
+/* L'elemento che riceve il focus non deve finire sotto l'header fisso. */
+main :is(a, button, input, select, textarea) { scroll-margin-top: 130px; }

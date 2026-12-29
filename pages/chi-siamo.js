@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
 import Footer from '../components/Footer';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Header from '../components/Header';
 import { getLenis } from '../lib/lenis';
@@ -82,18 +82,39 @@ function AccreditamentoCard({ logo, logoAlt, title, code, logoScale, icon }) {
 function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraLinks }) {
   const [showModal, setShowModal] = useState(false);
 
-  // Esc chiude il modale (solo mentre è aperto)
+  const scheda = useRef(null);
+  const finestra = useRef(null);
+
+  // Mentre il modale è aperto: focus dentro, pagina inerte, Tab non ne esce, Esc chiude. Alla chiusura il focus torna alla scheda.
   useEffect(() => {
     if (!showModal) return;
-    const onKey = (e) => { if (e.key === 'Escape') setShowModal(false); };
+    const radice = document.getElementById('__next');
+    const origine = scheda.current;
+    radice?.setAttribute('inert', '');
+    finestra.current?.querySelector('button')?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setShowModal(false); return; }
+      if (e.key !== 'Tab' || !finestra.current) return;
+      const el = Array.from(finestra.current.querySelectorAll('button, a[href]'));
+      const primo = el[0];
+      const ultimo = el[el.length - 1];
+      const dentro = finestra.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === primo || !dentro)) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && (document.activeElement === ultimo || !dentro)) { e.preventDefault(); primo.focus(); }
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      radice?.removeAttribute('inert');
+      origine?.focus();
+    };
   }, [showModal]);
 
   return (
     <>
       {/* Card cliccabile E raggiungibile da tastiera (Tab + Invio/Spazio) */}
       <div
+        ref={scheda}
         role="button"
         tabIndex={0}
         aria-haspopup="dialog"
@@ -116,6 +137,7 @@ function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraL
           dopo un click, quindi document esiste sempre (nessun problema SSR). */}
       {showModal && createPortal(
         <div
+          ref={finestra}
           role="dialog"
           aria-modal="true"
           aria-label={title}

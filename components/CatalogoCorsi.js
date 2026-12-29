@@ -223,6 +223,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                 placeholder="Cerca corsi..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Cerca un corso"
                 className="flex-1 border-none outline-none text-sm text-slate-700 dark:text-gray-200 bg-transparent placeholder:text-slate-600"
               />
               {searchTerm && (
@@ -246,15 +247,17 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                     <span className="text-xs bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-gray-300 px-2 py-0.5 rounded-full font-semibold">{courseFamilies.length}</span>
                   </Link>
                 ) : (
-                  <div
+                  <button
+                    type="button"
                     onClick={resetFilters}
-                    className={`flex justify-between items-center px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium transition-colors ${
+                    aria-pressed={selectedCategory === '' && selectedGroup === ''}
+                    className={`w-full border-0 bg-transparent font-sans text-left flex justify-between items-center px-3 py-2.5 rounded-xl cursor-pointer text-sm font-medium transition-colors ${
                       selectedCategory === '' && selectedGroup === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                     }`}
                   >
                     <span className="flex items-center gap-2">Tutti i corsi</span>
                     <span className="text-xs bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-gray-300 px-2 py-0.5 rounded-full font-semibold">{courseFamilies.length}</span>
-                  </div>
+                  </button>
                 )}
               </li>
               {/* Separatore */}
@@ -280,7 +283,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
                       // compressi; senza questo Next lo scaricava comunque da qui. Resta il prefetch al mouse e al tocco.
                       <Link href={href} prefetch={false} className={`${classi} no-underline`} aria-current={attiva ? 'page' : undefined}>{contenuto}</Link>
                     ) : (
-                      <div onClick={() => selectCategory(key)} className={classi}>{contenuto}</div>
+                      <button type="button" onClick={() => selectCategory(key)} aria-pressed={attiva} className={`w-full border-0 bg-transparent font-sans text-left ${classi}`}>{contenuto}</button>
                     )}
                   </li>
                 );
