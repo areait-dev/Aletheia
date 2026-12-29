@@ -240,9 +240,9 @@ function RelatedCardLarge({ article }) {
       </div>
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
         <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary-text)' }}>{formatDate(article.date)}</span>
-        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <h3 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
-        </h4>
+        </h3>
         <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, fontSize: '0.8rem', lineHeight: 1.6, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', flex: 1 }}>
           {article.excerpt}
         </p>
