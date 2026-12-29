@@ -404,6 +404,8 @@ export default function NewsPage({ news: allNews, pagina }) {
       {/* ── GRIGLIA ──────────────────────────────────────────── */}
       <section className="bg-light dark:bg-dark-bg" style={{ padding: '4rem 0 5rem' }}>
         <div className="container">
+          {/* Solo per screen reader: senza, i titoli delle schede (h3) seguirebbero direttamente l'h1 */}
+          <h2 className="sr-only">Elenco delle notizie</h2>
           {filtered.length > 0 ? (
             <div className="news-grid">
               {filtered.map((news, i) => (
