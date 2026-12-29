@@ -1914,7 +1914,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                       style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                     >
                       <span>{item.domanda}</span>
-                      <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
+                      <i aria-hidden="true" className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                     </button>
                     {isOpen && (
                       <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.25rem 1.25rem', lineHeight: 1.65, fontSize: '0.9rem' }}>
@@ -2083,10 +2083,10 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
               {corsiCorrelatiRisolti.length > 3 && (
                 <div className="flex gap-2">
                   <button type="button" onClick={() => scrollCarousel(-1)} aria-label="Corsi precedenti" className="cp-carousel-arrow">
-                    <i className="fas fa-arrow-left"></i>
+                    <i aria-hidden="true" className="fas fa-arrow-left"></i>
                   </button>
                   <button type="button" onClick={() => scrollCarousel(1)} aria-label="Corsi successivi" className="cp-carousel-arrow">
-                    <i className="fas fa-arrow-right"></i>
+                    <i aria-hidden="true" className="fas fa-arrow-right"></i>
                   </button>
                 </div>
               )}
@@ -2125,7 +2125,7 @@ export default function CourseDetail({ slug: slugProp, coursesRaw, prossimaEdizi
                     <span className="text-slate-900 dark:text-white" style={{ fontSize: '0.92rem', fontWeight: 800, lineHeight: 1.3 }}>{c.titolo}</span>
                     <span className="text-primary-text dark:text-[#5FC2C8] flex items-center gap-1.5 mt-auto font-bold" style={{ fontSize: '0.82rem' }}>
                       Scopri di più
-                      <i className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                      <i aria-hidden="true" className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                     </span>
                   </div>
                 </Link>

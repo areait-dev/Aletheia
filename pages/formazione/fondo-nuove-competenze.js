@@ -309,7 +309,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
                   scrollToContattaAzienda();
                 }
               }}
-            >{T.hero_cta1.label}<i className="fas fa-arrow-right" style={{ fontSize: '0.8rem' }}></i>
+            >{T.hero_cta1.label}<i aria-hidden="true" className="fas fa-arrow-right" style={{ fontSize: '0.8rem' }}></i>
             </a>
           </div>
         </div>
@@ -419,7 +419,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-down faq-chevron${isOpen ? ' open' : ''}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
+                    <i aria-hidden="true" className={`fas fa-chevron-down faq-chevron${isOpen ? ' open' : ''}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   <div className={`faq-answer-wrap${isOpen ? ' open' : ''}`}>
                     <div className="faq-answer-inner">

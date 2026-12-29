@@ -72,7 +72,7 @@ function CategoriaCard({ href, badge, badgeColor, title, description, image, ima
         {/* Link */}
         <span className="inline-flex items-center gap-2 self-start text-sm font-bold text-white">
           Scopri i corsi
-          <i className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1" />
+          <i aria-hidden="true" className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
     </a>
@@ -611,7 +611,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                     href="/corsi"
                     className="btn btn-sm btn-light mt-5 self-start"
                   >
-                    Scopri di più →
+                    Scopri di più <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                     href="/agenzia-per-il-lavoro"
                     className="btn btn-sm btn-light mt-5 self-start"
                   >
-                    Scopri di più →
+                    Scopri di più <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

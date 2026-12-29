@@ -635,7 +635,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                           )}
                         </div>
                       </div>
-                      <i className="fas fa-arrow-right" style={{ color: 'var(--primary)', fontSize: '0.85rem', flexShrink: 0 }}></i>
+                      <i aria-hidden="true" className="fas fa-arrow-right" style={{ color: 'var(--primary)', fontSize: '0.85rem', flexShrink: 0 }}></i>
                     </motion.a>
                   ))}
                 </AnimatePresence>
@@ -689,7 +689,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
                 }}
               >
                 Tutte le news
-                <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
+                <i aria-hidden="true" className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
               </Link>
             </div>
 

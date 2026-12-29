@@ -62,7 +62,7 @@ export default function CoursePricingSidebar({
           className="w-full text-center !mt-0 text-white rounded-full min-h-[52px] px-6 font-bold no-underline bg-[var(--primary-text-on-light)] dark:bg-[var(--primary-text-on-light)] hover:bg-[#006B73] dark:hover:bg-[#006B73] transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-[#018891]/20 dark:shadow-none group whitespace-nowrap"
         >
           {label}
-          <i className={`${icon} text-xs transition-transform group-hover:translate-x-1`}></i>
+          <i aria-hidden="true" className={`${icon} text-xs transition-transform group-hover:translate-x-1`}></i>
         </a>
 
         {sottoCta && (

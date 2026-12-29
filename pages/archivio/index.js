@@ -29,7 +29,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
         className="w-full flex items-center justify-between text-left hover:text-primary transition-colors" style={{ padding: '0.85rem 1.25rem' }}
       >
         <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.9rem', fontWeight: 600 }}>{famiglia.titolo}</span>
-        <i className={`fa-solid fa-chevron-down text-gray-500 transition-transform ${aperta ? 'rotate-180' : ''}`} />
+        <i aria-hidden="true" className={`fa-solid fa-chevron-down text-gray-500 transition-transform ${aperta ? 'rotate-180' : ''}`} />
       </button>
 
       {aperta && (
@@ -40,7 +40,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
               className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-primary transition-colors"
             >
               <span className="text-gray-600 dark:text-gray-300">{famiglia.panoramica}</span>
-              <i className="fa-solid fa-chevron-right text-gray-500" />
+              <i aria-hidden="true" className="fa-solid fa-chevron-right text-gray-500" />
             </a>
           </li>
           {famiglia.sottovoci.map(({ slug, titolo }) => (
@@ -50,7 +50,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
                 className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-primary transition-colors"
               >
                 <span className="text-gray-600 dark:text-gray-300">{titolo}</span>
-                <i className="fa-solid fa-chevron-right text-gray-500" />
+                <i aria-hidden="true" className="fa-solid fa-chevron-right text-gray-500" />
               </a>
             </li>
           ))}
@@ -74,7 +74,7 @@ export default function ArchivioIndex({ voci, famiglie }) {
           <li key={slug}>
             <a href={`/archivio/${slug}`} className={`${RIGA_CLASS} hover:border-[#008C95] transition-colors`} style={{ ...RIGA_STYLE, textDecoration: 'none' }}>
               <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.9rem', fontWeight: 600 }}>{titolo}</span>
-              <i className="fa-solid fa-chevron-right text-gray-500" />
+              <i aria-hidden="true" className="fa-solid fa-chevron-right text-gray-500" />
             </a>
           </li>
         ))}
