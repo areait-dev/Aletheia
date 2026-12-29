@@ -61,7 +61,7 @@ function AreaCard({ badge, title, text, cta, href, image, imageAlt }) {
           transform: hovered ? 'scale(1.06)' : 'scale(1)', transition: 'transform 0.5s ease',
         }}
       />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.3) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.66) 100%)' }} />
 
       <div style={{ position: 'relative', zIndex: 1, padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', flex: 1, justifyContent: 'flex-start' }}>
         <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, lineHeight: 1.3, color: '#fff' }}>{title}</h3>
@@ -208,7 +208,7 @@ function CorsiObbligatoriTabs({ giorni, isDark }) {
 
               <a
                 href={c.href || `/corsi/${c.slug}`}
-                className="bg-primary hover:bg-[#006B73] text-white font-semibold rounded-full text-sm transition-colors text-center corso-row-cta"
+                className="bg-[var(--primary-fill)] hover:bg-[#006B73] text-white font-semibold rounded-full text-sm transition-colors text-center corso-row-cta"
               >
                 Prenota il tuo posto
               </a>
@@ -792,7 +792,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           font-weight: 700;
           padding: 0.2rem 0.5rem;
           border-radius: 999px;
-          background: rgba(1,136,145,0.92);
+          background: var(--primary-text-on-light); /* bianco 5,38:1 */
           color: #fff;
           backdrop-filter: blur(2px);
         }

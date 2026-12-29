@@ -147,7 +147,7 @@ function CorsiCalendarTabs({ giorni }) {
               aria-pressed={isActive}
               className={`cal-tab flex flex-col items-center justify-center shrink-0 w-16 h-[72px] rounded-xl transition-all ${
                 isActive
-                  ? 'cal-tab-active bg-primary text-white shadow-md shadow-primary/20'
+                  ? 'cal-tab-active bg-[var(--primary-fill)] text-white shadow-md shadow-primary/20'
                   : 'bg-white dark:bg-dark-bg border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-card' /* WCAG AA: gray-600 6,75:1 su gray-50 */
               }`}
             >
@@ -595,7 +595,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                   loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/75 to-transparent" />
                 <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end h-full text-white">
                   <span className="badge-overlay mb-3">
                     <span className="badge-overlay-dot" aria-hidden="true" />
@@ -628,7 +628,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                   loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/75 to-transparent" />
                 <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end h-full text-white">
                   <span className="badge-overlay mb-3">
                     <span className="badge-overlay-dot" aria-hidden="true" />

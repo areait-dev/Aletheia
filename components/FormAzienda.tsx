@@ -199,7 +199,7 @@ export default function FormAzienda({
                     <i className={item.icon}></i>
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>
                       {item.label}
                     </p>
                     {item.href ? (

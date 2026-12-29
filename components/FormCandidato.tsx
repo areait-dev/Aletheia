@@ -219,7 +219,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                     <i className={item.icon}></i>
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>
                       {item.label}
                     </p>
                     {item.href ? (
@@ -421,7 +421,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                       e.currentTarget.style.background = 'rgba(1,136,145,0.04)';
                     }}
                   >
-                    <span style={{ fontSize: '0.875rem', color: fileName ? '#fff' : 'rgba(255,255,255,0.4)' }}>
+                    <span style={{ fontSize: '0.875rem', color: fileName ? '#fff' : 'rgba(255,255,255,0.7)' }}>
                       {fileName || `Clicca per allegare il CV (${descrizioneAllegato('candidatura')})`}
                     </span>
                   </button>

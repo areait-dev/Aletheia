@@ -17,7 +17,7 @@ export default function EnrollmentProgress({ courseTitle }: EnrollmentProgressPr
         href={`/iscrizione?corso=${encodeURIComponent(courseTitle)}`}
         className="w-full text-center text-white rounded-full min-h-[44px] flex items-center justify-center px-6 no-underline transition-transform !m-0 whitespace-nowrap"
         style={{
-          background: 'linear-gradient(90deg, #0d9488, #10b981)',
+          background: 'linear-gradient(90deg, var(--primary-text-on-light), #047857)', // bianco almeno 5,3:1
           fontWeight: 700, fontSize: '0.95rem', border: 'none',
           boxShadow: '0 2px 6px rgba(13,148,136,0.25)',
           boxSizing: 'border-box', fontFamily: 'inherit',

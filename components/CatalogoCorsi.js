@@ -297,7 +297,7 @@ export default function CatalogoCorsi({ coursesRaw, pagina, categoria = null }) 
             style={{ background: 'linear-gradient(135deg, var(--primary-fill) 0%, #006B73 100%)' }}
           >
             <p className="text-sm font-semibold mb-1">Hai bisogno di aiuto?</p>
-            <p className="text-xs text-white/75 mb-4">Il nostro team è a tua disposizione</p>
+            <p className="text-xs text-white mb-4">Il nostro team è a tua disposizione</p>
             <a
               href="tel:+390932862613"
               className="inline-flex items-center justify-center bg-white text-primary-text text-xs font-bold px-4 min-h-9 rounded-full hover:bg-slate-50 transition-colors no-underline whitespace-nowrap"

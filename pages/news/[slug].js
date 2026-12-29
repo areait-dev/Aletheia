@@ -400,7 +400,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
               marginBottom: 0,
               background: `${category.color}28`,
               border: `1px solid ${category.color}60`,
-              color: category.color,
+              color: `color-mix(in srgb, ${category.color} 45%, white)`, // schiarito: sul fondo scuro almeno 4,5:1
             }}>
               {category.label}
             </span>

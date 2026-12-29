@@ -65,7 +65,7 @@ export default function Briciole({ voci, variante = 'scuro', conHome, ultimaEPag
   }
 
   const gol = variante === 'gol';
-  const colLink = 'rgba(255,255,255,0.5)';
+  const colLink = 'rgba(255,255,255,0.75)';
   return (
     <>
       {script}

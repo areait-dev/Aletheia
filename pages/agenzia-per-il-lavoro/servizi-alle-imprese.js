@@ -17,6 +17,9 @@ function ServiceCard({ title, description, tag, color, image, imageAlt }) {
   return (
     <div
       onMouseEnter={() => setHovered(true)}
+      tabIndex={0}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       onMouseLeave={() => setHovered(false)}
       style={{
         borderRadius: '1.25rem',
@@ -52,7 +55,7 @@ function ServiceCard({ title, description, tag, color, image, imageAlt }) {
           inset: 0,
           background: hovered
             ? 'linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.92) 100%)'
-            : 'linear-gradient(180deg, rgba(15,23,42,0.35) 0%, rgba(15,23,42,0.15) 40%, rgba(15,23,42,0.55) 100%)',
+            : 'linear-gradient(180deg, rgba(15,23,42,0.35) 0%, rgba(15,23,42,0.15) 40%, rgba(15,23,42,0.72) 100%)',
           transition: 'background 0.3s ease',
         }}
       />

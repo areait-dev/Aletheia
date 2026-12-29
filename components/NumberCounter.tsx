@@ -80,7 +80,7 @@ export default function NumberCounter({
         {smallSuffix && suffix && <span className="number-suffix">{suffix}</span>}
       </div>
       <span className="sr-only">{finalValue}</span>
-      <div className={`text-white/75 font-semibold uppercase tracking-[0.12em] ${labelClassName}`}>
+      <div className={`text-white/90 font-semibold uppercase tracking-[0.12em] ${labelClassName}`}>
         {label}
       </div>
     </div>

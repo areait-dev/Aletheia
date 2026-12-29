@@ -176,7 +176,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
           {/* LISTA CORSI */}
           <main id="contenuto">
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-slate-600 dark:text-gray-400">
+              <p className="text-sm text-slate-600 dark:text-gray-300">
                 <span className="font-bold text-slate-800 dark:text-gray-100">{corsiFiltrati.length}</span>{' '}
                 {corsiFiltrati.length === 1 ? 'corso in programma' : 'corsi in programma'}
               </p>
@@ -224,7 +224,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                             <h3 className="text-slate-900 dark:text-gray-50 font-extrabold text-base leading-snug">
                               {MESI[m]} {y}
                             </h3>
-                            <p className="text-slate-600 dark:text-gray-400 text-sm">
+                            <p className="text-slate-600 dark:text-gray-300 text-sm">
                               {corsi.length === 0 ? 'Nessun corso in programma' : `${corsi.length} ${corsi.length === 1 ? 'corso in programma' : 'corsi in programma'}`}
                             </p>
                           </div>

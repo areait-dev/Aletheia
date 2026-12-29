@@ -37,6 +37,9 @@ function ServiceCard({ title, description, tag, color, index, href, image, image
     <Wrapper
       href={href || undefined}
       onMouseEnter={() => setHovered(true)}
+      tabIndex={href ? undefined : 0}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       onMouseLeave={() => setHovered(false)}
       style={{
         borderRadius: '1.25rem',

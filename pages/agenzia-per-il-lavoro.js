@@ -264,7 +264,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
           line-height: 1.25;
         }
         .trust-strip-sub {
-          color: #94A3B8; /* WCAG AA su #0F172A: 6,9:1 */
+          color: #CBD5E1; /* WCAG AA sul fondo scuro della fascia, misurato sui pixel */
           font-size: 0.72rem;
         }
         @media (max-width: 900px) {
@@ -304,7 +304,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
               className="panel-overlay"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(15,23,42,0.5) 0%, rgba(15,23,42,0.64) 100%)',
+                  'linear-gradient(180deg, rgba(15,23,42,0.64) 0%, rgba(15,23,42,0.74) 100%)',
               }}
             />
 
@@ -374,7 +374,7 @@ export default function AgenziaPerIlLavoro({ jobs = [], aplNews = [], pagina }) 
               className="panel-overlay"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(15,23,42,0.5) 0%, rgba(15,23,42,0.64) 100%)',
+                  'linear-gradient(180deg, rgba(15,23,42,0.64) 0%, rgba(15,23,42,0.74) 100%)',
               }}
             />
 
