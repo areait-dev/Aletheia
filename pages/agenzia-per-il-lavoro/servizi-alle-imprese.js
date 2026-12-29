@@ -125,12 +125,13 @@ function WhyCard({ icon, title, description, detail, index }) {
       }}
     >
       {/* decorative ordinal */}
-      {/* Numero in filigrana, solo decorazione: disegnato dal CSS, non è testo della pagina */}
-      <span aria-hidden="true" data-numero={ordinal} className="before:content-[attr(data-numero)] text-slate-900/5 dark:text-white/5" style={{
+      <span aria-hidden="true" className="text-slate-900/5 dark:text-white/5" style={{
         position: 'absolute', top: '0.5rem', right: '1rem',
         fontSize: '3rem', fontWeight: 900,
         lineHeight: 1, pointerEvents: 'none', userSelect: 'none',
-      }} />
+      }}>
+        {ordinal}
+      </span>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <div
