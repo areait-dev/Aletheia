@@ -581,7 +581,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           align-items: center;
           justify-content: center;
         }
-        .perche-card.dark-card .perche-text { flex: 1; min-width: 260px; }
+        .perche-card.dark-card .perche-text { flex: 1; min-width: min(260px, 100%); }
         .perche-card.dark-card h3 { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin: 0 0 0.6rem; }
         .perche-card.dark-card p { font-size: 1rem; line-height: 1.75; color: #cbd5e1; margin: 0; }
         .perche-card.dark-card p strong { color: #ffffff; font-weight: 700; }
@@ -624,8 +624,8 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           color: #CBD5E1;
         }
         @media (max-width: 768px) {
-          .perche-card.dark-card { flex-direction: column; align-items: flex-start; }
-          .perche-row { grid-template-columns: 1fr; }
+          .perche-card.dark-card { flex-direction: column; align-items: flex-start; padding: 2rem 1.25rem; }
+          .perche-bento, .perche-row { grid-template-columns: minmax(0, 1fr); }
         }
 
         .obb-form-row { grid-template-columns: 1fr 1fr; }

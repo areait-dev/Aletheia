@@ -215,7 +215,7 @@ export default function ProgrammaGOL({ corsiGOL, pagina }) {
                 I beneficiari sono lavoratori fragili, disoccupati, percettori di ammortizzatori sociali (NASpI, CIGS, RdC) e giovani NEET. I percorsi sono <strong className="text-slate-900 dark:text-white">completamente gratuiti</strong> e si articolano in 5 misure in base al profilo e ai bisogni di ciascun lavoratore.
               </p>
             </div>
-            <div style={{ flex: '0 0 auto', minWidth: '260px' }}>
+            <div style={{ flex: '0 1 auto', minWidth: 'min(260px, 100%)' }}>
               <div className="bg-brand-100/40 dark:bg-brand-600/20 border border-brand-100 dark:border-brand-600/40" style={{ borderRadius: '1.25rem', padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <h3 className="text-brand-700 dark:text-brand-200" style={{ fontSize: '0.85rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Chi può aderire

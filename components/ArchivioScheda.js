@@ -93,11 +93,11 @@ export default function ArchivioScheda({ voce }) {
                       <li
                         key={voceCorso}
                         className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', borderRadius: '0.75rem', padding: '0.8rem 1.1rem' }}
+                        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem 1rem', borderRadius: '0.75rem', padding: '0.8rem 1.1rem' }}
                       >
                         <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.92rem', fontWeight: 600, lineHeight: 1.5 }}>{nome}</span>
                         {durata && (
-                          <span className="bg-[#018891]/10 border border-[#018891]/30 dark:border-primary-on-dark/30 text-[#006066] dark:text-primary-on-dark" style={{ flexShrink: 0, padding: '0.25rem 0.7rem', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                          <span className="bg-[#018891]/10 border border-[#018891]/30 dark:border-primary-on-dark/30 text-[#006066] dark:text-primary-on-dark" style={{ flexShrink: 0, padding: '0.25rem 0.7rem', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700, maxWidth: '100%' }}>
                             {durata}
                           </span>
                         )}

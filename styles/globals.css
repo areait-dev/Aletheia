@@ -268,6 +268,11 @@ h3 { font-size: 18px; line-height: 21.6px; }   /* H3 */
 .btn-sm { min-height: var(--btn-height-sm); padding: 0 1.1rem; font-size: 0.85rem; }
 .btn-md { min-height: var(--btn-height-md); padding: 0 1.5rem; font-size: 0.9rem; }
 .btn-lg { min-height: var(--btn-height-lg); padding: 0 2.25rem; font-size: 1rem; }
+/* Schermi stretti (fino a 320px): un'etichetta lunga va a capo invece di uscire dallo schermo (WCAG 1.4.10). */
+@media (max-width: 420px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .btn-lg { padding: 0.5rem 1.25rem; }
+}
 
 .btn-primary {
   background: var(--primary-text-on-light); /* WCAG AA: bianco su #04767D 5,38:1 (su #008C95 il testo piccolo faceva 4,05:1) */
