@@ -62,7 +62,7 @@ export default function ArchivioScheda({ voce }) {
               <ul style={LISTA_STYLE}>
                 {s.requisiti.map((r) => (
                   <li key={r} style={VOCE_STYLE}>
-                    <i className="fas fa-check-circle" style={{ color: '#018891', marginTop: '0.2rem', flexShrink: 0 }}></i>
+                    <i className="fas fa-check-circle" style={{ color: 'var(--primary)', marginTop: '0.2rem', flexShrink: 0 }}></i>
                     <span className="text-slate-700 dark:text-gray-300" style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>{r}</span>
                   </li>
                 ))}
@@ -79,7 +79,7 @@ export default function ArchivioScheda({ voce }) {
                 <ul style={LISTA_STYLE}>
                   {s.extra.map((sede) => (
                     <li key={sede} style={VOCE_STYLE}>
-                      <i className="fas fa-map-marker-alt" style={{ color: '#008C95', marginTop: '0.2rem', flexShrink: 0 }}></i>
+                      <i className="fas fa-map-marker-alt" style={{ color: 'var(--primary)', marginTop: '0.2rem', flexShrink: 0 }}></i>
                       <span className="text-slate-700 dark:text-gray-300" style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>{sede}</span>
                     </li>
                   ))}
@@ -93,11 +93,11 @@ export default function ArchivioScheda({ voce }) {
                       <li
                         key={voceCorso}
                         className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', borderRadius: '0.75rem', padding: '0.8rem 1.1rem' }}
+                        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem 1rem', borderRadius: '0.75rem', padding: '0.8rem 1.1rem' }}
                       >
                         <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.92rem', fontWeight: 600, lineHeight: 1.5 }}>{nome}</span>
                         {durata && (
-                          <span className="bg-[#018891]/10 border border-[#018891]/30 dark:border-primary-on-dark/30 text-[#006066] dark:text-primary-on-dark" style={{ flexShrink: 0, padding: '0.25rem 0.7rem', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                          <span className="bg-[#018891]/10 border border-[#018891]/30 dark:border-primary-on-dark/30 text-[#006066] dark:text-primary-on-dark" style={{ flexShrink: 0, padding: '0.25rem 0.7rem', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700, maxWidth: '100%' }}>
                             {durata}
                           </span>
                         )}
@@ -172,7 +172,7 @@ export default function ArchivioScheda({ voce }) {
           {s.contatti && (
             <div className="border-t border-gray-200 dark:border-gray-700" style={{ marginTop: '2.5rem', paddingTop: '1.5rem', fontSize: '0.85rem' }}>
               <p className="text-slate-600 dark:text-gray-400" style={{ margin: 0 }}>
-                Per informazioni: <a href={`mailto:${identita.email}`} style={{ color: '#008C95', fontWeight: 700, textDecoration: 'none' }}>{identita.email}</a> - Tel. <a href={`tel:${identita.telefono.replace(/\s+/g, '')}`} style={{ color: '#008C95', fontWeight: 700, textDecoration: 'none' }}>{identita.telefono}</a>
+                Per informazioni: <a href={`mailto:${identita.email}`} style={{ color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>{identita.email}</a> - Tel. <a href={`tel:${identita.telefono.replace(/\s+/g, '')}`} style={{ color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>{identita.telefono}</a>
               </p>
             </div>
           )}

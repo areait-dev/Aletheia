@@ -226,6 +226,17 @@ export default function Chatbot() {
     }
   }, [selected, notPertinent, aiAnswer, aiLoading]);
 
+  // Focus: all'apertura va nella finestra; quando il pulsante premuto sparisce (domanda scelta, «Torna alle domande») resta nella
+  // conversazione; alla chiusura torna al pulsante tondo.
+  const finestraRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (open) finestraRef.current?.focus({ preventScroll: true });
+  }, [open]);
+  useEffect(() => {
+    if (open && document.activeElement === document.body) bodyRef.current?.focus({ preventScroll: true });
+  }, [open, selected, notPertinent, aiAnswer]);
+
   const handleOpen = () => {
     setOpen(true);
     setSelected(null);
@@ -244,6 +255,7 @@ export default function Chatbot() {
   };
 
   const handleClose = () => {
+    if (finestraRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
     setOpen(false);
     setSelected(null);
     setAiAnswer(null);
@@ -254,7 +266,10 @@ export default function Chatbot() {
   if (!chatbot.attivo) return null;
 
   return (
-    <div className={`chatbot-root${oltreHero || open ? '' : ' chatbot-root--nascosto'}`}>
+    <div
+      className={`chatbot-root${oltreHero || open ? '' : ' chatbot-root--nascosto'}`}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) handleClose(); }}
+    >
       <style jsx>{`
         .chatbot-root {
           position: fixed;
@@ -389,7 +404,7 @@ export default function Chatbot() {
 
       {/* Finestra chat */}
       {/* Chiusa: `inert` toglie la finestra da Tab e dai lettori di schermo (prima i suoi pulsanti restavano raggiungibili pur essendo invisibili). Aperta: regione con nome. */}
-      <div className="chatbot-window" role="region" aria-label="Assistente virtuale Alètheia" inert={!open} style={{
+      <div ref={finestraRef} tabIndex={-1} className="chatbot-window" role="region" aria-label="Assistente virtuale Alètheia" inert={!open} style={{
         borderRadius: '1.25rem',
         boxShadow: theme === 'dark' ? '0 20px 60px rgba(0,0,0,0.4)' : '0 20px 60px rgba(0,0,0,0.18)',
         overflow: 'hidden',
@@ -407,7 +422,7 @@ export default function Chatbot() {
 
         {/* Header */}
         <div style={{
-          background: 'linear-gradient(135deg, #008C95, #10B981)',
+          background: 'linear-gradient(135deg, var(--primary-fill), var(--primary-strong))',
           padding: '1rem 1.25rem',
           display: 'flex',
           alignItems: 'center',
@@ -415,7 +430,7 @@ export default function Chatbot() {
         }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.9rem', lineHeight: 1.2 }}>{chatbot.nome}</div>
-            <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.8)', marginTop: '0.15rem' }}>{chatbot.benvenuto}</div>
+            <div style={{ fontSize: '0.72rem', color: '#fff', marginTop: '0.15rem' }}>{chatbot.benvenuto}</div>
           </div>
           <button
             onClick={handleClose}
@@ -432,7 +447,7 @@ export default function Chatbot() {
         </div>
 
         {/* Body */}
-        <div ref={bodyRef} className="chatbot-body" style={{
+        <div ref={bodyRef} tabIndex={-1} className="chatbot-body" style={{
           background: theme === 'dark' ? '#004d52' : '#fff',
           overflowY: 'auto',
           maxHeight: '380px',
@@ -448,7 +463,7 @@ export default function Chatbot() {
                 borderRadius: '1rem 1rem 1rem 0.25rem',
                 padding: '0.75rem 1rem',
                 fontSize: '0.82rem',
-                color: theme === 'dark' ? '#9CA3AF' : '#64748B',
+                color: theme === 'dark' ? '#CBD5E1' : '#64748B',
                 maxWidth: '90%',
               }}>
                 <i className="fas fa-circle-notch fa-spin" style={{ marginRight: '0.4rem' }}></i>
@@ -470,7 +485,7 @@ export default function Chatbot() {
                 }}>
                   {aiAnswer}
                   <div style={{ marginTop: '0.6rem', borderTop: theme === 'dark' ? '1px solid #4B5563' : '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
-                    <a href="/#contatti" style={{ fontSize: '0.76rem', color: theme === 'dark' ? '#018891' : '#018891', fontWeight: 700, textDecoration: 'none' }}>
+                    <a href="/#contatti" style={{ fontSize: '0.76rem', color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>
                       Contattaci per saperne di più →
                     </a>
                   </div>
@@ -480,7 +495,7 @@ export default function Chatbot() {
                 onClick={() => setAiAnswer(null)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
@@ -507,7 +522,7 @@ export default function Chatbot() {
                       href={`tel:${identita.telefono.replace(/[^+\d]/g, '')}`}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                        background: theme === 'dark' ? '#018891' : '#018891',
+                        background: 'var(--primary-fill)',
                         color: '#fff', fontWeight: 700, fontSize: '0.76rem',
                         padding: '0 0.9rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', textDecoration: 'none',
                       }}
@@ -520,8 +535,8 @@ export default function Chatbot() {
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
                         background: 'transparent',
-                        border: theme === 'dark' ? '1px solid #018891' : '1px solid #018891',
-                        color: theme === 'dark' ? '#018891' : '#018891',
+                        border: '1px solid var(--primary)',
+                        color: 'var(--primary-text)',
                         fontWeight: 700, fontSize: '0.76rem',
                         padding: '0 0.9rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', textDecoration: 'none',
                       }}
@@ -535,7 +550,7 @@ export default function Chatbot() {
 
               {faqs.length > 0 && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.74rem', fontWeight: 600, color: theme === 'dark' ? '#9CA3AF' : '#64748B' }}>
+                  <p style={{ margin: '0.25rem 0 0', fontSize: '0.74rem', fontWeight: 600, color: theme === 'dark' ? '#CBD5E1' : '#64748B' }}>
                     Forse ti interessa anche:
                   </p>
                   {faqs.slice(0, 3).map((faq, i) => (
@@ -556,7 +571,7 @@ export default function Chatbot() {
                         padding: '0.55rem 0.9rem',
                         fontSize: '0.78rem',
                         fontWeight: 600,
-                        color: chipHover === i ? '#018891' : (theme === 'dark' ? '#E2E8F0' : '#0F172A'),
+                        color: chipHover === i ? 'var(--primary-text)' : (theme === 'dark' ? '#E2E8F0' : '#0F172A'),
                         cursor: 'pointer',
                         textAlign: 'left',
                         width: '100%',
@@ -574,7 +589,7 @@ export default function Chatbot() {
                 onClick={() => setNotPertinent(false)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
@@ -584,7 +599,7 @@ export default function Chatbot() {
             </>
           ) : selected === null ? (
             <>
-              <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: theme === 'dark' ? '#9CA3AF' : '#64748B', textAlign: 'center' }}>
+              <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: theme === 'dark' ? '#CBD5E1' : '#64748B', textAlign: 'center' }}>
                 Scrivi una domanda qui sotto o scegline una per ricevere una risposta immediata
               </p>
               {faqs.map((faq, i) => (
@@ -602,7 +617,7 @@ export default function Chatbot() {
                     padding: '0.6rem 1rem',
                     fontSize: '0.82rem',
                     fontWeight: 600,
-                    color: chipHover === i ? '#018891' : (theme === 'dark' ? '#E2E8F0' : '#0F172A'),
+                    color: chipHover === i ? 'var(--primary-text)' : (theme === 'dark' ? '#E2E8F0' : '#0F172A'),
                     cursor: 'pointer',
                     textAlign: 'left',
                     width: '100%',
@@ -619,7 +634,7 @@ export default function Chatbot() {
               {/* Domanda (destra) */}
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <div style={{
-                  background: theme === 'dark' ? '#018891' : '#018891',
+                  background: 'var(--primary-fill)',
                   color: '#fff',
                   borderRadius: '1rem 1rem 0.25rem 1rem',
                   padding: '0.65rem 1rem',
@@ -646,7 +661,7 @@ export default function Chatbot() {
                 }}>
                   {selected.a}
                   <div style={{ marginTop: '0.6rem', borderTop: theme === 'dark' ? '1px solid #4B5563' : '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
-                    <a href="/#contatti" style={{ fontSize: '0.76rem', color: theme === 'dark' ? '#018891' : '#018891', fontWeight: 700, textDecoration: 'none' }}>
+                    <a href="/#contatti" style={{ fontSize: '0.76rem', color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>
                       Contattaci per saperne di più →
                     </a>
                   </div>
@@ -658,7 +673,7 @@ export default function Chatbot() {
                 onClick={() => setSelected(null)}
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
-                  color: theme === 'dark' ? '#9CA3AF' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
+                  color: theme === 'dark' ? '#CBD5E1' : '#64748B', fontSize: '0.78rem', fontWeight: 600,
                   padding: '0.25rem 0', textAlign: 'left', marginTop: '0.25rem',
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
@@ -699,7 +714,7 @@ export default function Chatbot() {
             type="submit"
             aria-label="Invia domanda"
             style={{
-              background: theme === 'dark' ? '#018891' : '#018891',
+              background: 'var(--primary-fill)',
               border: 'none',
               borderRadius: '50%',
               width: '38px', height: '38px',
@@ -728,6 +743,7 @@ export default function Chatbot() {
           </span>
         )}
         <button
+        ref={toggleRef}
         onClick={open ? handleClose : handleOpen}
         onMouseEnter={() => setBtnHover(true)}
         onMouseLeave={() => setBtnHover(false)}
@@ -736,7 +752,7 @@ export default function Chatbot() {
         style={{
           position: 'relative',
           borderRadius: '50%',
-          background: theme === 'dark' ? '#018891' : '#018891',
+          background: 'var(--primary-fill)',
           border: 'none',
           cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',

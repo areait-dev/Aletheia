@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
 import Footer from '../components/Footer';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Header from '../components/Header';
 import { getLenis } from '../lib/lenis';
@@ -82,18 +82,39 @@ function AccreditamentoCard({ logo, logoAlt, title, code, logoScale, icon }) {
 function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraLinks }) {
   const [showModal, setShowModal] = useState(false);
 
-  // Esc chiude il modale (solo mentre è aperto)
+  const scheda = useRef(null);
+  const finestra = useRef(null);
+
+  // Mentre il modale è aperto: focus dentro, pagina inerte, Tab non ne esce, Esc chiude. Alla chiusura il focus torna alla scheda.
   useEffect(() => {
     if (!showModal) return;
-    const onKey = (e) => { if (e.key === 'Escape') setShowModal(false); };
+    const radice = document.getElementById('__next');
+    const origine = scheda.current;
+    radice?.setAttribute('inert', '');
+    finestra.current?.querySelector('button')?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setShowModal(false); return; }
+      if (e.key !== 'Tab' || !finestra.current) return;
+      const el = Array.from(finestra.current.querySelectorAll('button, a[href]'));
+      const primo = el[0];
+      const ultimo = el[el.length - 1];
+      const dentro = finestra.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === primo || !dentro)) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && (document.activeElement === ultimo || !dentro)) { e.preventDefault(); primo.focus(); }
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      radice?.removeAttribute('inert');
+      origine?.focus();
+    };
   }, [showModal]);
 
   return (
     <>
       {/* Card cliccabile E raggiungibile da tastiera (Tab + Invio/Spazio) */}
       <div
+        ref={scheda}
         role="button"
         tabIndex={0}
         aria-haspopup="dialog"
@@ -116,6 +137,7 @@ function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraL
           dopo un click, quindi document esiste sempre (nessun problema SSR). */}
       {showModal && createPortal(
         <div
+          ref={finestra}
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -158,7 +180,7 @@ function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraL
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 w-full h-[44px] bg-primary dark:bg-[#008C95] hover:bg-[#006B73] dark:hover:bg-[#006B73] text-white font-semibold rounded-full transition-all duration-200 text-sm no-underline"
+                className="flex items-center justify-center gap-3 w-full h-[44px] bg-[var(--primary-fill)] hover:bg-[#006B73] dark:hover:bg-[#006B73] text-white font-semibold rounded-full transition-all duration-200 text-sm no-underline"
               >
                 <i className="fas fa-file-pdf"></i> Visualizza Certificato
               </a>
@@ -385,7 +407,7 @@ export default function ChiSiamo({ ecoLoghi, pagina, storia, tabsLista, puntiFor
                 {/* Contrasti (WCAG AA): titolo #004d52 su #E6F4F5 8,5:1 (hover #D6EDEF 7,9:1); dark: titolo bianco su #0F3B3E 12,2:1 (hover #14494D ~11:1).
                     Icona #008C95 su bianco 4,05:1 (non testuale, soglia 3:1); dark #5FC2C8 su #0F3B3E ~7:1. Solo titoli: nessuna descrizione. */}
                 <article className="h-full rounded-2xl p-[22px] sm:p-7 bg-[#E6F4F5] hover:bg-[#D6EDEF] dark:bg-[#0F3B3E] dark:hover:bg-[#14494D] transition-colors duration-200">
-                  <span aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#008C95] dark:bg-white/10 dark:text-primary-on-dark">
+                  <span aria-hidden="true" className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary dark:bg-white/10 dark:text-primary-on-dark">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                       {PF_ICONE[i % PF_ICONE.length]}
                     </svg>

@@ -147,7 +147,7 @@ function CorsiCalendarTabs({ giorni }) {
               aria-pressed={isActive}
               className={`cal-tab flex flex-col items-center justify-center shrink-0 w-16 h-[72px] rounded-xl transition-all ${
                 isActive
-                  ? 'cal-tab-active bg-primary text-white shadow-md shadow-primary/20'
+                  ? 'cal-tab-active bg-[var(--primary-fill)] text-white shadow-md shadow-primary/20'
                   : 'bg-white dark:bg-dark-bg border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-card' /* WCAG AA: gray-600 6,75:1 su gray-50 */
               }`}
             >
@@ -270,7 +270,16 @@ function HeroSearch() {
       <div className="hidden sm:block w-px self-center h-6 bg-white/20" aria-hidden="true" />
 
       {/* Dropdown personalizzato - sostituisce il <select> nativo */}
-      <div ref={dropdownRef} className="relative">
+      <div
+        ref={dropdownRef}
+        className="relative"
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !open) return;
+          dropdownRef.current?.querySelector('button')?.focus();
+          setOpen(false);
+        }}
+        onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      >
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -289,10 +298,10 @@ function HeroSearch() {
           role="listbox"
           aria-label="Categoria di ricerca"
           style={{ zIndex: 9999 }}
-          className={`absolute left-0 sm:right-0 sm:left-auto top-full mt-3 w-full sm:w-64 bg-white dark:bg-dark-card rounded-2xl shadow-xl p-2 z-[9999] origin-top transition-all duration-200 ease-out ${
+          className={`absolute left-0 sm:right-0 sm:left-auto top-full mt-3 w-full sm:w-64 bg-white dark:bg-dark-card rounded-2xl shadow-xl p-2 z-[9999] origin-top duration-200 ease-out ${
             open
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 -translate-y-2 pointer-events-none'
+              ? 'visible transition-[opacity,transform] opacity-100 translate-y-0 pointer-events-auto'
+              : 'invisible transition-[opacity,transform,visibility] opacity-0 -translate-y-2 pointer-events-none'
           }`}
         >
           {SEARCH_CATEGORIES.map((cat) => (
@@ -308,6 +317,7 @@ function HeroSearch() {
                   }
                   setSelected(cat.value);
                   setOpen(false);
+                  dropdownRef.current?.querySelector('button')?.focus();
                 }}
                 className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   selected === cat.value
@@ -585,7 +595,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                   loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/75 to-transparent" />
                 <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end h-full text-white">
                   <span className="badge-overlay mb-3">
                     <span className="badge-overlay-dot" aria-hidden="true" />
@@ -618,7 +628,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                   loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#004D52]/95 via-[#004D52]/75 to-transparent" />
                 <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end h-full text-white">
                   <span className="badge-overlay mb-3">
                     <span className="badge-overlay-dot" aria-hidden="true" />
@@ -645,7 +655,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
       </Reveal>
 
       {/* ── 3e · PARTE DEL GRUPPO ────────────────────────── */}
-      <section className="pt-20 pb-[4.5rem] bg-[linear-gradient(135deg,#0F172A_0%,#0a4f54_50%,#008C95_100%)]" aria-labelledby="gruppo-heading">
+      <section className="pt-20 pb-[4.5rem] bg-[linear-gradient(135deg,#0F172A_0%,#0a4f54_50%,#007780_100%)]" aria-labelledby="gruppo-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 !mt-0" /* annulla il margin-top 3rem della regola globale .text-center, così il padding sopra e sotto la sezione è simmetrico */>
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-white mb-3">{T.s4_badge}</span>

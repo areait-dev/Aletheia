@@ -36,7 +36,7 @@ export default function CourseSchedaTecnica({ items = [], children }: CourseSche
                 <i className={s.icon} style={{ color: '#6EE7B7', fontSize: '0.9rem' }}></i>
               </div>
               <div>
-                <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)' }}>{s.label}</span>
+                <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{s.label}</span>
                 <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fff' }}>{s.value}</span>
               </div>
             </div>

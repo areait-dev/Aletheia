@@ -112,7 +112,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           align-items: center;
           justify-content: center;
           background: rgba(0, 140, 149, 0.1);
-          color: #008C95;
+          color: var(--primary-text);
           flex-shrink: 0;
         }
         .vantaggio-icon svg {
@@ -134,7 +134,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
         .vantaggio-item p {
           font-size: 0.9rem;
           font-weight: 400;
-          color: #64748b;
+          color: #475569; /* su #f4f6f9 7:1; #64748b faceva 4,39:1 */
           margin: 0;
           line-height: 1.75;
         }
@@ -206,7 +206,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           align-items: center;
           justify-content: center;
           background: rgba(1,136,145, 0.1);
-          color: #018891;
+          color: var(--primary-text);
           flex-shrink: 0;
         }
         .bento-card .bento-icon svg {
@@ -332,7 +332,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
                 style={{ borderRadius: '1.25rem', padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
               >
                 <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(0,140,149,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <i className={t.icon} style={{ fontSize: '1.2rem', color: '#008C95' }}></i>
+                  <i className={t.icon} style={{ fontSize: '1.2rem', color: 'var(--primary)' }}></i>
                 </div>
                 <h3 className="text-slate-900 dark:text-white" style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, lineHeight: 1.3 }}>{t.title}</h3>
                 <p className="text-slate-600 dark:text-gray-300" style={{ fontSize: '0.9rem', lineHeight: 1.7, margin: 0 }}>{t.text}</p>
@@ -379,7 +379,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
           </div>
 
           <div style={{ marginTop: '2.5rem' }}>
-            <span className="page-hero-badge" style={{ color: '#04767D', background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.25)' }}>Servizi</span>
+            <span className="page-hero-badge" style={{ color: 'var(--primary-on-tint)', background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.25)' }}>Servizi</span>
             <h2 className="text-slate-900 dark:text-white" style={{ fontSize: 'clamp(1.4rem, 2.8vw, 1.9rem)', fontWeight: 900, margin: 0 }}>
               Ci occupiamo di
             </h2>
@@ -419,7 +419,7 @@ export default function FondoNuoveCompetenze({ faqs, target, vantaggi, servizi, 
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-down faq-chevron${isOpen ? ' open' : ''}`} style={{ color: '#008C95', flexShrink: 0 }}></i>
+                    <i className={`fas fa-chevron-down faq-chevron${isOpen ? ' open' : ''}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   <div className={`faq-answer-wrap${isOpen ? ' open' : ''}`}>
                     <div className="faq-answer-inner">

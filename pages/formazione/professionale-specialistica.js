@@ -188,7 +188,7 @@ export default function FormazioneProfessionaleSpecialistica({ heroBadges, verti
           <div className="valori-grid-fps">
             {valori.map((v, i) => (
               <Reveal key={v.title} delay={(i % 4) * 80} className="valori-item-fps">
-                <span className="text-primary dark:text-primary-on-dark font-black block mb-2" style={{ fontSize: '1.6rem', opacity: 0.35 }}>
+                <span className="text-primary dark:text-primary-on-dark font-black block mb-2" style={{ fontSize: '1.6rem', opacity: 0.85 }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="font-extrabold text-slate-900 dark:text-white text-lg block mb-2">

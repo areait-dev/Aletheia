@@ -117,7 +117,7 @@ export default function CourseFamilyCard({ family }: { family: Family }) {
           </div>
 
           <div className="flex items-center gap-2 text-[12px] text-slate-600 dark:text-gray-300 mb-3 mt-auto">
-            <i className="fas fa-circle-check fa-fw text-[16px] text-[#008C95]" aria-hidden="true" />
+            <i className="fas fa-circle-check fa-fw text-[16px] text-primary" aria-hidden="true" />
             <span className="line-clamp-1">{family.varianti[0]?.attestato}</span>
           </div>
         </div>

@@ -214,12 +214,12 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                     width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0,
                     background: 'rgba(1,136,145,0.1)', border: '1px solid rgba(1,136,145,0.2)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.9rem', color: '#018891',
+                    fontSize: '0.9rem', color: 'var(--primary-on-dark)',
                   }}>
                     <i className={item.icon}></i>
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>
                       {item.label}
                     </p>
                     {item.href ? (
@@ -255,7 +255,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                 }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = 'rgba(1,136,145,0.15)';
-                    e.currentTarget.style.color = '#018891';
+                    e.currentTarget.style.color = 'var(--primary-on-dark)';
                     e.currentTarget.style.borderColor = 'rgba(1,136,145,0.3)';
                   }}
                   onMouseLeave={(e) => {
@@ -286,7 +286,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                   width: '72px', height: '72px', borderRadius: '50%',
                   background: 'rgba(1,136,145,0.15)', border: '2px solid #018891',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '2rem', color: '#018891',
+                  fontSize: '2rem', color: 'var(--primary-on-dark)',
                 }}>
                   <i className="fas fa-check"></i>
                 </div>
@@ -359,7 +359,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="name-row">
                   <Field label="Data di nascita">
                     <input
-                      type="date" value={fields.dataNascita} onChange={set('dataNascita')}
+                      autoComplete="bday" type="date" value={fields.dataNascita} onChange={set('dataNascita')}
                       style={{ ...inputStyle(false), colorScheme: 'dark' }}
                       onFocus={(e) => e.target.style.borderColor = '#018891'}
                       onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.12)'}
@@ -367,7 +367,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                   </Field>
                   <Field label="Comune di residenza" required error={errors.comune}>
                     <input
-                      type="text" value={fields.comune} onChange={set('comune')}
+                      autoComplete="address-level2" type="text" value={fields.comune} onChange={set('comune')}
                       placeholder="Vittoria"
                       style={inputStyle(!!errors.comune)}
                       onFocus={(e) => e.target.style.borderColor = '#018891'}
@@ -401,9 +401,11 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
 
                 {/* CV */}
                 <Field label="Allega CV (facoltativo, max 4 MB)" error={errors.allegato}>
-                  <div
+                  <button
+                    type="button"
                     onClick={() => fileRef.current?.click()}
                     style={{
+                      width: '100%', textAlign: 'left', fontFamily: 'inherit',
                       display: 'flex', alignItems: 'center', gap: '0.75rem',
                       padding: '0.7rem 1rem', borderRadius: '10px', cursor: 'pointer',
                       border: `1.5px dashed ${errors.allegato ? '#F87171' : 'rgba(1,136,145,0.35)'}`,
@@ -419,10 +421,10 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                       e.currentTarget.style.background = 'rgba(1,136,145,0.04)';
                     }}
                   >
-                    <span style={{ fontSize: '0.875rem', color: fileName ? '#fff' : 'rgba(255,255,255,0.4)' }}>
+                    <span style={{ fontSize: '0.875rem', color: fileName ? '#fff' : 'rgba(255,255,255,0.7)' }}>
                       {fileName || `Clicca per allegare il CV (${descrizioneAllegato('candidatura')})`}
                     </span>
-                  </div>
+                  </button>
                   <input
                     ref={fileRef} type="file" data-testid="cv"
                     accept=".pdf,.doc,.docx"
@@ -463,7 +465,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                       <div style={{
                         width: '18px', height: '18px', borderRadius: '5px',
                         border: `2px solid ${errors.privacy ? '#F87171' : fields.privacy ? '#018891' : 'rgba(255,255,255,0.2)'}`,
-                        background: fields.privacy ? '#018891' : 'transparent',
+                        background: fields.privacy ? 'var(--primary-fill)' : 'transparent',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'all 0.2s ease',
                       }}>

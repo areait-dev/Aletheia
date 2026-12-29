@@ -194,12 +194,12 @@ export default function FormAzienda({
                     width: '40px', height: '40px', borderRadius: '10px', flexShrink: 0,
                     background: 'rgba(0,140,149,0.1)', border: '1px solid rgba(0,140,149,0.25)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '0.9rem', color: '#008C95',
+                    fontSize: '0.9rem', color: 'var(--primary-on-dark)',
                   }}>
                     <i className={item.icon}></i>
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+                    <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>
                       {item.label}
                     </p>
                     {item.href ? (
@@ -238,7 +238,7 @@ export default function FormAzienda({
                 'Parte del network Promotergroup S.p.A.',
               ].map((t, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <i className="fas fa-check-circle" style={{ color: '#008C95', fontSize: '0.75rem', flexShrink: 0 }}></i>
+                  <i className="fas fa-check-circle" style={{ color: 'var(--primary-on-dark)', fontSize: '0.75rem', flexShrink: 0 }}></i>
                   <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)' }}>{t}</span>
                 </div>
               ))}
@@ -257,7 +257,7 @@ export default function FormAzienda({
                 }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = 'rgba(0,140,149,0.15)';
-                    e.currentTarget.style.color = '#008C95';
+                    e.currentTarget.style.color = 'var(--primary-on-dark)';
                     e.currentTarget.style.borderColor = 'rgba(0,140,149,0.35)';
                   }}
                   onMouseLeave={(e) => {
@@ -289,7 +289,7 @@ export default function FormAzienda({
                   width: '72px', height: '72px', borderRadius: '50%',
                   background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '2rem', color: '#008C95',
+                  fontSize: '2rem', color: 'var(--primary-on-dark)',
                 }}>
                   <i className="fas fa-check"></i>
                 </div>
@@ -417,7 +417,7 @@ export default function FormAzienda({
                       <div style={{
                         width: '18px', height: '18px', borderRadius: '5px',
                         border: `2px solid ${errors.privacy ? '#F87171' : fields.privacy ? '#008C95' : 'rgba(255,255,255,0.2)'}`,
-                        background: fields.privacy ? '#008C95' : 'transparent',
+                        background: fields.privacy ? 'var(--primary-fill)' : 'transparent',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         transition: 'all 0.2s ease',
                       }}>

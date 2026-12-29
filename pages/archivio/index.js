@@ -25,7 +25,8 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
-        className="w-full flex items-center justify-between text-left hover:text-[#008C95] transition-colors" style={{ padding: '0.85rem 1.25rem' }}
+        aria-expanded={aperta}
+        className="w-full flex items-center justify-between text-left hover:text-primary transition-colors" style={{ padding: '0.85rem 1.25rem' }}
       >
         <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.9rem', fontWeight: 600 }}>{famiglia.titolo}</span>
         <i className={`fa-solid fa-chevron-down text-gray-500 transition-transform ${aperta ? 'rotate-180' : ''}`} />
@@ -36,7 +37,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
           <li>
             <a
               href={`/archivio/${famiglia.chiave}`}
-              className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-[#008C95] transition-colors"
+              className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-primary transition-colors"
             >
               <span className="text-gray-600 dark:text-gray-300">{famiglia.panoramica}</span>
               <i className="fa-solid fa-chevron-right text-gray-500" />
@@ -46,7 +47,7 @@ function AccordionFamiglia({ famiglia, aperta, onToggle }) {
             <li key={slug}>
               <a
                 href={`/archivio/${famiglia.chiave}/${slug}`}
-                className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-[#008C95] transition-colors"
+                className="flex items-center justify-between py-3 pl-8 pr-5 hover:text-primary transition-colors"
               >
                 <span className="text-gray-600 dark:text-gray-300">{titolo}</span>
                 <i className="fa-solid fa-chevron-right text-gray-500" />

@@ -164,14 +164,15 @@ export default function ReclamiProposte({ pagina }) {
               </Field>
 
               <Field label="Allega il modulo (opzionale, max 4 MB)" error={errors.allegato}>
-                <div
+                <button
+                  type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer border border-dashed border-primary/40 dark:border-primary-on-dark/40 bg-primary/5 dark:bg-[#018891]/5 hover:border-primary dark:hover:border-primary-on-dark transition-colors"
+                  className="w-full text-left font-sans flex items-center gap-3 px-4 py-2.5 rounded-lg cursor-pointer border border-dashed border-primary/40 dark:border-primary-on-dark/40 bg-primary/5 dark:bg-[#018891]/5 hover:border-primary dark:hover:border-primary-on-dark transition-colors"
                 >
                   <span className={`text-sm ${fileName ? 'text-gray-900 dark:text-gray-50' : 'text-gray-600 dark:text-gray-300'}`}>
                     {fileName || `Clicca per allegare un file (${descrizioneAllegato('reclami')})`}
                   </span>
-                </div>
+                </button>
                 <input ref={fileRef} type="file" data-testid="allegato" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onChange={handleFile} className="hidden" />
               </Field>
 

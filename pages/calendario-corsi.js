@@ -15,9 +15,15 @@ const MESI = [
 const MESI_ABBR = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
 
 const categoryColor = {
-  'regionale-fse': '#018891',
+  'regionale-fse': '#006970',
   'obbligatoria': '#F59E0B',
   'professionale': '#6366F1',
+};
+// Testo delle etichette: stessi colori, in versione leggibile sulla tinta chiara e sul fondo scuro (styles/globals.css).
+const categoryText = {
+  'regionale-fse': 'var(--primary-text)',
+  'obbligatoria': 'var(--amber-text)',
+  'professionale': 'var(--indigo-text)',
 };
 const categoryLabel = Object.fromEntries(CATEGORIE.map((c) => [c.key, c.label]));
 
@@ -36,8 +42,8 @@ function formatLongDate(s) {
 
 function postiStyle(postiDisponibili) {
   // null = posti non indicati nel foglio: la riga non si mostra (vedi sotto), mai "esaurito".
-  if (postiDisponibili === 0) return { color: '#DC2626', label: 'Posti esauriti', icon: 'fa-circle-xmark' };
-  if (postiDisponibili <= 3) return { color: '#F59E0B', label: `${postiDisponibili} posti rimasti`, icon: 'fa-triangle-exclamation' };
+  if (postiDisponibili === 0) return { color: 'var(--red-text)', label: 'Posti esauriti', icon: 'fa-circle-xmark' };
+  if (postiDisponibili <= 3) return { color: 'var(--amber-text)', label: `${postiDisponibili} posti rimasti`, icon: 'fa-triangle-exclamation' };
   return { color: 'var(--primary-text)', label: `${postiDisponibili} posti disponibili`, icon: 'fa-circle-check' };
 }
 
@@ -98,7 +104,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
 
       {/* HERO - stesso gradiente della pagina news */}
       <section className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-[#004D52] min-h-[320px] flex items-center pt-28 pb-12 px-5 sm:px-6 md:pt-32 md:pb-16">
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: '#008C95' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'var(--primary-fill)' }} />
         <div className="max-w-6xl mx-auto w-full">
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
@@ -131,14 +137,14 @@ export default function CalendarioCorsi({ calendario, oggi }) {
 
               {/* Filtro categoria */}
               <div className="mb-5">
-                <label className="block text-xs font-bold text-slate-600 dark:text-gray-400 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-600 dark:text-gray-300 uppercase tracking-wider mb-2">
                   Categoria
                 </label>
                 <div className="flex flex-col gap-1">
                   <button
                     onClick={() => setCategoriaFiltro('')}
                     className={`text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      categoriaFiltro === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                      categoriaFiltro === '' ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                     }`}
                   >
                     Tutte le categorie
@@ -148,7 +154,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                       key={cat.key}
                       onClick={() => setCategoriaFiltro(cat.key)}
                       className={`flex items-center gap-2 text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        categoriaFiltro === cat.key ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                        categoriaFiltro === cat.key ? 'bg-[#018891]/10 dark:bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' : 'text-slate-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-700'
                       }`}
                     >
                       <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: categoryColor[cat.key], flexShrink: 0 }} />
@@ -176,7 +182,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
           {/* LISTA CORSI */}
           <main id="contenuto">
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm text-slate-600 dark:text-gray-400">
+              <p className="text-sm text-slate-600 dark:text-gray-300">
                 <span className="font-bold text-slate-800 dark:text-gray-100">{corsiFiltrati.length}</span>{' '}
                 {corsiFiltrati.length === 1 ? 'corso in programma' : 'corsi in programma'}
               </p>
@@ -188,7 +194,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
               <div className="flex flex-col items-center justify-center py-20 text-center">
                 <i className="far fa-calendar-xmark text-4xl text-slate-300 dark:text-gray-600 mb-3" />
                 <p className="text-slate-600 dark:text-gray-300 text-lg font-medium">Nessun corso trovato</p>
-                <p className="text-slate-600 dark:text-gray-500 text-sm mt-1">Prova a modificare i filtri di ricerca</p>
+                <p className="text-slate-600 dark:text-gray-400 text-sm mt-1">Prova a modificare i filtri di ricerca</p>
               </div>
             ) : (
               <div className="flex flex-col gap-4">
@@ -213,25 +219,25 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                         <div className="flex items-center gap-4">
                           <div
                             className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center"
-                            style={{ background: aperto ? '#008C95' : 'rgba(0,140,149,0.1)' }}
+                            style={{ background: aperto ? 'var(--primary-fill)' : 'rgba(0,140,149,0.1)' }}
                           >
                             <i
                               className="fas fa-calendar-days"
-                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : '#008C95' }}
+                              style={{ fontSize: '1.1rem', color: aperto ? '#fff' : 'var(--primary-text)' }}
                             />
                           </div>
                           <div>
                             <h3 className="text-slate-900 dark:text-gray-50 font-extrabold text-base leading-snug">
                               {MESI[m]} {y}
                             </h3>
-                            <p className="text-slate-600 dark:text-gray-400 text-sm">
+                            <p className="text-slate-600 dark:text-gray-300 text-sm">
                               {corsi.length === 0 ? 'Nessun corso in programma' : `${corsi.length} ${corsi.length === 1 ? 'corso in programma' : 'corsi in programma'}`}
                             </p>
                           </div>
                         </div>
                         {corsi.length > 0 && (
                           <i
-                            className="fas fa-chevron-down text-slate-600 dark:text-gray-500 transition-transform flex-shrink-0"
+                            className="fas fa-chevron-down text-slate-600 dark:text-gray-300 transition-transform flex-shrink-0"
                             style={{ transform: aperto ? 'rotate(180deg)' : 'rotate(0deg)' }}
                           />
                         )}
@@ -243,7 +249,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                           {gruppiPerMese(corsi).map(([data, corsiDelGiorno]) => (
                             <div key={data} className="mt-6">
                               {/* Intestazione data gruppo */}
-                              <h4 className="text-sm font-bold text-slate-600 dark:text-gray-500 uppercase tracking-wider mb-3 pl-1">
+                              <h4 className="text-sm font-bold text-slate-600 dark:text-gray-300 uppercase tracking-wider mb-3 pl-1">
                                 {formatLongDate(data)}
                               </h4>
 
@@ -260,7 +266,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                     >
                                       {/* Data in evidenza */}
                                       <div className="flex sm:flex-col items-center justify-center sm:justify-start flex-shrink-0 sm:w-20 gap-2 sm:gap-0">
-                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: '#008C95', lineHeight: 1 }}>
+                                        <span style={{ fontSize: '2.25rem', fontWeight: 900, color: 'var(--primary-text)', lineHeight: 1 }}>
                                           {String(d).padStart(2, '0')}
                                         </span>
                                         <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-text)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
@@ -280,7 +286,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                             background: `${categoryColor[corso.categoria]}1f`,
                                             border: `1px solid ${categoryColor[corso.categoria]}55`,
                                             fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
-                                            color: categoryColor[corso.categoria],
+                                            color: categoryText[corso.categoria],
                                           }}>
                                             {categoryLabel[corso.categoria]}
                                           </span>
@@ -350,9 +356,9 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                           <a
                                             href={corso.href || `/corsi/${corso.slug}`}
                                             className="inline-flex items-center justify-center text-white font-bold text-sm px-6 min-h-[44px] rounded-full no-underline transition-colors whitespace-nowrap"
-                                            style={{ background: '#008C95' }}
+                                            style={{ background: 'var(--primary-fill)' }}
                                             onMouseEnter={(e) => (e.currentTarget.style.background = '#006B73')}
-                                            onMouseLeave={(e) => (e.currentTarget.style.background = '#008C95')}
+                                            onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--primary-fill)')}
                                           >
                                             Prenota il tuo posto
                                           </a>

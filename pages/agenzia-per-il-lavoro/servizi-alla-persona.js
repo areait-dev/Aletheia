@@ -37,6 +37,9 @@ function ServiceCard({ title, description, tag, color, index, href, image, image
     <Wrapper
       href={href || undefined}
       onMouseEnter={() => setHovered(true)}
+      tabIndex={href ? undefined : 0}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       onMouseLeave={() => setHovered(false)}
       style={{
         borderRadius: '1.25rem',
@@ -351,7 +354,7 @@ export default function ServiziAllaPersona({ servizi: SERVICES, pagina }) {
               }}
             >
               I nostri{' '}
-              <span style={{ color: '#008C95' }}>servizi</span>
+              <span style={{ color: 'var(--primary-text)' }}>servizi</span>
             </h2>
             <p
               className="text-slate-600 dark:text-gray-300"

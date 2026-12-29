@@ -5,6 +5,7 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { getCalendario, daysByCategory, oggiItalia } from '../../lib/wp-calendario';
 import NuoveDateInArrivo from '../../components/NuoveDateInArrivo';
+import { useCampoAccessibile, useFocusPrimoErrore } from '../../lib/campo-accessibile';
 import { isrOptions } from '../../lib/wp';
 import { getFaqs } from '../../lib/wp-faq';
 import { getSchede } from '../../lib/wp-schede';
@@ -60,7 +61,7 @@ function AreaCard({ badge, title, text, cta, href, image, imageAlt }) {
           transform: hovered ? 'scale(1.06)' : 'scale(1)', transition: 'transform 0.5s ease',
         }}
       />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.3) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.72) 55%, rgba(0,0,0,0.66) 100%)' }} />
 
       <div style={{ position: 'relative', zIndex: 1, padding: '1.6rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', flex: 1, justifyContent: 'flex-start' }}>
         <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, lineHeight: 1.3, color: '#fff' }}>{title}</h3>
@@ -161,7 +162,7 @@ function CorsiObbligatoriTabs({ giorni, isDark }) {
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '1.5rem' }}>
           <div style={{ width: '40px', height: '40px', minWidth: '40px', borderRadius: '11px', background: 'rgba(0,140,149,0.15)', border: '1px solid rgba(0,140,149,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <i className="fas fa-calendar-days" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '1rem' }}></i>
+            <i className="fas fa-calendar-days" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '1rem' }}></i>
           </div>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0, lineHeight: 1.3 }}>
             Corsi in partenza
@@ -207,7 +208,7 @@ function CorsiObbligatoriTabs({ giorni, isDark }) {
 
               <a
                 href={c.href || `/corsi/${c.slug}`}
-                className="bg-primary hover:bg-[#006B73] text-white font-semibold rounded-full text-sm transition-colors text-center corso-row-cta"
+                className="bg-[var(--primary-fill)] hover:bg-[#006B73] text-white font-semibold rounded-full text-sm transition-colors text-center corso-row-cta"
               >
                 Prenota il tuo posto
               </a>
@@ -240,14 +241,16 @@ function CorsiObbligatoriTabs({ giorni, isDark }) {
 }
 
 function FormField({ label, required, children, isDark, error }) {
+  // collega etichetta, campo e messaggio d'errore (lib/campo-accessibile.tsx)
+  const { campo, htmlFor, erroreId } = useCampoAccessibile(children, { required, error });
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <label style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
+      <label htmlFor={htmlFor} style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? 'rgba(255,255,255,0.75)' : '#334155', letterSpacing: '0.02em' }}>
         {label}{required && <span style={{ color: 'var(--primary-text)', marginLeft: '2px' }}>*</span>}
       </label>
-      {children}
+      {campo}
       {error && (
-        <span role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
+        <span id={erroreId} role="alert" style={{ fontSize: '0.75rem', color: isDark ? '#F87171' : '#B91C1C' }}>
           <i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{error}
         </span>
       )}
@@ -282,7 +285,8 @@ function ConsulenzaForm({ isDark }) {
   const set = (k) => (e) => setFields((p) => ({ ...p, [k]: e.target.value }));
   const setCheck = (e) => setFields((p) => ({ ...p, privacy: e.target.checked }));
   const inputStyle = getInputStyle(isDark);
-  const groupLabelColor = isDark ? 'rgba(95,194,200,0.8)' : '#008C95';
+  const groupLabelColor = isDark ? 'rgba(95,194,200,0.8)' : 'var(--primary)';
+  useFocusPrimoErrore(errors);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -290,9 +294,7 @@ function ConsulenzaForm({ isDark }) {
     // Regole condivise con il server: lib/moduli.ts
     const errs = validaModulo('obbligatoria', fields);
     if (Object.keys(errs).length) {
-      setErrors(errs);
-      // Porta l'utente sul primo campo in errore (i campi non hanno id: si cerca il messaggio mostrato)
-      requestAnimationFrame(() => form.querySelector('[role="alert"]')?.scrollIntoView({ block: 'center' }));
+      setErrors(errs); // il focus passa al primo campo con errore (useFocusPrimoErrore)
       return;
     }
     setErrors({});
@@ -303,7 +305,7 @@ function ConsulenzaForm({ isDark }) {
   if (submitted) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', padding: '3rem 1rem', textAlign: 'center' }}>
-        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: '#008C95' }}>
+        <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(0,140,149,0.15)', border: '2px solid #008C95', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', color: 'var(--primary-text)' }}>
           <i className="fas fa-check"></i>
         </div>
         <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0 }}>Richiesta inviata!</h3>
@@ -312,7 +314,7 @@ function ConsulenzaForm({ isDark }) {
         </p>
         <button
           onClick={() => { azzera(); setFields(EMPTY_FORM); setErrors({}); }}
-          style={{ marginTop: '0.5rem', padding: '0 1.5rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: '#008C95', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
+          style={{ marginTop: '0.5rem', padding: '0 1.5rem', minHeight: 'var(--btn-height-sm)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', background: 'rgba(0,140,149,0.12)', border: '1.5px solid rgba(0,140,149,0.35)', color: 'var(--primary-text)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', fontFamily: 'inherit' }}
         >
           Invia una nuova richiesta
         </button>
@@ -393,17 +395,21 @@ function ConsulenzaForm({ isDark }) {
         <input
           id="obb-privacy"
           type="checkbox"
+          required
+          aria-required="true"
+          aria-invalid={errors.privacy ? 'true' : undefined}
+          aria-describedby={errors.privacy ? 'obb-privacy-errore' : undefined}
           checked={fields.privacy}
           onChange={setCheck}
           style={{ marginTop: '2px', width: '16px', height: '16px', accentColor: '#008C95', flexShrink: 0, cursor: 'pointer' }}
         />
         <label htmlFor="obb-privacy" style={{ fontSize: '0.8rem', lineHeight: 1.6, cursor: 'pointer', color: isDark ? 'rgba(255,255,255,0.65)' : '#475569' }}>
           Ho letto e accetto la{' '}
-          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
-          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: '#008C95' }}>*</span>
+          <a href="/privacy-cookie" style={{ color: isDark ? '#5FC2C8' : 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a>
+          {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: 'var(--primary-text)' }}>*</span>
         </label>
       </div>
-      {errors.privacy && <p style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
+      {errors.privacy && <p id="obb-privacy-errore" role="alert" style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
 
       <CampoTrappola />
       <EsitoModulo esito={esito} tipo="obbligatoria" valori={fields} variante={isDark ? 'scura' : 'chiara'} />
@@ -414,7 +420,7 @@ function ConsulenzaForm({ isDark }) {
         style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem',
           width: '100%', padding: '0 3rem', minHeight: 'var(--btn-height-lg)', whiteSpace: 'nowrap', borderRadius: 'var(--btn-radius)', border: 'none',
-          background: '#008C95', opacity: inviando ? 0.7 : 1,
+          background: 'var(--primary-fill)', opacity: inviando ? 0.7 : 1,
           color: '#fff', fontWeight: 700, fontSize: '1.05rem', cursor: inviando ? 'not-allowed' : 'pointer',
           fontFamily: 'inherit', boxShadow: '0 4px 20px rgba(0,140,149,0.35)',
           marginTop: '0.5rem', boxSizing: 'border-box',
@@ -493,7 +499,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           font-size: 0.85rem;
           font-weight: 700;
           letter-spacing: 0.04em;
-          color: #008C95;
+          color: var(--primary-text);
         }
         :global(.dark) .stream-numbers span {
           color: #6EE7B7;
@@ -538,7 +544,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
             display: block;
             font-size: 0.85rem;
             font-weight: 700;
-            color: #008C95;
+            color: var(--primary-text);
             margin-bottom: 0.5rem;
           }
           :global(.dark) .stream-col .stream-n-mobile {
@@ -575,7 +581,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           align-items: center;
           justify-content: center;
         }
-        .perche-card.dark-card .perche-text { flex: 1; min-width: 260px; }
+        .perche-card.dark-card .perche-text { flex: 1; min-width: min(260px, 100%); }
         .perche-card.dark-card h3 { font-size: 1.15rem; font-weight: 800; color: #ffffff; margin: 0 0 0.6rem; }
         .perche-card.dark-card p { font-size: 1rem; line-height: 1.75; color: #cbd5e1; margin: 0; }
         .perche-card.dark-card p strong { color: #ffffff; font-weight: 700; }
@@ -618,8 +624,8 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           color: #CBD5E1;
         }
         @media (max-width: 768px) {
-          .perche-card.dark-card { flex-direction: column; align-items: flex-start; }
-          .perche-row { grid-template-columns: 1fr; }
+          .perche-card.dark-card { flex-direction: column; align-items: flex-start; padding: 2rem 1.25rem; }
+          .perche-bento, .perche-row { grid-template-columns: minmax(0, 1fr); }
         }
 
         .obb-form-row { grid-template-columns: 1fr 1fr; }
@@ -698,12 +704,12 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           color: rgba(255,255,255,0.65);
         }
         .corso-date-pill.active {
-          background: #008C95;
+          background: var(--primary-fill);
           border-color: #008C95;
           color: #ffffff;
         }
         :global(.dark) .corso-date-pill.active {
-          background: #008C95;
+          background: var(--primary-fill);
           border-color: #008C95;
           color: #ffffff;
         }
@@ -786,7 +792,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
           font-weight: 700;
           padding: 0.2rem 0.5rem;
           border-radius: 999px;
-          background: rgba(1,136,145,0.92);
+          background: var(--primary-text-on-light); /* bianco 5,38:1 */
           color: #fff;
           backdrop-filter: blur(2px);
         }
@@ -882,7 +888,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
               {puntiForza.map((p) => (
                 <div key={p.title} className="perche-card light-card">
                   <span className="perche-icon" aria-hidden="true">
-                    <i className={p.icon} style={{ color: '#008C95', fontSize: '1.15rem' }}></i>
+                    <i className={p.icon} style={{ color: 'var(--primary)', fontSize: '1.15rem' }}></i>
                   </span>
                   <h3>{p.title}</h3>
                   <p><RichText html={p.text} strongClassName="text-slate-900 dark:text-white font-bold" /></p>
@@ -962,7 +968,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: '#008C95', flexShrink: 0 }}></i>
+                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   {isOpen && (
                     <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.4rem 1.4rem', lineHeight: 1.75, fontSize: '0.9rem' }}>
@@ -1009,7 +1015,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
               <div className="colonna-destra-form-inner">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                   <div style={{ width: '52px', height: '52px', minWidth: '52px', borderRadius: '14px', background: 'rgba(0,140,149,0.15)', border: '1px solid rgba(0,140,149,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <i className="fas fa-calendar-check" style={{ color: isDark ? '#5FC2C8' : '#008C95', fontSize: '1.3rem' }}></i>
+                    <i className="fas fa-calendar-check" style={{ color: isDark ? '#5FC2C8' : 'var(--primary)', fontSize: '1.3rem' }}></i>
                   </div>
                   <div>
                     <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: isDark ? '#fff' : '#0F172A', margin: 0, lineHeight: 1.3 }}>

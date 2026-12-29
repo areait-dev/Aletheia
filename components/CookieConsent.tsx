@@ -67,10 +67,19 @@ export default function CookieConsent() {
   }, []);
 
   const chiudi = useCallback(() => {
+    const dentro = !!finestra.current?.contains(document.activeElement);
     setStato('chiuso');
     const el = chiamante.current;
     chiamante.current = null;
-    if (el && document.contains(el)) window.setTimeout(() => el.focus(), 0);
+    window.setTimeout(() => {
+      if (el && document.contains(el)) { el.focus(); return; }
+      // Primo avviso: nessun pulsante da cui tornare. Il focus va all'inizio della pagina, così il Tab successivo è «Salta al contenuto».
+      const radice = dentro ? document.getElementById('__next') : null;
+      if (!radice) return;
+      radice.tabIndex = -1;
+      radice.focus({ preventScroll: true });
+      radice.addEventListener('blur', () => radice.removeAttribute('tabindex'), { once: true });
+    }, 0);
   }, []);
 
   const scegli = useCallback((scelta: { stats: boolean; embeds: boolean }) => {
