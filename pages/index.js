@@ -264,7 +264,7 @@ function HeroSearch() {
         onKeyDown={(e) => { if (e.key === 'Enter') cerca(); }}
         aria-label="Cerca un corso"
         placeholder="Di cosa hai bisogno? Cerca un corso..."
-        className="flex-1 px-5 py-2.5 bg-transparent text-white placeholder-white/50 dark:placeholder-white/40 focus:outline-none rounded-full"
+        className="flex-1 px-5 py-2.5 bg-transparent text-white placeholder-white/90 focus:outline-none rounded-full"
       />
 
       <div className="hidden sm:block w-px self-center h-6 bg-white/20" aria-hidden="true" />
