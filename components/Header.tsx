@@ -216,7 +216,6 @@ export default function Header({ active, solid = false }: HeaderProps) {
                     key={link.label}
                     href="/#formazione"
                     ref={triggerRef}
-                    role="button"
                     className=""
                     onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }}
                     aria-expanded={formazioneOpen}
