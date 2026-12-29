@@ -174,7 +174,7 @@ function ConsulenzaPAForm({ isDark }) {
             <input autoComplete="name" type="text" required value={fields.referente} onChange={set('referente')} placeholder="Mario Rossi" style={inputStyle} onFocus={focusOn} onBlur={focusOff(isDark)} />
           </FormField>
           <FormField label="Ruolo / Ufficio" isDark={isDark}>
-            <input type="text" value={fields.ruolo} onChange={set('ruolo')} placeholder="Es. Responsabile ufficio personale" style={inputStyle} onFocus={focusOn} onBlur={focusOff(isDark)} />
+            <input autoComplete="organization-title" type="text" value={fields.ruolo} onChange={set('ruolo')} placeholder="Es. Responsabile ufficio personale" style={inputStyle} onFocus={focusOn} onBlur={focusOff(isDark)} />
           </FormField>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }} className="pa-form-row">

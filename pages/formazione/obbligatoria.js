@@ -5,7 +5,7 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { getCalendario, daysByCategory, oggiItalia } from '../../lib/wp-calendario';
 import NuoveDateInArrivo from '../../components/NuoveDateInArrivo';
-import { useCampoAccessibile } from '../../lib/campo-accessibile';
+import { useCampoAccessibile, useFocusPrimoErrore } from '../../lib/campo-accessibile';
 import { isrOptions } from '../../lib/wp';
 import { getFaqs } from '../../lib/wp-faq';
 import { getSchede } from '../../lib/wp-schede';
@@ -286,6 +286,7 @@ function ConsulenzaForm({ isDark }) {
   const setCheck = (e) => setFields((p) => ({ ...p, privacy: e.target.checked }));
   const inputStyle = getInputStyle(isDark);
   const groupLabelColor = isDark ? 'rgba(95,194,200,0.8)' : 'var(--primary)';
+  useFocusPrimoErrore(errors);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -293,9 +294,7 @@ function ConsulenzaForm({ isDark }) {
     // Regole condivise con il server: lib/moduli.ts
     const errs = validaModulo('obbligatoria', fields);
     if (Object.keys(errs).length) {
-      setErrors(errs);
-      // Porta l'utente sul primo campo in errore (i campi non hanno id: si cerca il messaggio mostrato)
-      requestAnimationFrame(() => form.querySelector('[role="alert"]')?.scrollIntoView({ block: 'center' }));
+      setErrors(errs); // il focus passa al primo campo con errore (useFocusPrimoErrore)
       return;
     }
     setErrors({});
@@ -396,6 +395,10 @@ function ConsulenzaForm({ isDark }) {
         <input
           id="obb-privacy"
           type="checkbox"
+          required
+          aria-required="true"
+          aria-invalid={errors.privacy ? 'true' : undefined}
+          aria-describedby={errors.privacy ? 'obb-privacy-errore' : undefined}
           checked={fields.privacy}
           onChange={setCheck}
           style={{ marginTop: '2px', width: '16px', height: '16px', accentColor: '#008C95', flexShrink: 0, cursor: 'pointer' }}
@@ -406,7 +409,7 @@ function ConsulenzaForm({ isDark }) {
           {' '}e acconsento al trattamento dei dati ai sensi del GDPR. <span style={{ color: 'var(--primary-text)' }}>*</span>
         </label>
       </div>
-      {errors.privacy && <p style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
+      {errors.privacy && <p id="obb-privacy-errore" role="alert" style={{ margin: '-0.85rem 0 0', fontSize: '0.75rem', color: '#EF4444' }}><i className="fas fa-exclamation-circle" style={{ marginRight: '4px' }}></i>{errors.privacy}</p>}
 
       <CampoTrappola />
       <EsitoModulo esito={esito} tipo="obbligatoria" valori={fields} variante={isDark ? 'scura' : 'chiara'} />

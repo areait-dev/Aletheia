@@ -359,7 +359,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="name-row">
                   <Field label="Data di nascita">
                     <input
-                      type="date" value={fields.dataNascita} onChange={set('dataNascita')}
+                      autoComplete="bday" type="date" value={fields.dataNascita} onChange={set('dataNascita')}
                       style={{ ...inputStyle(false), colorScheme: 'dark' }}
                       onFocus={(e) => e.target.style.borderColor = '#018891'}
                       onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.12)'}
@@ -367,7 +367,7 @@ export default function FormCandidato({ posizioneDefault = '' }: FormCandidatoPr
                   </Field>
                   <Field label="Comune di residenza" required error={errors.comune}>
                     <input
-                      type="text" value={fields.comune} onChange={set('comune')}
+                      autoComplete="address-level2" type="text" value={fields.comune} onChange={set('comune')}
                       placeholder="Vittoria"
                       style={inputStyle(!!errors.comune)}
                       onFocus={(e) => e.target.style.borderColor = '#018891'}
