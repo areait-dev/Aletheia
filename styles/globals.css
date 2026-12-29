@@ -3640,3 +3640,7 @@ main button.w-full:not([tabindex="-1"]):focus-visible {
 }
 /* L'elemento che riceve il focus non deve finire sotto l'header fisso. */
 main :is(a, button, input, select, textarea) { scroll-margin-top: 130px; }
+
+/* Testo colorato di stato e categoria (calendario): almeno 4,5:1 sulla tinta chiara e sul verde scuro delle card (#004d52). */
+:root { --amber-text: #92400E; --indigo-text: #4338CA; --red-text: #B91C1C; }
+html.dark { --amber-text: #FCD34D; --indigo-text: #C7D2FE; --red-text: #FECACA; }

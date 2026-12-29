@@ -19,6 +19,12 @@ const categoryColor = {
   'obbligatoria': '#F59E0B',
   'professionale': '#6366F1',
 };
+// Testo delle etichette: stessi colori, in versione leggibile sulla tinta chiara e sul fondo scuro (styles/globals.css).
+const categoryText = {
+  'regionale-fse': 'var(--primary-text)',
+  'obbligatoria': 'var(--amber-text)',
+  'professionale': 'var(--indigo-text)',
+};
 const categoryLabel = Object.fromEntries(CATEGORIE.map((c) => [c.key, c.label]));
 
 function parseDate(s) {
@@ -36,8 +42,8 @@ function formatLongDate(s) {
 
 function postiStyle(postiDisponibili) {
   // null = posti non indicati nel foglio: la riga non si mostra (vedi sotto), mai "esaurito".
-  if (postiDisponibili === 0) return { color: '#DC2626', label: 'Posti esauriti', icon: 'fa-circle-xmark' };
-  if (postiDisponibili <= 3) return { color: '#F59E0B', label: `${postiDisponibili} posti rimasti`, icon: 'fa-triangle-exclamation' };
+  if (postiDisponibili === 0) return { color: 'var(--red-text)', label: 'Posti esauriti', icon: 'fa-circle-xmark' };
+  if (postiDisponibili <= 3) return { color: 'var(--amber-text)', label: `${postiDisponibili} posti rimasti`, icon: 'fa-triangle-exclamation' };
   return { color: 'var(--primary-text)', label: `${postiDisponibili} posti disponibili`, icon: 'fa-circle-check' };
 }
 
@@ -280,7 +286,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                                             background: `${categoryColor[corso.categoria]}1f`,
                                             border: `1px solid ${categoryColor[corso.categoria]}55`,
                                             fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
-                                            color: corso.categoria === 'regionale-fse' ? 'var(--primary-text)' : categoryColor[corso.categoria],
+                                            color: categoryText[corso.categoria],
                                           }}>
                                             {categoryLabel[corso.categoria]}
                                           </span>
