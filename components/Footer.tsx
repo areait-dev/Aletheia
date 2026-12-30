@@ -79,7 +79,7 @@ export default function Footer() {
                       <div className="pl-3 space-y-2.5 text-[13px] text-slate-600 dark:text-slate-400 border-l border-slate-200 dark:border-slate-800">
                         {g.links.map((l) => (
                           <a key={l.href} href={l.href} {...extProps(l.href)} className="block hover:text-primary dark:hover:text-primary-on-dark transition-colors">
-                            <span className="text-primary/70 dark:text-primary-on-dark/70 mr-1.5 font-bold">›</span>{l.label}
+                            <span aria-hidden="true" className="text-primary/70 dark:text-primary-on-dark/70 mr-1.5 font-bold">›</span>{l.label}
                           </a>
                         ))}
                       </div>

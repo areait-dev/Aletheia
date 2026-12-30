@@ -87,7 +87,7 @@ function CourseCard({ title, icon, description, misura, target }) {
               
             }}
           >
-            Richiedi info →
+            Richiedi info <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

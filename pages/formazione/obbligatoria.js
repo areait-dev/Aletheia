@@ -74,7 +74,7 @@ function AreaCard({ badge, title, text, cta, href, image, imageAlt }) {
             {badge}
           </span>
           <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fff', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            {cta} <i className="fas fa-arrow-right" style={{ fontSize: '0.72rem' }}></i>
+            {cta} <i aria-hidden="true" className="fas fa-arrow-right" style={{ fontSize: '0.72rem' }}></i>
           </span>
         </div>
       </div>
@@ -968,7 +968,7 @@ export default function FormazioneObbligatoria({ giorniObbligatoria, faqs, step,
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1.1rem 1.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem' }}
                   >
                     <span>{item.domanda}</span>
-                    <i className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
+                    <i aria-hidden="true" className={`fas fa-chevron-${isOpen ? 'up' : 'down'}`} style={{ color: 'var(--primary)', flexShrink: 0 }}></i>
                   </button>
                   {isOpen && (
                     <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, padding: '0 1.4rem 1.4rem', lineHeight: 1.75, fontSize: '0.9rem' }}>

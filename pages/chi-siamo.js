@@ -129,7 +129,7 @@ function CertCard({ icon, title, subtitle, description, benefits, pdfUrl, extraL
         <p className="text-sm text-slate-600 dark:text-gray-300 mb-5 flex-1">{subtitle}</p>
         <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B4A52] dark:text-primary-on-dark border border-slate-200 dark:border-[rgba(255,255,255,0.15)] rounded-full px-4 py-2 transition-all duration-300 group-hover:border-[#018891] dark:group-hover:border-[#018891]/40">
           Scopri i dettagli
-          <i className="fas fa-arrow-right transition-transform duration-300 group-hover:translate-x-1" style={{ fontSize: '9px' }}></i>
+          <i aria-hidden="true" className="fas fa-arrow-right transition-transform duration-300 group-hover:translate-x-1" style={{ fontSize: '9px' }}></i>
         </span>
       </div>
 

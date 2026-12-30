@@ -79,7 +79,7 @@ function Panoramica({ famiglia, descr, sottovoci }) {
             <li key={slug}>
               <a href={`/archivio/${famiglia.chiave}/${slug}`} className={`${RIGA_CLASS} hover:border-[#008C95] transition-colors`} style={{ ...RIGA_STYLE, textDecoration: 'none' }}>
                 <span className="text-slate-700 dark:text-gray-200" style={{ fontSize: '0.9rem', fontWeight: 600 }}>{titolo}</span>
-                <i className="fa-solid fa-chevron-right text-gray-500" />
+                <i aria-hidden="true" className="fa-solid fa-chevron-right text-gray-500" />
               </a>
             </li>
           ))}

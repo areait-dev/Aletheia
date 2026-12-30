@@ -240,9 +240,9 @@ function RelatedCardLarge({ article }) {
       </div>
       <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
         <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--primary-text)' }}>{formatDate(article.date)}</span>
-        <h4 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
+        <h3 className="text-slate-900 dark:text-white" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: hovered ? 'var(--primary-text)' : undefined, lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', transition: 'color 0.2s' }}>
           {article.title}
-        </h4>
+        </h3>
         <p className="text-slate-600 dark:text-gray-300" style={{ margin: 0, fontSize: '0.8rem', lineHeight: 1.6, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', flex: 1 }}>
           {article.excerpt}
         </p>
@@ -509,7 +509,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
               {/* Footer articolo: back + CTA */}
               <div className="border-slate-200 dark:border-[rgba(255,255,255,0.08)]" style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                 <Link href="/news" className="bg-white dark:bg-dark-card border border-slate-200 dark:border-[rgba(255,255,255,0.08)] text-slate-700 dark:text-gray-200" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.4rem', borderRadius: '999px', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', transition: 'all 0.2s' }}>
-                  ← Torna alle notizie
+                  <span aria-hidden="true">←</span> Torna alle notizie
                 </Link>
                 <a href="/contatti" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.65rem 1.5rem', borderRadius: '999px', background: 'var(--primary-fill)', color: '#fff', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', boxShadow: '0 4px 16px rgba(0,140,149,0.28)', transition: 'all 0.2s' }}
                   onMouseEnter={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(0,140,149,0.45)' })}
@@ -536,7 +536,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
                   </div>
                   <div className="border-slate-100 dark:border-[rgba(255,255,255,0.08)]" style={{ padding: '0.75rem 1.25rem', borderTop: '1px solid' }}>
                     <Link href="/news" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none' }}>
-                      Vedi tutte le notizie →
+                      Vedi tutte le notizie <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
@@ -596,7 +596,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
               </h2>
             </div>
             <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', fontWeight: 700, color: 'var(--primary-text)', textDecoration: 'none' }}>
-              Tutte le notizie →
+              Tutte le notizie <span aria-hidden="true">→</span>
             </Link>
           </div>
 
@@ -611,7 +611,7 @@ export default function ArticlePage({ article: initialArticle, related, isPrevie
             <Link href="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.625rem', padding: '0.875rem 2.25rem', borderRadius: '999px', background: 'var(--primary-fill)', color: '#fff', fontWeight: 700, fontSize: '1rem', textDecoration: 'none', boxShadow: '0 4px 20px rgba(0,140,149,0.3)', transition: 'all 0.2s' }}
               onMouseEnter={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(-3px)', boxShadow: '0 10px 30px rgba(0,140,149,0.45)' })}
               onMouseLeave={(e) => Object.assign(e.currentTarget.style, { transform: 'translateY(0)', boxShadow: '0 4px 20px rgba(0,140,149,0.3)' })}>
-              ← Torna alle notizie
+              <span aria-hidden="true">←</span> Torna alle notizie
             </Link>
           </div>
         </div>

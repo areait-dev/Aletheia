@@ -72,7 +72,7 @@ function CategoriaCard({ href, badge, badgeColor, title, description, image, ima
         {/* Link */}
         <span className="inline-flex items-center gap-2 self-start text-sm font-bold text-white">
           Scopri i corsi
-          <i className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1" />
+          <i aria-hidden="true" className="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
     </a>
@@ -264,7 +264,7 @@ function HeroSearch() {
         onKeyDown={(e) => { if (e.key === 'Enter') cerca(); }}
         aria-label="Cerca un corso"
         placeholder="Di cosa hai bisogno? Cerca un corso..."
-        className="flex-1 px-5 py-2.5 bg-transparent text-white placeholder-white/50 dark:placeholder-white/40 focus:outline-none rounded-full"
+        className="flex-1 px-5 py-2.5 bg-transparent text-white placeholder-white/90 focus:outline-none rounded-full"
       />
 
       <div className="hidden sm:block w-px self-center h-6 bg-white/20" aria-hidden="true" />
@@ -611,7 +611,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                     href="/corsi"
                     className="btn btn-sm btn-light mt-5 self-start"
                   >
-                    Scopri di più →
+                    Scopri di più <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export default function Home({ giorniCalendario, gruppoLoghi, categorie, pagina,
                     href="/agenzia-per-il-lavoro"
                     className="btn btn-sm btn-light mt-5 self-start"
                   >
-                    Scopri di più →
+                    Scopri di più <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

@@ -207,6 +207,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
         .field-select-wrap { position: relative; }
         .field-select-wrap::after {
           content: '\f078';
+          content: '\f078' / ''; /* freccia decorativa: non letta; dove «/» non è supportato vale la riga sopra */
           font-family: 'Font Awesome 6 Free';
           font-weight: 900;
           position: absolute;
@@ -359,7 +360,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                     </p>
                     {item.href && (
                       <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-primary-text dark:text-primary-on-dark hover:text-[#04767D] dark:hover:text-[#99D1D5]" style={{ fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none', marginTop: '0.2rem', display: 'inline-block' }}>
-                        {item.linkLabel} →
+                        {item.linkLabel} <span aria-hidden="true">→</span>
                       </a>
                     )}
                   </div>
@@ -406,7 +407,7 @@ export default function Contatti({ sedi: SEDI, pagina }) {
                         aria-label={`Apri in Maps: sede di ${sede.città}`}
                         style={{ fontSize: '0.7rem', fontWeight: 700, textDecoration: 'none', display: 'inline-block', marginTop: '0.4rem', paddingLeft: '1.3rem' }}
                       >
-                        Apri in Maps →
+                        Apri in Maps <span aria-hidden="true">→</span>
                       </a>
                     </div>
                   ))}

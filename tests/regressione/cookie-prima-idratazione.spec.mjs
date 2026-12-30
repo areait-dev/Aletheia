@@ -192,3 +192,16 @@ test('cookie SSR: nessun errore di idratazione in console @rapido', async ({ pag
   }
   expect(errori.filter((t) => /hydrat|did not match|server rendered/i.test(t))).toEqual([]);
 });
+
+test('cookie SSR: prima dell\'idratazione focus nella finestra, Esc chiude e il Tab riparte da «Salta al contenuto» @rapido', async ({ page }) => {
+  const rilascia = await tieniFermaLIdratazione(page);
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(FINESTRA(page)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(SSR(page)).toBeHidden();
+  await expect(page.locator('#__next')).not.toHaveAttribute('inert', '');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Salta al contenuto' })).toBeFocused();
+  rilascia();
+  await expect.poll(() => salvato(page)).toMatchObject({ stats: false, embeds: false });
+});

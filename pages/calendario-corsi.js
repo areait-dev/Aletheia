@@ -236,7 +236,7 @@ export default function CalendarioCorsi({ calendario, oggi }) {
                           </div>
                         </div>
                         {corsi.length > 0 && (
-                          <i
+                          <i aria-hidden="true"
                             className="fas fa-chevron-down text-slate-600 dark:text-gray-300 transition-transform flex-shrink-0"
                             style={{ transform: aperto ? 'rotate(180deg)' : 'rotate(0deg)' }}
                           />

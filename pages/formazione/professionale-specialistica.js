@@ -74,7 +74,7 @@ function VerticaleCard({ sopratitolo, title, bullets, cta, href, image, imageAlt
         </ul>
 
         <span className="mt-auto inline-flex items-center gap-2 text-sm font-bold rounded-full border-2 px-5 py-2.5 transition-all duration-300 border-primary text-primary dark:border-primary-on-dark dark:text-primary-on-dark hover:bg-primary hover:text-white dark:hover:bg-primary-on-dark dark:hover:text-slate-900">
-          {cta} <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
+          {cta} <i aria-hidden="true" className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
         </span>
       </div>
     </a>

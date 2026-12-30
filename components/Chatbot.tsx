@@ -486,7 +486,7 @@ export default function Chatbot() {
                   {aiAnswer}
                   <div style={{ marginTop: '0.6rem', borderTop: theme === 'dark' ? '1px solid #4B5563' : '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
                     <a href="/#contatti" style={{ fontSize: '0.76rem', color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>
-                      Contattaci per saperne di più →
+                      Contattaci per saperne di più <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </div>
@@ -500,7 +500,7 @@ export default function Chatbot() {
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
               >
-                ← Torna alle domande
+                <span aria-hidden="true">←</span> Torna alle domande
               </button>
             </>
           ) : notPertinent ? (
@@ -594,7 +594,7 @@ export default function Chatbot() {
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
               >
-                ← Torna alle domande
+                <span aria-hidden="true">←</span> Torna alle domande
               </button>
             </>
           ) : selected === null ? (
@@ -662,7 +662,7 @@ export default function Chatbot() {
                   {selected.a}
                   <div style={{ marginTop: '0.6rem', borderTop: theme === 'dark' ? '1px solid #4B5563' : '1px solid #F1F5F9', paddingTop: '0.5rem' }}>
                     <a href="/#contatti" style={{ fontSize: '0.76rem', color: 'var(--primary-text)', fontWeight: 700, textDecoration: 'none' }}>
-                      Contattaci per saperne di più →
+                      Contattaci per saperne di più <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </div>
@@ -678,7 +678,7 @@ export default function Chatbot() {
                   display: 'flex', alignItems: 'center', gap: '0.35rem',
                 }}
               >
-                ← Torna alle domande
+                <span aria-hidden="true">←</span> Torna alle domande
               </button>
             </>
           )}

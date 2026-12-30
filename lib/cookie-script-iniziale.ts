@@ -25,12 +25,24 @@ if(!isNaN(t.getTime())){t.setMonth(t.getMonth()+${MESI_VALIDITA});if(Date.now()<
 }
 }catch(e){}
 d.classList.add('cookie-mostra');
+// Chiusura prima dell'idratazione: stesso ritorno del focus di components/CookieConsent.tsx (inizio pagina, poi «Salta al contenuto»).
+function chiudi(){
+d.classList.add('cookie-nascosto');
+var r=document.getElementById('__next');
+if(!r||!r.hasAttribute('inert'))return;
+r.removeAttribute('inert');r.tabIndex=-1;r.focus({preventScroll:true});
+r.addEventListener('blur',function(){r.removeAttribute('tabindex');},{once:true});
+}
+document.addEventListener('keydown',function(e){
+if(e.key!=='Escape'||d.classList.contains('cookie-nascosto')||!document.getElementById('cookie-ssr'))return;
+window.__cookieClic='chiudi';chiudi();
+});
 document.addEventListener('click',function(e){
 var b=e.target&&e.target.closest&&e.target.closest('#cookie-ssr [data-cookie-azione]');
 if(!b)return;
 var a=b.getAttribute('data-cookie-azione');
 window.__cookieClic=a;
-if(a!=='personalizza'){d.classList.add('cookie-nascosto');var r=document.getElementById('__next');if(r)r.removeAttribute('inert');}
+if(a!=='personalizza')chiudi();
 },true);
 })();`;
 }
@@ -40,8 +52,8 @@ export const CSS_COOKIE_INIZIALE =
   '#cookie-ssr{display:none}html.cookie-mostra #cookie-ssr{display:block}html.cookie-nascosto #cookie-ssr{display:none}';
 
 /**
- * Per la finestra modale: rende inerte il resto della pagina (#__next), come farà il componente dopo l'idratazione. Va scritto subito DOPO
+ * Per la finestra modale: rende inerte il resto della pagina (#__next) e porta il focus nella finestra, come farà il componente dopo l'idratazione. Va scritto subito DOPO
  * il banner nel <body> (qui #__next esiste già, e non si aspetta nessun evento: gli script di Next possono arrivare tardi).
  */
 export const scriptInertCookie =
-  "(function(){var d=document.documentElement,r=document.getElementById('__next');if(r&&d.classList.contains('cookie-mostra')&&!d.classList.contains('cookie-nascosto'))r.setAttribute('inert','');})();";
+  "(function(){var d=document.documentElement,r=document.getElementById('__next');if(r&&d.classList.contains('cookie-mostra')&&!d.classList.contains('cookie-nascosto')){r.setAttribute('inert','');var f=document.querySelector('#cookie-ssr [role=dialog]');if(f)f.focus();}})();";
