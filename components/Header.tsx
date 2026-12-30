@@ -397,7 +397,7 @@ export default function Header({ active, solid = false }: HeaderProps) {
                       aria-expanded={openSub === group.href}
                       style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.25rem' }}
                     >
-                      ▾
+                      <span aria-hidden="true">▾</span>
                     </button>
                   </div>
                   <div className={`sub-dropdown-menu${openSub === group.href ? ' open' : ''}`}>
