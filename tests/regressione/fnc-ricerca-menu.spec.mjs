@@ -32,6 +32,57 @@ test('Home: ricerca per categoria senza testo @rapido', async ({ page }) => {
   await expect(page.getByText('in "Formazione Finanziata"')).toBeVisible();
 });
 
+for (const tema of ['light', 'dark']) {
+  test(`Home: elenco categorie da tastiera, tema ${tema} @rapido`, async ({ page }) => {
+    await consenso(page);
+    await page.addInitScript((t) => localStorage.setItem('theme', t), tema);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const pulsante = page.locator('button[aria-haspopup="listbox"]');
+    const voce = (nome) => page.getByRole('option', { name: nome, exact: true });
+    const chiuso = async () => {
+      await expect(pulsante).toHaveAttribute('aria-expanded', 'false');
+      await expect(page.getByRole('listbox')).toBeHidden();
+    };
+
+    await pulsante.focus();
+    for (const tasto of ['Enter', 'Space', 'ArrowDown']) {
+      await page.keyboard.press(tasto);
+      await expect(pulsante).toHaveAttribute('aria-expanded', 'true');
+      await expect(voce('Tutte le categorie')).toBeFocused();
+      await page.keyboard.press('Escape');
+      await chiuso();
+      await expect(pulsante).toBeFocused();
+    }
+
+    await page.keyboard.press('ArrowDown');
+    for (const [tasto, attesa] of [['ArrowUp', 'Tutte le categorie'], ['ArrowDown', 'Formazione Finanziata'], ['End', 'Offerte di lavoro'], ['ArrowDown', 'Offerte di lavoro'], ['Home', 'Tutte le categorie']]) {
+      await page.keyboard.press(tasto);
+      await expect(voce(attesa)).toBeFocused();
+    }
+    await expect(voce('Tutte le categorie')).toHaveCSS('outline-style', 'solid'); // focus visibile anche con tabindex="-1"
+
+    for (const [tasto, scelta] of [['Enter', 'Formazione Finanziata'], ['Space', 'Formazione Obbligatoria']]) {
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press(tasto);
+      await chiuso();
+      await expect(pulsante).toBeFocused();
+      await expect(pulsante).toHaveAccessibleName(`Categoria di ricerca: ${scelta}`);
+      await page.keyboard.press('Enter');
+      await expect(voce(scelta)).toBeFocused();
+      await expect(voce(scelta)).toHaveAttribute('aria-selected', 'true');
+    }
+
+    // Esc non cambia la scelta; Tab chiude e passa a «Cerca».
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    await expect(pulsante).toHaveAccessibleName('Categoria di ricerca: Formazione Obbligatoria');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await chiuso();
+    await expect(page.getByRole('button', { name: 'Cerca', exact: true })).toBeFocused();
+  });
+}
+
 test('Menu mobile: "Scopri tutti i corsi" si vede senza scorrere @rapido', async ({ page }) => {
   await consenso(page);
   await page.setViewportSize({ width: 390, height: 700 });

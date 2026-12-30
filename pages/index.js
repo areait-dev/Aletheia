@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import Image from 'next/image';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
+import { flushSync } from 'react-dom';
 import NumberCounter from '../components/NumberCounter';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -229,6 +230,7 @@ function HeroSearch() {
   const [selected, setSelected] = useState('');
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const elencoId = useId();
 
   // Chiude il dropdown al click esterno
   useEffect(() => {
@@ -255,6 +257,33 @@ function HeroSearch() {
   const selectedLabel =
     SEARCH_CATEGORIES.find((c) => c.value === selected)?.label || 'Tutte le categorie';
 
+  // Tastiera dell'elenco categorie (modello WAI-ARIA «listbox»): il focus sta sulle voci, che non sono nell'ordine di Tab.
+  // flushSync: il focus si sposta dopo l'aggiornamento della pagina, così la voce è visibile e il pulsante ha già il nome nuovo.
+  const pulsante = () => dropdownRef.current?.querySelector('button[aria-haspopup]');
+  const voci = () => Array.from(dropdownRef.current?.querySelectorAll('[role="option"]') || []);
+  const apriElenco = () => {
+    flushSync(() => setOpen(true));
+    voci()[SEARCH_CATEGORIES.findIndex((c) => c.value === selected)]?.focus();
+  };
+  const tastiElenco = (e) => {
+    if (e.key === 'Tab') {
+      // Si riparte dal pulsante: il Tab prosegue verso l'elemento successivo (o precedente) della pagina.
+      if (open) { pulsante()?.focus(); setOpen(false); }
+    } else if (e.key === 'Escape') {
+      if (open) { pulsante()?.focus(); setOpen(false); }
+    } else if (e.key === 'ArrowDown' && e.target === pulsante()) {
+      e.preventDefault();
+      apriElenco();
+    } else if (open && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && e.target !== pulsante()) {
+      e.preventDefault();
+      const elenco = voci();
+      const i = elenco.indexOf(e.target);
+      const ultima = elenco.length - 1;
+      const nuova = { ArrowDown: Math.min(i + 1, ultima), ArrowUp: Math.max(i - 1, 0), Home: 0, End: ultima }[e.key];
+      elenco[nuova]?.focus();
+    }
+  };
+
   return (
     <div className="relative z-[9999] flex flex-col sm:flex-row items-stretch gap-2 sm:gap-1 mt-8 max-w-2xl mx-auto bg-white/10 backdrop-blur-sm border border-white/30 dark:border-white/20 rounded-3xl sm:rounded-full p-2 focus-within:border-white/60 dark:focus-within:border-white/40 transition-colors">
       <input
@@ -273,18 +302,17 @@ function HeroSearch() {
       <div
         ref={dropdownRef}
         className="relative"
-        onKeyDown={(e) => {
-          if (e.key !== 'Escape' || !open) return;
-          dropdownRef.current?.querySelector('button')?.focus();
-          setOpen(false);
-        }}
+        onKeyDown={tastiElenco}
         onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
       >
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          // detail 0 = clic generato da Invio o Spazio: il focus va sulla voce selezionata. Mouse e tocco: come prima.
+          onClick={(e) => (!open && e.detail === 0 ? apriElenco() : setOpen(!open))}
           aria-haspopup="listbox"
           aria-expanded={open}
+          aria-controls={elencoId}
+          aria-label={`Categoria di ricerca: ${selectedLabel}`}
           className="w-full sm:w-auto flex items-center justify-between gap-3 px-5 py-2.5 bg-transparent text-white focus:outline-none cursor-pointer rounded-full whitespace-nowrap"
         >
           <span>{selectedLabel}</span>
@@ -295,6 +323,7 @@ function HeroSearch() {
         </button>
 
         <ul
+          id={elencoId}
           role="listbox"
           aria-label="Categoria di ricerca"
           style={{ zIndex: 9999 }}
@@ -309,19 +338,19 @@ function HeroSearch() {
               <button
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={selected === cat.value}
                 onClick={() => {
                   if (cat.href) {
                     window.location.href = cat.href;
                     return;
                   }
-                  setSelected(cat.value);
-                  setOpen(false);
-                  dropdownRef.current?.querySelector('button')?.focus();
+                  flushSync(() => { setSelected(cat.value); setOpen(false); });
+                  pulsante()?.focus();
                 }}
                 className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   selected === cat.value
-                    ? 'bg-[#018891]/10 text-[#006066] dark:text-primary-on-dark' /* WCAG AA 4.5:1 su sfondo tinta */
+                    ? 'bg-[#018891]/10 text-[#006066] dark:text-[#99D1D5]' /* WCAG AA su sfondo tinta: 4,5:1 minimo; scuro #99D1D5 = 5,2:1 (#5FC2C8 faceva 4,22:1) */
                     : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5'
                 }`}
               >
