@@ -39,6 +39,10 @@ test('sottomenu Formazione: desktop @rapido', async ({ page }) => {
   await trigger.click();
   await page.waitForTimeout(500);
   traccia.dopo = { expanded: await trigger.getAttribute('aria-expanded'), voci: await testiLink(page.locator('.mega-menu-dropdown a')) };
+  // Il carattere ▾ è solo grafica: nascosto agli screen reader; il nome del pulsante viene da aria-label.
+  const apri = page.locator('.mega-menu-dropdown button.sub-dropdown-toggle-icon');
+  await expect(apri.first()).toHaveAttribute('aria-expanded', 'false');
+  await expect(apri.locator('span[aria-hidden="true"]')).toHaveText(['▾', '▾', '▾']);
   await nascondiChat(page);
   await expect(page).toHaveScreenshot('interazione-sottomenu-desktop.png', { clip: { x: 0, y: 0, width: 1440, height: 700 } });
   confronta('interazioni/sottomenu-desktop', traccia);
