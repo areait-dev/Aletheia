@@ -83,6 +83,48 @@ for (const tema of ['light', 'dark']) {
   });
 }
 
+// NVDA in modalità di navigazione apre l'elenco con un clic (detail=1), non con il tasto Invio: il focus deve andare lo stesso sulla voce.
+test('Home: elenco categorie aperto con un clic, focus sulla voce selezionata @rapido', async ({ page }) => {
+  await consenso(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const pulsante = page.locator('button[aria-haspopup="listbox"]');
+  const voce = (nome) => page.getByRole('option', { name: nome, exact: true });
+  await pulsante.evaluate((b) => b.addEventListener('click', (e) => { window.__detail = e.detail; }));
+
+  await pulsante.click();
+  expect(await page.evaluate(() => window.__detail)).toBe(1);
+  await expect(voce('Tutte le categorie')).toBeFocused();
+
+  // Dopo una scelta, il clic riporta il focus sulla voce scelta; le frecce partono da lì.
+  await voce('Formazione Obbligatoria').click();
+  await expect(pulsante).toBeFocused();
+  await pulsante.click();
+  await expect(voce('Formazione Obbligatoria')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(voce('Formazione Professionale e PA')).toBeFocused();
+
+  // Il secondo clic sul pulsante chiude.
+  await pulsante.click();
+  await expect(pulsante).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('listbox')).toBeHidden();
+});
+
+test('Home: aprire le categorie con un clic non fa scorrere la pagina @rapido', async ({ page }) => {
+  await consenso(page);
+  await page.setViewportSize({ width: 375, height: 560 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const pulsante = page.locator('button[aria-haspopup="listbox"]');
+  // Il pulsante sul bordo basso dello schermo: l'elenco si apre sotto, fuori vista.
+  await pulsante.evaluate((b) => window.scrollBy(0, b.getBoundingClientRect().bottom - innerHeight + 8));
+  await page.waitForTimeout(2500); // la pagina si assesta dopo lo scorrimento
+  const prima = await page.evaluate(() => Math.round(scrollY));
+  await pulsante.click();
+  await expect(page.getByRole('option', { name: 'Tutte le categorie', exact: true })).toBeFocused();
+  await page.waitForTimeout(800);
+  // Il clic da solo può spostare di pochi pixel, anche senza focus; il salto da evitare è di centinaia.
+  expect(Math.abs((await page.evaluate(() => Math.round(scrollY))) - prima)).toBeLessThanOrEqual(10);
+});
+
 test('Menu mobile: "Scopri tutti i corsi" si vede senza scorrere @rapido', async ({ page }) => {
   await consenso(page);
   await page.setViewportSize({ width: 390, height: 700 });

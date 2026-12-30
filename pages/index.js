@@ -261,9 +261,9 @@ function HeroSearch() {
   // flushSync: il focus si sposta dopo l'aggiornamento della pagina, così la voce è visibile e il pulsante ha già il nome nuovo.
   const pulsante = () => dropdownRef.current?.querySelector('button[aria-haspopup]');
   const voci = () => Array.from(dropdownRef.current?.querySelectorAll('[role="option"]') || []);
-  const apriElenco = () => {
+  const apriElenco = (senzaScorrere = false) => {
     flushSync(() => setOpen(true));
-    voci()[SEARCH_CATEGORIES.findIndex((c) => c.value === selected)]?.focus();
+    voci()[SEARCH_CATEGORIES.findIndex((c) => c.value === selected)]?.focus({ preventScroll: senzaScorrere });
   };
   const tastiElenco = (e) => {
     if (e.key === 'Tab') {
@@ -307,8 +307,9 @@ function HeroSearch() {
       >
         <button
           type="button"
-          // detail 0 = clic generato da Invio o Spazio: il focus va sulla voce selezionata. Mouse e tocco: come prima.
-          onClick={(e) => (!open && e.detail === 0 ? apriElenco() : setOpen(!open))}
+          // Il focus va sulla voce selezionata anche con un clic: NVDA in navigazione apre così (detail=1), non con il tasto Invio.
+          // Con clic e tocco (detail diverso da 0) la pagina non scorre per portare in vista la voce.
+          onClick={(e) => (open ? setOpen(false) : apriElenco(e.detail !== 0))}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={elencoId}
