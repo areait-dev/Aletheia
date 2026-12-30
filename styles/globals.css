@@ -3627,14 +3627,16 @@ html.dark .cookie-switch-track::after { background: #161C1A; } /* pallino scuro 
 /* Focus da tastiera, uno solo per tutto il sito (WCAG 2.4.7 e 1.4.11): doppio anello, verde scuro dentro e bianco fuori, così
    almeno uno dei due fa più di 3:1 su qualunque fondo (bianco, hero scure, foto). !important: vince sugli outline:none in linea.
    I contenitori con tabindex="-1" (finestre, <main>) ricevono il focus solo da script e restano senza anello. */
-:is(a, button, input, select, textarea, summary, [tabindex]):not([tabindex="-1"]):focus-visible {
+:is(a, button, input, select, textarea, summary, [tabindex]):not([tabindex="-1"]):focus-visible,
+[role="option"]:focus-visible { /* le voci di un elenco a discesa hanno tabindex="-1" ma ricevono il focus con le frecce */
   outline: 2px solid #003134 !important;
   outline-offset: 0 !important;
   box-shadow: 0 0 0 4px #FFFFFF !important;
 }
 /* Fisarmoniche e righe a tutta larghezza stanno in riquadri che tagliano ciò che esce: lì l'anello va all'interno. */
 main button[aria-expanded]:not([tabindex="-1"]):focus-visible,
-main button.w-full:not([tabindex="-1"]):focus-visible {
+main button.w-full:not([tabindex="-1"]):focus-visible,
+main button[role="option"]:focus-visible {
   outline-offset: -4px !important;
   box-shadow: inset 0 0 0 4px #FFFFFF !important;
 }
